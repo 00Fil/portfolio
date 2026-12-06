@@ -175,10 +175,10 @@ const TILT = 6;
 const MAGNET = 6;
 
 const ROOT_CLASS =
-  'magic-bento relative box-border grid w-full [grid-auto-flow:row_dense] text-[color:var(--mb-ink)] [-webkit-tap-highlight-color:transparent]';
+  'magic-bento relative box-border grid [contain:paint] w-full [grid-auto-flow:row_dense] text-[color:var(--mb-ink)] [-webkit-tap-highlight-color:transparent]';
 const CELL_CLASS = 'magic-bento__cell relative min-h-0 min-w-0 [--mb-delay:0ms]';
 const CARD_CLASS =
-  'group magic-bento__card relative box-border isolate flex h-full w-full select-none flex-col overflow-hidden rounded-[var(--mb-radius)] text-[color:var(--mb-ink)] no-underline outline-none [background:var(--mb-surface)] [box-shadow:var(--mb-shadow)] [transform:perspective(900px)_translate3d(var(--mb-tx,0px),var(--mb-ty,0px),0)_rotateX(var(--mb-rx,0deg))_rotateY(var(--mb-ry,0deg))_scale(var(--mb-press,1))] data-[clickable]:cursor-pointer focus-visible:[box-shadow:var(--mb-shadow),0_0_0_2px_var(--mb-focus)]';
+  'group magic-bento__card relative box-border isolate flex h-full w-full select-none flex-col overflow-hidden rounded-[var(--mb-radius)] text-[color:var(--mb-ink)] no-underline outline-none [background:var(--mb-surface)] [box-shadow:var(--mb-shadow)] data-[tilt]:[transform:perspective(900px)_translate3d(var(--mb-tx,0px),var(--mb-ty,0px),0)_rotateX(var(--mb-rx,0deg))_rotateY(var(--mb-ry,0deg))_scale(var(--mb-press,1))] data-[clickable]:cursor-pointer focus-visible:[box-shadow:var(--mb-shadow),0_0_0_2px_var(--mb-focus)]';
 const IMAGE_CLASS = 'pointer-events-none absolute inset-0 z-0 h-full w-full object-cover';
 const SCRIM_CLASS = 'pointer-events-none absolute inset-0 z-0';
 const LIGHT_CLASS = 'pointer-events-none absolute inset-0 z-[1] rounded-[inherit]';
@@ -1073,6 +1073,9 @@ const MagicBento = ({
         write(card, state, '--mb-tx', `${state.tx.toFixed(2)}px`);
         write(card, state, '--mb-ty', `${state.ty.toFixed(2)}px`);
         write(card, state, '--mb-press', state.press.toFixed(4));
+        // a riposo niente trasformazione 3D: la card non resta su un livello a parte (e non trascina con se' il resto della pagina)
+        const tilted = !!(state.rx || state.ry || state.tx || state.ty || state.press !== 1);
+        if (card.hasAttribute('data-tilt') !== tilted) card.toggleAttribute('data-tilt', tilted);
         write(card, state, '--mb-wx', `${(wave.x - rect.left).toFixed(1)}px`);
         write(card, state, '--mb-wy', `${(wave.y - rect.top).toFixed(1)}px`);
         write(card, state, '--mb-wr', `${waveRadius.toFixed(1)}px`);

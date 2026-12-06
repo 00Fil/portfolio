@@ -109,6 +109,40 @@ export const cardBySlug = (slug: string) => cards().find((c) => c.slug === slug)
 export const saveCards = (list: Card[]) => write("cards.json", list);
 export const newId = () => randomBytes(8).toString("hex");
 
+/* ---- clienti, pagamenti, chiave delle sessioni clienti ---- */
+import type { Client, Payment } from "./client-shared";
+export const storedClients = () => read<Client[]>("clients.json", []);
+export const saveClients = (list: Client[]) => write("clients.json", list);
+export const hashSecret = (pw: string) => hash(pw);
+export const payments = () => read<Payment[]>("payments.json", []);
+export const savePayments = (list: Payment[]) => write("payments.json", list);
+export const paymentBySlug = (slug: string) => payments().find((p) => p.slug === slug);
+/** Aggiorna un pagamento in modo atomico rispetto al file (rilegge prima di scrivere). */
+export function updatePayment(match: (p: Payment) => boolean, patch: (p: Payment) => Payment | null, add?: Payment) {
+  const list = payments();
+  const i = list.findIndex(match);
+  if (i < 0) {
+    if (add) savePayments([...list, add]);
+    return add ?? null;
+  }
+  const next = patch(list[i]);
+  if (!next) return list[i];
+  list[i] = next;
+  savePayments(list);
+  return next;
+}
+let _ss = "";
+export function sessionSecret() {
+  if (_ss) return _ss;
+  const cur = read<{ k: string } | null>("session-secret.json", null);
+  if (cur?.k) return (_ss = cur.k);
+  try {
+    write("session-secret.json", { k: randomBytes(32).toString("hex") }, true);
+  } catch {}
+  return (_ss = read<{ k: string }>("session-secret.json", { k: "" }).k);
+}
+export const requestsFile = () => f("requests.json");
+
 /* ---- GitHub: token in un file a parte (0600), mai restituito al browser; in alternativa GITHUB_TOKEN nell'ambiente ---- */
 type Gh = { token: string; login: string; repo: string };
 const gh = () => read<Gh | null>("github.json", null);

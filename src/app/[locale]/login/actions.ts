@@ -262,3 +262,120 @@ export async function importCommits(repo: string, since: string, limit: number, 
     return { ok: false, error: (e as Error).message === "404" ? "Repository o ramo non trovato" : (e as Error).message === "401" ? "Token non valido" : "GitHub non raggiungibile" };
   }
 }
+
+/* ---- clienti ---- */
+import { hashSecret, payments as allPayments, savePayments, saveClients, storedClients } from "@/lib/admin-store";
+import { updateRequest } from "@/lib/requests";
+import type { Client, Payment } from "@/lib/client-shared";
+
+const EMAIL = /^[^\s@]{1,64}@[^\s@]{1,190}\.[^\s@]{2,}$/;
+const httpUrl = (v: unknown) => {
+  const u = txt(v, 500);
+  return /^https?:\/\/[^\s]+$/i.test(u) ? u : "";
+};
+const isoDay = (v: unknown) => (/^\d{4}-\d{2}-\d{2}$/.test(String(v)) ? String(v) : "");
+
+/** Crea o aggiorna un cliente. La password si invia solo per crearla o cambiarla, mai indietro al browser. */
+export async function saveClient(raw: string): Promise<SaveResult> {
+  await requireAdmin();
+  let d: Record<string, unknown>;
+  try {
+    d = JSON.parse(raw);
+  } catch {
+    return { ok: false, error: "Dati non validi" };
+  }
+  const list = storedClients();
+  const id = txt(d.id, 32);
+  const prev = list.find((c) => c.id === id);
+  const email = txt(d.email, 254).toLowerCase();
+  const name = txt(d.name, 80);
+  const password = String(d.password ?? "");
+  if (!EMAIL.test(email)) return { ok: false, error: "Email non valida" };
+  if (!name) return { ok: false, error: "Nome mancante" };
+  if (list.some((c) => c.email.toLowerCase() === email && c.id !== id)) return { ok: false, error: "Email gia' usata" };
+  if (!prev && password.length < 10) return { ok: false, error: "Password di almeno 10 caratteri" };
+  if (prev && password && password.length < 10) return { ok: false, error: "Password di almeno 10 caratteri" };
+  const arr = <T,>(v: unknown, n: number, map: (x: Record<string, unknown>) => T | null) => (Array.isArray(v) ? v.slice(0, n).map(map).filter((x): x is T => !!x) : []);
+  const next: Client = {
+    id: prev?.id ?? newId(),
+    created: prev?.created ?? new Date().toISOString(),
+    email,
+    name,
+    hash: password ? hashSecret(password) : prev!.hash,
+    project: txt(d.project, 120) || undefined,
+    phase: Math.max(0, Math.min(4, Math.floor(Number(d.phase) || 0))),
+    progress: Math.max(0, Math.min(100, Math.round(Number(d.progress) || 0))),
+    preview: httpUrl(d.preview) || undefined,
+    version: txt(d.version, 40) || undefined,
+    updated: new Date().toISOString().slice(0, 10),
+    next: txt((d.next as Record<string, unknown>)?.label, 120) ? { label: txt((d.next as Record<string, unknown>).label, 120), date: isoDay((d.next as Record<string, unknown>).date) || undefined } : undefined,
+    updates: arr(d.updates, 50, (u) => (txt(u.text, 500) ? { date: isoDay(u.date) || new Date().toISOString().slice(0, 10), text: txt(u.text, 500) } : null)),
+    docs: arr(d.docs, 50, (x) => (txt(x.label, 120) && (httpUrl(x.url) || /^\/[\w\-/]+$/.test(String(x.url))) ? { label: txt(x.label, 120), url: httpUrl(x.url) || String(x.url), meta: txt(x.meta, 80) || undefined } : null)),
+  };
+  saveClients(prev ? list.map((c) => (c.id === next.id ? next : c)) : [...list, next]);
+  revalidatePath("/", "layout");
+  return { ok: true };
+}
+
+export async function deleteClient(id: string) {
+  await requireAdmin();
+  saveClients(storedClients().filter((c) => c.id !== id));
+  revalidatePath("/", "layout");
+}
+
+export async function setRequestStatus(id: string, status: string, note: string) {
+  await requireAdmin();
+  const st = ["new", "review", "doing", "done"].includes(status) ? (status as "new") : "new";
+  await updateRequest(txt(id, 40), { status: st, note: txt(note, 1000) || undefined });
+  revalidatePath("/", "layout");
+}
+
+/* ---- pagamenti ---- */
+export async function savePayment(raw: string): Promise<SaveResult> {
+  await requireAdmin();
+  let d: Record<string, unknown>;
+  try {
+    d = JSON.parse(raw);
+  } catch {
+    return { ok: false, error: "Dati non validi" };
+  }
+  const list = allPayments();
+  const id = txt(d.id, 32);
+  const prev = list.find((p) => p.id === id);
+  if (prev && prev.status === "paid") return { ok: false, error: "Gia' pagato: non modificabile" };
+  const amountStr = String(d.amount ?? "").replace(/\s/g, "").replace(",", ".");
+  const euros = Number(amountStr);
+  if (!/^\d+(\.\d{1,2})?$/.test(amountStr) || euros < 0.5 || euros > 100000) return { ok: false, error: "Importo non valido" };
+  const title = txt(d.title, 120);
+  if (!title) return { ok: false, error: "Causale mancante" };
+  const email = txt(d.email, 254).toLowerCase();
+  if (email && !EMAIL.test(email)) return { ok: false, error: "Email non valida" };
+  let slug = txt(d.slug, 40).toLowerCase();
+  if (!slug) slug = prev?.slug ?? newId().slice(0, 12);
+  if (!SLUG.test(slug)) return { ok: false, error: "URL: lettere minuscole, numeri e trattini" };
+  if (list.some((p) => p.slug === slug && p.id !== id)) return { ok: false, error: "URL gia' usato" };
+  const next: Payment = {
+    id: prev?.id ?? newId(),
+    slug,
+    title,
+    detail: txt(d.detail, 2000),
+    amount: Math.round(euros * 100),
+    currency: "eur",
+    email,
+    status: d.status === "canceled" ? "canceled" : "open",
+    created: prev?.created ?? new Date().toISOString(),
+    due: isoDay(d.due) || undefined,
+  };
+  savePayments(prev ? list.map((p) => (p.id === next.id ? next : p)) : [...list, next]);
+  revalidatePath("/", "layout");
+  return { ok: true };
+}
+
+export async function deletePayment(id: string): Promise<SaveResult> {
+  await requireAdmin();
+  const list = allPayments();
+  if (list.find((p) => p.id === id)?.status === "paid") return { ok: false, error: "I pagamenti saldati restano in archivio" };
+  savePayments(list.filter((p) => p.id !== id));
+  revalidatePath("/", "layout");
+  return { ok: true };
+}

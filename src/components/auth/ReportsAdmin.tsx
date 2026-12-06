@@ -11,7 +11,7 @@ const uid = () => Math.random().toString(36).slice(2, 10);
 const blank = (): Entry => ({ id: uid(), kind: "fix", title: "", detail: "", area: "", commit: "", severity: "", state: "", test: "da collaudare", evidence: "" });
 const today = () => new Date().toISOString().slice(0, 10);
 
-function Inp({ label, value, onChange, prefix, mono, type = "text" }: { label: string; value: string; onChange: (v: string) => void; prefix?: string; mono?: boolean; type?: string }) {
+export function Inp({ label, value, onChange, prefix, mono, type = "text" }: { label: string; value: string; onChange: (v: string) => void; prefix?: string; mono?: boolean; type?: string }) {
   return (
     <label className="block min-w-0">
       <span className="block pl-2 text-[12.5px] font-medium text-ink-2">{label}</span>
@@ -23,7 +23,7 @@ function Inp({ label, value, onChange, prefix, mono, type = "text" }: { label: s
   );
 }
 
-function Area({ label, value, onChange, rows = 3 }: { label: string; value: string; onChange: (v: string) => void; rows?: number }) {
+export function Area({ label, value, onChange, rows = 3 }: { label: string; value: string; onChange: (v: string) => void; rows?: number }) {
   return (
     <label className="block min-w-0">
       <span className="block pl-2 text-[12.5px] font-medium text-ink-2">{label}</span>
@@ -34,7 +34,7 @@ function Area({ label, value, onChange, rows = 3 }: { label: string; value: stri
   );
 }
 
-function Pick<T extends string>({ label, value, list, onChange, show }: { label: string; value: T; list: readonly T[]; onChange: (v: T) => void; show?: (v: T) => string }) {
+export function Pick<T extends string>({ label, value, list, onChange, show }: { label: string; value: T; list: readonly T[]; onChange: (v: T) => void; show?: (v: T) => string }) {
   return (
     <label className="block min-w-0">
       <span className="block pl-2 text-[12.5px] font-medium text-ink-2">{label}</span>

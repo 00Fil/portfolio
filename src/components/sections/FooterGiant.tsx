@@ -137,7 +137,7 @@ export function FooterGiant({ first, last }: { first: string; last: string }) {
     <div ref={band} className="relative isolate overflow-hidden" aria-label={`${first} ${last}`} role="img">
       <div aria-hidden className="absolute inset-0" style={{ background: `radial-gradient(90% 140% at 50% 110%, ${theme === "light" ? "#4fb6ec" : "#5ec4ff"}, #1f7fb8 45%, #0b2f45 85%)` }}>
         {on && !still && (
-          <Grainient colors={theme === "light" ? LIGHT_RAMP : ["#061722", "#0b3550", "#1f7fb8", "#5ec4ff", "#d9f2ff"]} angle={20} speed={0.6} flow={0.7} silk={0.4} grainAmount={0.04} stir={1.4} intro={false} dpr={1} />
+          <Grainient colors={theme === "light" ? LIGHT_RAMP : ["#061722", "#0b3550", "#1f7fb8", "#5ec4ff", "#d9f2ff"]} angle={20} speed={0.6} flow={0.7} silk={0.4} grainAmount={0.04} stir={1.4} intro={false} dpr={0.6} />
         )}
       </div>
       <div aria-hidden className="giant-mask pointer-events-none relative flex justify-center">

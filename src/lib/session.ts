@@ -9,47 +9,32 @@ const scrypt = promisify(_scrypt) as (pw: string, salt: Buffer, len: number) => 
 const COOKIE = "session";
 const DAYS = 14;
 
-/** Un cliente con accesso all'area riservata. Si configura in CLIENT_USERS (JSON), la password è salvata come hash scrypt. */
-export type Client = {
-  email: string;
-  name: string;
-  hash: string;
-  project?: string;
-  /** Fase attuale, da 0 a 4 (Analisi, Pianificazione, Sviluppo, Collaudo e rilascio, Assistenza). */
-  phase?: number;
-  /** Avanzamento complessivo, da 0 a 100. */
-  progress?: number;
-  /** Indirizzo della versione in lavorazione da provare, con il suo numero e la data. */
-  preview?: string;
-  version?: string;
-  /** Data dell'ultimo aggiornamento (ISO, es. "2026-11-08"). */
-  updated?: string;
-  /** Prossimo traguardo. */
-  next?: { label: string; date?: string };
-  /** Diario del progetto, dal più recente. */
-  updates?: { date: string; text: string }[];
-  /** Preventivo, contratto, fatture, manuali. */
-  docs?: { label: string; url: string; meta?: string }[];
-};
+import type { Client } from "./client-shared";
+import { storedClients, sessionSecret } from "./admin-store";
+export type { Client };
 
 export type Session = { email: string; name: string };
 
 function secret() {
   const s = process.env.AUTH_SECRET;
-  return s && s.length >= 32 ? new TextEncoder().encode(s) : null;
+  // senza AUTH_SECRET si usa una chiave generata una volta e salvata nel volume dei dati
+  return new TextEncoder().encode(s && s.length >= 32 ? s : sessionSecret());
 }
 
 export function authReady() {
   return !!secret() && clients().length > 0;
 }
 
+/** Clienti creati dal pannello /login, piu' quelli eventualmente in CLIENT_USERS (JSON) nell'ambiente. */
 export function clients(): Client[] {
+  let env: Client[] = [];
   try {
     const v = JSON.parse(process.env.CLIENT_USERS || "[]");
-    return Array.isArray(v) ? v : [];
-  } catch {
-    return [];
-  }
+    env = Array.isArray(v) ? v : [];
+  } catch {}
+  const stored = storedClients();
+  const seen = new Set(stored.map((c) => c.email.toLowerCase()));
+  return [...stored, ...env.filter((c) => !seen.has(c.email.toLowerCase()))];
 }
 
 export function findClient(email: string) {
@@ -75,7 +60,9 @@ export async function createSession(s: Session) {
   const k = secret();
   if (!k) throw new Error("AUTH_SECRET mancante");
   const expires = new Date(Date.now() + DAYS * 864e5);
-  const token = await new SignJWT({ ...s }).setProtectedHeader({ alg: "HS256" }).setIssuedAt().setExpirationTime(expires).sign(k);
+  // v lega la sessione alla password attuale: cambiandola o eliminando il cliente, le sessioni aperte decadono
+  const c = findClient(s.email);
+  const token = await new SignJWT({ ...s, v: c ? c.hash.slice(-16) : "" }).setProtectedHeader({ alg: "HS256" }).setIssuedAt().setExpirationTime(expires).sign(k);
   (await cookies()).set(COOKIE, token, { httpOnly: true, secure: process.env.NODE_ENV === "production", sameSite: "lax", path: "/", expires });
 }
 
@@ -85,7 +72,9 @@ export async function readSession(): Promise<Session | null> {
   if (!k || !token) return null;
   try {
     const { payload } = await jwtVerify(token, k, { algorithms: ["HS256"] });
-    return { email: String(payload.email), name: String(payload.name) };
+    const c = findClient(String(payload.email));
+    if (!c || payload.v !== c.hash.slice(-16)) return null;
+    return { email: c.email, name: c.name };
   } catch {
     return null;
   }

@@ -6,6 +6,9 @@ import { ArrowUpRight, Check, Copy, ImagePlus, LogOut, Pencil, Plus, Sparkles, T
 import { Bead } from "@/components/glass/Bead";
 import { Wordmark } from "@/components/nav/Wordmark";
 import { ReportsAdmin } from "./ReportsAdmin";
+import { ClientsAdmin, type AdminClient, type AdminRequest } from "./ClientsAdmin";
+import { PaymentsAdmin } from "./PaymentsAdmin";
+import type { Payment } from "@/lib/client-shared";
 import type { Report } from "@/lib/report-shared";
 import { deleteCard, saveCard, signOut, toggleMaintenance } from "@/app/[locale]/login/actions";
 
@@ -401,7 +404,7 @@ function Row({ c, editing, onEdit, onClose }: { c: CardT; editing: boolean; onEd
   );
 }
 
-export function AdminPanel({ cards, reports, github, maintenance, persist }: { cards: CardT[]; reports: Report[]; github: { connected: boolean; login: string; repo: string }; maintenance: boolean; persist: { ok: boolean; dir: string; fs: string } | null }) {
+export function AdminPanel({ clients, requests, payments, stripe, cards, reports, github, maintenance, persist }: { cards: CardT[]; clients: AdminClient[]; requests: AdminRequest[]; payments: Payment[]; stripe: { ready: boolean; live: boolean; webhook: boolean }; reports: Report[]; github: { connected: boolean; login: string; repo: string }; maintenance: boolean; persist: { ok: boolean; dir: string; fs: string } | null }) {
   const router = useRouter();
   const [edit, setEdit] = useState<string | null>(null);
   const [on, setOn] = useState(maintenance);
@@ -459,6 +462,8 @@ export function AdminPanel({ cards, reports, github, maintenance, persist }: { c
           ))}
         </ul>
 
+        <ClientsAdmin clients={clients} requests={requests} />
+        <PaymentsAdmin payments={payments} clients={clients.map((c) => ({ email: c.email, name: c.name }))} stripe={stripe} />
         <ReportsAdmin reports={reports} github={github} />
       </div>
     </main>

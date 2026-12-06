@@ -3,7 +3,10 @@ import { promises as fs } from "node:fs";
 import path from "node:path";
 import { randomUUID } from "node:crypto";
 
-const FILE = process.env.REQUESTS_FILE || path.join(/* turbopackIgnore: true */ process.cwd(), ".data", "requests.json");
+import { requestsFile } from "./admin-store";
+
+// le richieste stanno nel volume dei dati (prima finivano in .data e si perdevano a ogni deploy)
+const FILE = process.env.REQUESTS_FILE || requestsFile();
 
 export type Priority = "low" | "normal" | "high";
 /** Lo stato lo aggiorno io nel file: ricevuta → in valutazione → in lavorazione → completata. */
@@ -51,4 +54,18 @@ export async function notifyRequest(r: Request, name: string, project?: string) 
     }),
   }).catch(() => null);
   return !!res?.ok;
+}
+
+/** Tutte le richieste, per il pannello. */
+export async function allRequests(): Promise<Request[]> {
+  return (await readAll()).sort((a, b) => b.created.localeCompare(a.created));
+}
+
+export async function updateRequest(id: string, patch: Partial<Pick<Request, "status" | "note">>) {
+  const all = await readAll();
+  const r = all.find((x) => x.id === id);
+  if (!r) return;
+  Object.assign(r, patch);
+  await fs.mkdir(path.dirname(FILE), { recursive: true });
+  await fs.writeFile(FILE, JSON.stringify(all, null, 2));
 }

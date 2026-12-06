@@ -423,6 +423,6 @@ function ChatDockInner() {
 /** Nelle pagine delle card e dei documenti (/c/, /r/, /biglietto) la chat e la sua notifica non ci sono. */
 export function ChatDock() {
   const pathname = usePathname();
-  if (pathname.startsWith("/c/") || pathname.startsWith("/r/") || pathname.startsWith("/biglietto")) return null;
+  if (pathname.startsWith("/c/") || pathname.startsWith("/r/") || pathname.startsWith("/biglietto") || pathname.startsWith("/paga")) return null;
   return <ChatDockInner />;
 }

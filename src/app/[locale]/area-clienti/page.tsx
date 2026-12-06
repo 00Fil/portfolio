@@ -5,6 +5,8 @@ import * as si from "simple-icons";
 import { ArrowUpRight, CalendarClock, Download, FileText, LogOut, Mail } from "lucide-react";
 import { findClient, readSession } from "@/lib/session";
 import { listRequests } from "@/lib/requests";
+import { payments } from "@/lib/admin-store";
+import { euro } from "@/lib/client-shared";
 import { logout } from "../accedi/actions";
 import { profile } from "@/content/profile";
 import { RequestPanel } from "@/components/auth/RequestPanel";
@@ -42,6 +44,10 @@ export default async function ClientArea({ params }: { params: Promise<{ locale:
   const phase = Math.max(0, Math.min(phases.length - 1, c?.phase ?? 0));
   const progress = Math.max(0, Math.min(100, c?.progress ?? Math.round((phase / (phases.length - 1)) * 100)));
   const requests = await listRequests(s.email);
+  const pays = payments()
+    .filter((p) => p.email && p.email.toLowerCase() === s.email.toLowerCase() && p.status !== "canceled")
+    .sort((a, b) => (a.status === b.status ? (b.paidAt ?? b.created).localeCompare(a.paidAt ?? a.created) : a.status === "open" ? -1 : 1));
+  const due = pays.filter((p) => p.status === "open").reduce((a, p) => a + p.amount, 0);
   const fmt = (iso: string, o: Intl.DateTimeFormatOptions = { day: "numeric", month: "long" }) => {
     const d = new Date(iso);
     return Number.isNaN(+d) ? iso : new Intl.DateTimeFormat(locale, o).format(d);
@@ -144,6 +150,39 @@ export default async function ClientArea({ params }: { params: Promise<{ locale:
                   <span className="font-medium text-ink">{c.next.label}</span>
                   {c.next.date && <span className="tabular-nums text-ink-3 sm:ml-auto">{fmt(c.next.date)}</span>}
                 </p>
+              )}
+            </section>
+
+            {/* pagamenti */}
+            <section className={`${card}`}>
+              <div className="flex items-baseline justify-between gap-4">
+                <h2 className={h2}>{locale === "en" ? "Payments" : "Pagamenti"}</h2>
+                {due > 0 && (
+                  <p className="text-[13px] tabular-nums text-ink-2">
+                    <span className="text-[22px] font-medium tracking-[-0.03em] text-ink">{euro(due)}</span> {locale === "en" ? "due" : "da saldare"}
+                  </p>
+                )}
+              </div>
+              {pays.length ? (
+                <ul className="mt-3 -mx-2">
+                  {pays.map((p) => (
+                    <li key={p.id}>
+                      <a href={`/${locale}/paga/${p.slug}`} className="group flex items-center gap-3 rounded-[10px] px-2 py-2.5 transition-colors hover:bg-[var(--hover)]">
+                        <span className="h-2 w-2 shrink-0 rounded-full" style={{ background: p.status === "paid" ? "#30d158" : "#f5a524" }} aria-hidden />
+                        <span className="min-w-0 flex-1">
+                          <span className="block truncate text-[14px] text-ink">{p.title}</span>
+                          <span className="block truncate text-[12px] text-ink-3">
+                            {p.status === "paid" ? `${locale === "en" ? "Paid" : "Pagato"} ${p.paidAt ? fmt(p.paidAt) : ""}` : p.due ? `${locale === "en" ? "Due" : "Entro"} ${fmt(p.due)}` : locale === "en" ? "To pay" : "Da pagare"}
+                          </span>
+                        </span>
+                        <span className="text-[14.5px] font-medium tabular-nums text-ink">{euro(p.amount)}</span>
+                        <ArrowUpRight size={15} strokeWidth={1.7} className="text-ink-3 transition-colors group-hover:text-ink" aria-hidden />
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <p className={empty}>{locale === "en" ? "No payments" : "Nessun pagamento"}</p>
               )}
             </section>
 
