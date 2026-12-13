@@ -632,7 +632,8 @@ export function AiCinema({ k, title, embed = false, play = true }: { k: AiKey; t
   }, [embed]);
   useEffect(() => {
     setSnd(soundOn());
-    return onSound(setSnd);
+    const off = onSound(setSnd);
+    return () => void off();
   }, []);
   // Sofia chiede una volta sola per visita: le risposte restano per gli altri film dei servizi
   useEffect(() => {
