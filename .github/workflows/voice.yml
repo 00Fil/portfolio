@@ -1,0 +1,25 @@
+name: voce
+on:
+  push:
+    branches: [voice]
+permissions:
+  contents: write
+jobs:
+  get:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: scarica e pubblica
+        run: |
+          mkdir -p /tmp/out
+          while read -r n u; do
+            [ -z "$n" ] && continue
+            curl -sfL -o "/tmp/out/$n.mp3" "$u" && echo "ok $n" || echo "ERR $n"
+          done < .github/voice/urls.txt
+          ls -la /tmp/out
+          cd /tmp/out
+          git init -q -b voice-out
+          git config user.name "Filippo Corsini"
+          git config user.email "00Fil@users.noreply.github.com"
+          git add -A && git commit -qm "voce"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" voice-out
