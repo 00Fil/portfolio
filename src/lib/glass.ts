@@ -158,6 +158,8 @@ function setup(): boolean {
  */
 export function bevelImage(w: number, h: number, radius?: number): string | null {
   if (typeof window === "undefined" || w < 4 || h < 4) return null;
+  // dispositivi lenti: niente WebGL e niente letture dalla GPU, il vetro resta col suo bordo in CSS
+  if (document.documentElement.dataset.perf === "low") return null;
   const dpr = Math.min(2, window.devicePixelRatio || 1);
   const r = Math.round(Math.min(radius ?? Math.min(w, h) / 2, w / 2, h / 2) * 2) / 2;
   const bevel = Math.min(Math.min(w, h) * 0.3, 7);

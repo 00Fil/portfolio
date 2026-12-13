@@ -1,6 +1,8 @@
-# Portfolio
+# Ardesia — sito dell'agenzia AI
 
 Next.js, next-intl (IT/EN), GSAP, Lenis. L'interfaccia riprende il design system di Relay: token Canone, controlli di vetro Goccia, barra delle schede con le stesse molle.
+
+Il nome "Ardesia" è provvisorio: si cambia in un punto solo, `name` in `src/content/profile.ts` (logo, titoli, intro, piè di pagina, card, biglietto).
 
 ## Sviluppo
 
@@ -9,9 +11,17 @@ npm install
 npm run dev
 ```
 
-## Da completare
+## Contenuti
 
-Tutti i dati personali stanno in `src/content/profile.ts` (nome, email, LinkedIn, CV, dominio). I progetti in `src/content/projects.ts`, i testi dell'interfaccia in `messages/`.
+- Marchio e contatti: `src/content/profile.ts` (nome, città, dominio, orari delle chiamate). Un campo vuoto nasconde l'elemento.
+- Servizi: `src/content/services.ts` (titoli, problemi, come funziona, cosa include, pilota, domande, integrazioni). Ogni servizio ha la sua pagina `/servizi/<slug>`.
+- Testi dell'interfaccia, scene animate dei servizi, calcolo del risparmio, metodo e domande frequenti: `messages/it.json` e `messages/en.json`.
+- Lavori: `src/content/projects.ts` e `src/content/covers.ts`.
+- Assistente in chat: `src/content/assistant.ts`.
+
+## Controlli automatici
+
+A ogni push su `main` (e sulle pull request) GitHub Actions esegue il controllo dei tipi e la build (`.github/workflows/build.yml`).
 
 ## Deploy (Dokploy)
 
