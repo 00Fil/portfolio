@@ -111,7 +111,7 @@ function Dept({ d }: { d: DemoText["dept"] }) {
     <div className={s.panel}>
       <ol className={s.rows}>
         {d.steps.map((st, i) => (
-          <li key={st} data-s={String(Math.min(i + 1, 4))} className={s.row}>
+          <li key={st} data-s={String(Math.min(i + 1, 4))} className={i === 2 ? `${s.row} ${s.ask}` : s.row}>
             <span className={s.strong}>{st}</span>
             {i === 2 ? (
               <St tone="ok">{d.ok}</St>

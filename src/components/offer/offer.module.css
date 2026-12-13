@@ -122,6 +122,8 @@
 .row > .strong { color: #f2f2f0; }
 .row b { display: inline-flex; align-items: center; gap: 8px; font-weight: 500; text-align: right; color: #f2f2f0; font-variant-numeric: tabular-nums; }
 .panel > .rows:first-child > .row:first-child { border-top: 0; padding-top: 2px; }
+/* il passo che aspetta una persona: lo stato sotto, non accanto */
+.row.ask { flex-direction: column; align-items: flex-start; gap: 4px; }
 .check { flex: none; color: #4cc38a; }
 .row b.off { flex-direction: column; align-items: flex-end; gap: 2px; }
 .off small { font-size: 0.72rem; font-weight: 400; color: #f0a54a; }
