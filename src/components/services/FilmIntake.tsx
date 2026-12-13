@@ -75,7 +75,12 @@ export function FilmIntake({ en, copy, onDone, onSkip }: { en: boolean; copy?: I
   const subRef = useRef<HTMLParagraphElement>(null);
   const flash = useRef<HTMLDivElement>(null);
   const zoom = useRef<Promise<void> | null>(null);
-  const src = (n: string) => (en || !n ? null : `/intake/${n}.mp3`);
+  const EN_CLIPS = ["i1", "i2", "name", "sector", "team", "done"];
+  const src = (n: string) => {
+    if (!n) return null;
+    if (en) return EN_CLIPS.includes(n) ? `/voice/en_${n}.mp3` : null;
+    return n === "team" ? "/voice/it_team.mp3" : `/intake/${n}.mp3`;
+  };
 
   useEffect(() => {
     const read = () => setLight(document.documentElement.dataset.theme === "light");

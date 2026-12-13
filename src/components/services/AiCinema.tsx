@@ -13,6 +13,7 @@ import { isLow } from "@/lib/perf";
 import { onIntroLift } from "@/lib/intro";
 import { soundOn, onSound, setSound } from "@/lib/sound";
 import { fx, filmMute } from "@/lib/filmsound";
+import { AI_VOICE } from "@/content/aivoice";
 import { getLenis, scrollToY } from "@/lib/scroll";
 import { Bead } from "@/components/glass/Bead";
 import { Wordmark } from "@/components/nav/Wordmark";
@@ -694,9 +695,32 @@ export function AiCinema({ k, title, embed = false, play = true }: { k: AiKey; t
       const tl = gsap.timeline({ paused: true, onUpdate: () => void (bar.current && (bar.current.style.transform = `scaleX(${tl.progress()})`)) });
       let t = 0.35;
 
+      /* la voce: un clip per film, letto a frasi (inizio e fine di ciascuna); sul film dentro le schede della home non c'è */
+      const vs = embed ? null : AI_VOICE[locale === "en" ? "en" : "it"][k];
+      const au = vs && typeof Audio !== "undefined" ? new Audio(vs.src) : null;
+      if (au) au.preload = "auto";
+      let stopAt = 0;
+      const vseg = (n: number, at: number) => {
+        const sg = vs?.seg[n];
+        if (!au || !sg) return 0;
+        tl.call(
+          () => {
+            if (!soundOn() || !flags.current.playing) return;
+            au.currentTime = sg[0];
+            stopAt = sg[1];
+            void au.play().catch(() => {});
+          },
+          undefined,
+          at,
+        );
+        return sg[1] - sg[0];
+      };
+
       /* una scritta: le parole entrano una alla volta, la parola chiave un poco dopo; poi escono insieme */
       const say = (i: number) => {
         const lines = $(`[data-say="${i}"]`);
+        const dur = vseg(i, t);
+        const need = t + dur + 0.3;
         lines.forEach((line, j) => {
           SplitText.create(line, { type: "words", wordsClass: "cw", ignore: "[data-kw]" });
           const u = Array.from(line.querySelectorAll<HTMLElement>(".cw, [data-kw]"));
@@ -709,7 +733,7 @@ export function AiCinema({ k, title, embed = false, play = true }: { k: AiKey; t
             at += kw ? 0.2 : 0.15;
           });
           tl.call(() => fx.whoosh(0.45, true, 0.3), undefined, t);
-          const out = at + (j === lines.length - 1 ? 0.95 : 0.55);
+          const out = j === lines.length - 1 ? Math.max(at + 0.95, need) : at + 0.55;
           tl.to(u, { autoAlpha: 0, yPercent: -30, filter: blur(6), duration: 0.32, ease: "power2.in", stagger: 0.012 }, out);
           tl.set(line, { autoAlpha: 0 }, out + 0.42);
           t = out + 0.42;
@@ -996,7 +1020,8 @@ export function AiCinema({ k, title, embed = false, play = true }: { k: AiKey; t
       tl.set(endCard, { autoAlpha: 1 }, t);
       eu.forEach((w, i) => tl.fromTo(w, { autoAlpha: 0, yPercent: 45, filter: blur(10) }, { autoAlpha: 1, yPercent: 0, filter: blur(0), duration: 0.5, ease: "power3.out" }, t + i * 0.16));
       tl.call(() => fx.shine(0.8), undefined, t);
-      t += eu.length * 0.16 + 1.6;
+      const edur = vseg(f[k].say.length, t);
+      t += Math.max(eu.length * 0.16 + 1.6, edur + 0.7);
       tl.to(eu, { autoAlpha: 0, yPercent: -30, filter: blur(6), duration: 0.35, ease: "power2.in" }, t);
       t += 0.45;
       const logo = one("[data-logo]");
@@ -1025,6 +1050,10 @@ export function AiCinema({ k, title, embed = false, play = true }: { k: AiKey; t
       /* il tempo lo muoviamo noi, con un passo massimo: se il telefono rallenta, il film rallenta con lui invece di saltare */
       const drive = (_t: number, dt: number) => {
         if (!flags.current.playing) return;
+        if (au) {
+          au.muted = !soundOn();
+          if (!au.paused && au.currentTime >= stopAt) au.pause();
+        }
         const next = Math.min(tl.duration(), tl.time() + Math.min(dt, 34) / 1000);
         tl.time(next);
         if (next >= tl.duration()) {
@@ -1039,6 +1068,10 @@ export function AiCinema({ k, title, embed = false, play = true }: { k: AiKey; t
         const fl = flags.current;
         const on = (fl.visible || fl.outro) && fl.lifted && !fl.paused && !fl.ended;
         if (on !== fl.playing) fx.chill(on);
+        if (au) {
+          if (!on) au.pause();
+          else if (soundOn() && au.currentTime > 0 && au.currentTime < stopAt) void au.play().catch(() => {});
+        }
         fl.playing = on;
         setPlaying(on);
       };
@@ -1061,6 +1094,7 @@ export function AiCinema({ k, title, embed = false, play = true }: { k: AiKey; t
         ro.disconnect();
         io.disconnect();
         gsap.ticker.remove(drive);
+        au?.pause();
         fx.chill(false);
       };
     },

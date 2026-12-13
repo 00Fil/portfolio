@@ -27,16 +27,16 @@ const IT: Copy = {
 };
 const EN: Copy = {
   intro: [
-    { audio: "", t: "*Hello*, I’m *Sofia*." },
-    { audio: "", t: "A few details, to *tailor your experience*." },
+    { audio: "i1", t: "*Hello*, I’m *Sofia*." },
+    { audio: "i2", t: "A few details, to *tailor your experience*." },
   ],
-  done: "",
+  done: "done",
   skip: "Skip",
   next: "Next",
   busy: "Tailoring your experience",
   steps: [
-    { id: "name", audio: "", q: "What’s your *business* called?", ph: "Business name" },
-    { id: "sector", audio: "", q: "What do *you do*?", opts: [{ id: "food", t: "Food & drink" }, { id: "pro", t: "Professional firm" }, { id: "shop", t: "Shop" }, { id: "craft", t: "Trades & services" }, { id: "care", t: "Health & wellness" }, { id: "home", t: "Home & property" }, { id: "event", t: "Events & travel" }, { id: "school", t: "Training" }, { id: "other", t: "Other" }] },
+    { id: "name", audio: "name", q: "What’s your *business* called?", ph: "Business name" },
+    { id: "sector", audio: "sector", q: "What do *you do*?", opts: [{ id: "food", t: "Food & drink" }, { id: "pro", t: "Professional firm" }, { id: "shop", t: "Shop" }, { id: "craft", t: "Trades & services" }, { id: "care", t: "Health & wellness" }, { id: "home", t: "Home & property" }, { id: "event", t: "Events & travel" }, { id: "school", t: "Training" }, { id: "other", t: "Other" }] },
     { id: "site", audio: "", q: "Do you have *a site*?", opts: [{ id: "none", t: "No, I don’t" }, { id: "old", t: "Yes, but it’s old" }, { id: "ok", t: "Yes, it works well" }] },
     { id: "goal", audio: "", q: "What do you *need* from it?", opts: [{ id: "leads", t: "More customers" }, { id: "book", t: "Bookings" }, { id: "show", t: "A showcase" }, { id: "sell", t: "Sell online" }] },
     { id: "found", audio: "", q: "How do people find you *today*?", opts: [{ id: "word", t: "Word of mouth" }, { id: "google", t: "Google" }, { id: "social", t: "Social media" }, { id: "none", t: "They don’t" }] },
@@ -52,15 +52,15 @@ const AI_IT: Copy = {
   steps: [
     IT.steps[0],
     { id: "sector", audio: "sector", q: "Di cosa *ti occupi*?", opts: AI_SECTORS_IT },
-    { id: "team", audio: "", q: "In quanti *lavorate*?", opts: [{ id: "s", t: "Da 1 a 5" }, { id: "m", t: "Da 6 a 20" }, { id: "l", t: "Da 21 a 50" }, { id: "xl", t: "Più di 50" }] },
+    { id: "team", audio: "team", q: "In quanti *lavorate*?", opts: [{ id: "s", t: "Da 1 a 5" }, { id: "m", t: "Da 6 a 20" }, { id: "l", t: "Da 21 a 50" }, { id: "xl", t: "Più di 50" }] },
   ],
 };
 const AI_EN: Copy = {
   ...EN,
   steps: [
     EN.steps[0],
-    { id: "sector", audio: "", q: "What do *you do*?", opts: AI_SECTORS_EN },
-    { id: "team", audio: "", q: "How big is *your team*?", opts: [{ id: "s", t: "1 to 5" }, { id: "m", t: "6 to 20" }, { id: "l", t: "21 to 50" }, { id: "xl", t: "More than 50" }] },
+    { id: "sector", audio: "sector", q: "What do *you do*?", opts: AI_SECTORS_EN },
+    { id: "team", audio: "team", q: "How big is *your team*?", opts: [{ id: "s", t: "1 to 5" }, { id: "m", t: "6 to 20" }, { id: "l", t: "21 to 50" }, { id: "xl", t: "More than 50" }] },
   ],
 };
 export const getAiIntake = (en: boolean) => (en ? AI_EN : AI_IT);
