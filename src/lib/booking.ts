@@ -86,7 +86,7 @@ export async function notify(b: Booking) {
   const r = await fetch("https://api.resend.com/emails", {
     method: "POST",
     headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
-    body: JSON.stringify({ from, to: [to], reply_to: b.email, subject: `Chiamata · ${b.name} · ${when}`, text }),
+    body: JSON.stringify({ from, to: [to], reply_to: b.email, subject: `Analisi gratuita · ${b.name} · ${when}`, text }),
   }).catch(() => null);
   return !!r?.ok;
 }

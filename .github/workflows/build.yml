@@ -4,6 +4,8 @@ on:
     branches: [main, ai-agency]
   pull_request:
   workflow_dispatch:
+permissions:
+  contents: write
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -24,9 +26,10 @@ jobs:
           DATA_DIR=/tmp/data npx next start -p 3000 &
           npx --yes wait-on@8.0.1 -t 60000 http://localhost:3000/it
           node .github/ci/shots.mjs
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: shots
-          path: shots
-          retention-days: 3
+      # risultati del collaudo su un ramo usa e getta, leggibile anche senza scaricare gli artefatti
+      - if: always() && github.ref == 'refs/heads/ai-agency'
+        run: |
+          cd shots
+          git init -q && git checkout -q -b ci-shots && git add -A
+          git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "shots ${GITHUB_SHA::7}"
+          git push -qf "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" ci-shots
