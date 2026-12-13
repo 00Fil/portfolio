@@ -46,8 +46,8 @@ type Day = { day: string; slots: string[] };
 
 /** Il pittogramma di ogni percorso: gli stessi dei servizi. */
 const ICON: Record<string, ServiceKey> = { care: "care", docs: "docs", dept: "dept", sales: "sales", web: "web", other: "dept" };
-/** Da servizio a percorso, per aprire il modulo già sul punto giusto (#brief-care, #brief-docs…). */
-export const PRESET: Record<string, string> = { care: "care", docs: "docs", dept: "dept", sales: "sales", web: "web", other: "other" };
+/** Percorsi che si possono aprire già scelti dal link (#brief-care, #brief-docs…): gli stessi nomi dei servizi. */
+const PRESETS = ["care", "docs", "dept", "sales", "web", "other"];
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
@@ -62,7 +62,7 @@ export function Brief({ preset, onClose }: { preset?: string; onClose?: () => vo
   const tz = profile.booking.tz;
   const fmt = (iso: string, o: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat(locale === "it" ? "it-IT" : "en-GB", { timeZone: tz, ...o }).format(new Date(iso));
 
-  const start = preset && PRESET[preset] ? PRESET[preset] : "";
+  const start = preset && PRESETS.includes(preset) ? preset : "";
   const [path, setPath] = useState(start);
   const [detail, setDetail] = useState<string[]>([]);
   const [note, setNote] = useState("");

@@ -5,7 +5,10 @@ import { useMessages } from "next-intl";
 import { gsap } from "gsap";
 import { getLenis } from "@/lib/scroll";
 import { prefersReducedMotion } from "@/lib/env";
-import { Brief } from "./Brief";
+import dynamic from "next/dynamic";
+
+// il modulo si scarica solo quando si apre
+const Brief = dynamic(() => import("./Brief").then((m) => m.Brief), { ssr: false });
 
 /**
  * La prenotazione a schermo intero, nei colori del tema. Si apre dai tasti che puntano a "#brief"
@@ -43,6 +46,14 @@ export function BriefOverlay() {
   }, []);
 
   // ogni tasto o link verso #brief apre il modulo invece di scorrere
+  // scaricato quando la pagina è libera, così all'apertura è già pronto
+  useEffect(() => {
+    const w = window as Window & { requestIdleCallback?: (cb: () => void) => number };
+    const load = () => void import("./Brief");
+    if (w.requestIdleCallback) w.requestIdleCallback(load);
+    else window.setTimeout(load, 2500);
+  }, []);
+
   useEffect(() => {
     const onClick = (e: MouseEvent) => {
       const a = (e.target as HTMLElement)?.closest?.("a[href]") as HTMLAnchorElement | null;

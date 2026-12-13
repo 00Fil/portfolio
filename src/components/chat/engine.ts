@@ -2,7 +2,6 @@ import type { Locale } from "@/i18n/routing";
 import { INTENTS, PROJECT_KW, SERVICE_KW, type Widget } from "@/content/assistant";
 import { SERVICES, type ServiceKey } from "@/content/services";
 import { getProject } from "@/content/projects";
-import { PRESET } from "@/components/sections/Brief";
 
 export type ChatText = {
   name: string;
@@ -59,7 +58,7 @@ export function answer(q: string, locale: Locale, t: ChatText): Omit<Msg, "id" |
   }
   if (svc.n > 0 && svc.n >= intent.n) {
     const s = SERVICES.find((x) => x.key === svc.k)!;
-    return { text: `${t.service.replace("{name}", s.title[locale].toLowerCase())} ${s.lead[locale]}`, w: [{ kind: "service", key: svc.k }, { kind: "book", path: PRESET[svc.k] ? svc.k : undefined }] };
+    return { text: `${t.service.replace("{name}", s.title[locale].toLowerCase())} ${s.lead[locale]}`, w: [{ kind: "service", key: svc.k }, { kind: "book", path: svc.k }] };
   }
   if (intent.n > 0) return { text: intent.x.a[locale], w: intent.x.w };
   return { text: t.fallback, w: [{ kind: "handoff" }, { kind: "book" }] };
