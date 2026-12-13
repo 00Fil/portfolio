@@ -43,10 +43,11 @@ function useBevel(ref: RefObject<HTMLElement | null>, radius: number, on = true)
 }
 
 /** Il logo della chat: la sfera di vetro con i filamenti di luce (React Bits · Strands), chiara o scura col tema. */
-export function AppIcon({ size = 38, listening = false }: { size?: number; listening?: boolean }) {
-  // si decide dopo il montaggio: sui dispositivi lenti il WebGL della sfera non parte nemmeno
-  const [mode, setMode] = useState<"wait" | "lite" | "full">("wait");
+export function AppIcon({ size = 38, listening = false, still = false }: { size?: number; listening?: boolean; still?: boolean }) {
+  // si decide dopo il montaggio: sui dispositivi lenti (e dove ne servono tante, `still`) la sfera è disegnata, senza WebGL
+  const [mode, setMode] = useState<"wait" | "lite" | "full">(still ? "lite" : "wait");
   useEffect(() => {
+    if (still) return;
     setMode(isLow() ? "lite" : "full");
     return onLow(() => setMode("lite"));
   }, []);

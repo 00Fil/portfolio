@@ -5,7 +5,7 @@ import { routing, type Locale } from "@/i18n/routing";
 import { SERVICES, getService } from "@/content/services";
 import { SiteNav } from "@/components/nav/SiteNav";
 import { Footer } from "@/components/sections/Footer";
-import { ServicePage } from "@/components/offer/ServicePage";
+import { ServicePage } from "@/components/services/ServicePage";
 
 export function generateStaticParams() {
   return routing.locales.flatMap((locale) => SERVICES.map((s) => ({ locale, slug: s.slug })));

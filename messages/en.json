@@ -513,63 +513,7 @@
     "lead": "AI agents that take the repetitive work off your departments, connected to the systems you already use. And websites that turn visits into customers.",
     "open": "see how it works",
     "more": "Not sure where to start? In 30 minutes we’ll tell you which process to hand to AI first and how much time it can give back to your team.",
-    "moreCta": "Free review",
-    "demo": {
-      "care": {
-        "ch": [
-          "Chat",
-          "WhatsApp",
-          "Email",
-          "Phone"
-        ],
-        "q": "Hi, my order 4821 hasn’t arrived yet",
-        "a": "It’s out for delivery today by 6 pm. I’ve sent you the tracking link.",
-        "tag": "Order 4821 found in your system",
-        "hand": "Resolved without an operator"
-      },
-      "docs": {
-        "kind": "Invoice no. 318",
-        "from": "Supplier",
-        "fromV": "Northern Metals Ltd",
-        "order": "Order",
-        "orderV": "PO-2291",
-        "total": "Total",
-        "totalV": "€4,812.00",
-        "price": "Unit price",
-        "priceV": "€12.40",
-        "flag": "Price differs from the order: passed to you",
-        "done": "Today’s other 37 are recorded",
-        "read": "read in 4 seconds",
-        "priceNote": "ordered at €11.90"
-      },
-      "dept": {
-        "steps": [
-          "Customer email read",
-          "Order created in the system",
-          "5% discount requested",
-          "Confirmation sent"
-        ],
-        "ok": "Approved by Mark",
-        "log": "Today 14 orders handled, 2 waiting for you"
-      },
-      "sales": {
-        "when": "Enquiry received at 10:41 pm",
-        "who": "Ferri Studio, 12 seats",
-        "budget": "Stated budget",
-        "budgetV": "€8–10k",
-        "prio": "High priority",
-        "quote": "Quote Q-118",
-        "quoteV": "€9,360",
-        "sent": "Sent, call-back booked for Thursday"
-      },
-      "web": {
-        "url": "yourcompany.com",
-        "h": "Your product, clearly explained",
-        "cta": "Request a quote",
-        "bot": "Can I help you choose?",
-        "toast": "New enquiry from the site"
-      }
-    }
+    "moreCta": "Free review"
   },
   "roi": {
     "title": "What repetitive time is worth",

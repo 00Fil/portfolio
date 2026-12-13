@@ -343,6 +343,7 @@ export default function Strands({
   energy = 0.65,
   listening = false,
   level,
+  levelRef,
   interactive = true,
   clickPulse = true,
   intro = true,
@@ -376,6 +377,7 @@ export default function Strands({
     energy,
     listening,
     level,
+    levelRef,
     interactive,
     clickPulse,
     intro,
@@ -569,7 +571,7 @@ export default function Strands({
       st.burst *= Math.exp(-dt / 0.45);
       if (p.listening && !reduced) st.speechT += dt;
       const voice =
-        typeof p.level === 'number' ? clamp(p.level, 0, 1) : p.listening && !reduced ? speech(st.speechT) : 0;
+        p.levelRef ? clamp(p.levelRef.current || 0, 0, 1) : typeof p.level === 'number' ? clamp(p.level, 0, 1) : p.listening && !reduced ? speech(st.speechT) : 0;
       const target = Math.min(1.2, Math.max(clamp(p.energy, 0, 1), voice) + st.hover * 0.18 + st.burst);
       st.activity += (target - st.activity) * (1 - Math.exp(-dt / (target > st.activity ? 0.12 : 0.4)));
       st.pace += (Math.min(1, st.activity) - st.pace) * (1 - Math.exp(-dt / 0.8));

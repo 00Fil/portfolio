@@ -513,63 +513,7 @@
     "lead": "Agenti AI che si prendono il lavoro ripetitivo dei tuoi reparti, collegati ai sistemi che usi già. E siti che trasformano le visite in clienti.",
     "open": "scopri come funziona",
     "more": "Non sai da dove partire? In 30 minuti ti diciamo quale processo conviene affidare all’AI per primo e quanto tempo può restituire al team.",
-    "moreCta": "Analisi gratuita",
-    "demo": {
-      "care": {
-        "ch": [
-          "Chat",
-          "WhatsApp",
-          "Email",
-          "Telefono"
-        ],
-        "q": "Ciao, il mio ordine 4821 non è ancora arrivato",
-        "a": "È in consegna oggi entro le 18. Ti ho mandato il link per seguirlo.",
-        "tag": "Ordine 4821 trovato nel gestionale",
-        "hand": "Risolta senza operatore"
-      },
-      "docs": {
-        "kind": "Fattura n. 318",
-        "from": "Fornitore",
-        "fromV": "Metalli Nord S.r.l.",
-        "order": "Ordine",
-        "orderV": "ORD-2291",
-        "total": "Totale",
-        "totalV": "4.812,00 €",
-        "price": "Prezzo unitario",
-        "priceV": "12,40 €",
-        "flag": "Prezzo diverso dall’ordine: passa a te",
-        "done": "Le altre 37 di oggi sono registrate",
-        "read": "letta in 4 secondi",
-        "priceNote": "ordine a 11,90 €"
-      },
-      "dept": {
-        "steps": [
-          "Email del cliente letta",
-          "Ordine creato nel gestionale",
-          "Sconto del 5% richiesto",
-          "Conferma inviata al cliente"
-        ],
-        "ok": "Approvato da Marco",
-        "log": "Oggi 14 ordini gestiti, 2 aspettano te"
-      },
-      "sales": {
-        "when": "Richiesta arrivata alle 22:41",
-        "who": "Studio Ferri, 12 postazioni",
-        "budget": "Budget indicato",
-        "budgetV": "8–10 mila €",
-        "prio": "Priorità alta",
-        "quote": "Preventivo P-118",
-        "quoteV": "9.360 €",
-        "sent": "Inviato, richiamo fissato giovedì"
-      },
-      "web": {
-        "url": "tuaazienda.it",
-        "h": "Il tuo prodotto, spiegato bene",
-        "cta": "Richiedi un preventivo",
-        "bot": "Posso aiutarti a scegliere?",
-        "toast": "Nuova richiesta dal sito"
-      }
-    }
+    "moreCta": "Analisi gratuita"
   },
   "roi": {
     "title": "Quanto vale il tempo ripetitivo",

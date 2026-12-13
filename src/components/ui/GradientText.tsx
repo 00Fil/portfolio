@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, type CSSProperties, type ReactNode } from "react";
+import { isLow } from "@/lib/perf";
 
 /** Testo con riempimento a gradiente animato (varianti linear, flow, conic) e bagliore opzionale. */
 const VARIANTS = ["linear", "flow", "conic"] as const;
@@ -72,6 +73,9 @@ export function GradientText({
     let frames = 0;
     let last = 0;
     let alive = true;
+    let painted = 0;
+    // sui dispositivi lenti il gradiente resta fermo; altrove si ridipinge al massimo 30 volte al secondo
+    const low = isLow();
 
     const paint = () => {
       const s = settingsRef.current;
@@ -127,7 +131,10 @@ export function GradientText({
       st.vy += ((st.y - st.py) * k - st.vy * 2 * Math.sqrt(k)) * dt;
       st.px += st.vx * dt;
       st.py += st.vy * dt;
-      paint();
+      if (now - painted >= 32) {
+        painted = now;
+        paint();
+      }
       const settling = Math.abs(st.pull - target) > 0.001 || Math.abs(st.vx) + Math.abs(st.vy) > 0.001;
       if (!st.visible || (paused && !settling)) return;
       // nascosto (visibility o opacità a zero) non si ridipinge: si riprova più tardi
@@ -138,6 +145,7 @@ export function GradientText({
       raf = requestAnimationFrame(tick);
     };
     const wake = () => {
+      if (low) return void paint();
       if (raf || !alive) return;
       last = performance.now();
       raf = requestAnimationFrame(tick);
