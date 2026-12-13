@@ -134,7 +134,7 @@ export const SERVICES: Service[] = [
     slug: "reparti-ai",
     key: "dept",
     share: 50,
-    label: { it: "Reparti AI", en: "AI departments" },
+    label: { it: "Back office", en: "Back office" },
     title: { it: "Reparti AI", en: "AI departments" },
     short: {
       it: "Agenti che portano avanti interi flussi di back office, ordini, acquisti e amministrazione, con una persona che supervisiona.",

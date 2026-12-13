@@ -65,7 +65,7 @@ export const COVERS: Cover[] = [
   {
     slug: "relay",
     theme: { bg: "#05070F", fg: "#F2F2F0", fg2: "#9a9caa", acc: "#4D7CFF", acc2: "#5C9DFF", surface: "#10131d", light: false },
-    label: { it: "Windows, macOS, Linux, iOS e Android · Progetto personale · 2026", en: "Windows, macOS, Linux, iOS and Android · Personal project · 2026" },
+    label: { it: "Windows, macOS, Linux, iOS e Android · Prodotto interno · 2026", en: "Windows, macOS, Linux, iOS and Android · In-house product · 2026" },
     def: {
       it: "Le app che passano appunti, screenshot e file tra computer e telefono in un istante, su ogni sistema. Le cuffie seguono il dispositivo che stai usando.",
       en: "Apps that move clipboard, screenshots and files between computer and phone in an instant, on every system. Headphones follow the device you are using.",
@@ -75,7 +75,7 @@ export const COVERS: Cover[] = [
   {
     slug: "unispace",
     theme: { bg: "#0C0D0F", fg: "#F3EEE6", fg2: "#A9A49B", acc: "#3F9C97", acc2: "#EE8A6C", surface: "#121316", light: false },
-    label: { it: "Piattaforma web · Progetto personale · 2026", en: "Web platform · Personal project · 2026" },
+    label: { it: "Piattaforma web · Prodotto interno · 2026", en: "Web platform · In-house product · 2026" },
     def: {
       it: "Strumenti per chi studia. Le lezioni registrate perdono i silenzi, scorrono più veloci e arrivano già trascritte, formule comprese.",
       en: "Tools for students. Recorded lectures lose their silences, play faster and arrive already transcribed, formulas included.",

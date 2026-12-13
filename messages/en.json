@@ -525,7 +525,7 @@
         "q": "Hi, my order 4821 hasn’t arrived yet",
         "a": "It’s out for delivery today by 6 pm. I’ve sent you the tracking link.",
         "tag": "Order 4821 · out for delivery",
-        "hand": "Return requested · passed to Julia"
+        "hand": "Resolved · no operator needed"
       },
       "docs": {
         "kind": "Supplier invoice",
@@ -536,8 +536,8 @@
         "total": "Total",
         "totalV": "€4,812.00",
         "price": "Unit price",
-        "priceV": "€12.40 · order €11.90",
-        "flag": "Price differs from order",
+        "priceV": "€12.40",
+        "flag": "Ordered at €11.90: price differs",
         "done": "Recorded"
       },
       "dept": {
@@ -548,7 +548,7 @@
           "Confirmation sent"
         ],
         "wait": "Waiting for approval",
-        "ok": "Approved by Mark",
+        "ok": "Approved",
         "log": "Today: 14 orders handled, 2 waiting for you"
       },
       "sales": {

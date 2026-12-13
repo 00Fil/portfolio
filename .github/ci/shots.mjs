@@ -74,7 +74,7 @@ await full("home-en-mobile", "/en", { width: 390, height: 844 }, "dark", true);
   const xs = [];
   await p.exposeFunction("__push", (v) => xs.push(v));
   await p.evaluate(() => {
-    const bub = [...document.querySelectorAll("nav [style*='translate3d']")][0];
+    const bub = document.querySelector("[data-bubble]");
     const loop = () => {
       const m = bub && /translate3d\(([-\d.]+)px/.exec(bub.style.transform);
       if (m) window.__push(Number(m[1]));
@@ -86,7 +86,7 @@ await full("home-en-mobile", "/en", { width: 390, height: 844 }, "dark", true);
   await tab.tap();
   await p.waitForTimeout(2600);
   const jumps = xs.slice(1).map((v, i) => Math.abs(v - xs[i]));
-  report.tabBar = { frames: xs.length, maxStep: Math.max(0, ...jumps).toFixed(1), from: xs[0], to: xs[xs.length - 1] };
+  report.tabBar = { frames: xs.length, maxStep: Math.max(0, ...jumps).toFixed(1), from: xs[0], to: xs[xs.length - 1], path: xs.filter((_, i) => i % 6 === 0).map((v) => Math.round(v)).join(" ") };
   await p.screenshot({ path: `${OUT}/tabbar-after-tap.jpg`, type: "jpeg", quality: 70 });
   await ctx.close();
 }

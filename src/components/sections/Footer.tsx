@@ -19,6 +19,8 @@ export function Footer({ withContact = true }: { withContact?: boolean }) {
     profile.linkedin && { href: profile.linkedin, label: t("linkedin"), ext: true },
     profile.github && { href: profile.github, label: t("github"), ext: true },
     cv && { href: cv, label: t("cv"), download: true },
+    { href: "#brief", label: tn("quote") },
+    { href: `/${locale}/accedi`, label: tn("stripLabel") },
   ].filter(Boolean) as { href: string; label: string; ext?: boolean; download?: boolean }[];
   const head = "mb-5 font-mono text-[11.5px] uppercase tracking-[0.1em] text-ink-3";
   const link = "relative inline-block text-ink-2 transition-colors duration-300 hover:text-ink after:absolute after:-bottom-0.5 after:left-0 after:h-px after:w-full after:origin-right after:scale-x-0 after:bg-current after:transition-transform after:duration-500 hover:after:origin-left hover:after:scale-x-100";

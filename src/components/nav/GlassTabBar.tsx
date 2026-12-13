@@ -662,7 +662,7 @@ export function GlassTabBar({ tabs, navLabel, detail, plain = false }: Props) {
 
         {/* 5) bolla: rifrange la capsula stessa, icone comprese */}
         <div className="pointer-events-none absolute inset-x-0 bottom-0" style={{ height: ROW_H, padding: `${PAD_Y}px ${PAD_X}px` }} aria-hidden>
-          <div ref={bubbleRef} className="relative will-change-transform" style={{ width: pillW, height: pillH, transformOrigin: "50% 50%" }}>
+          <div ref={bubbleRef} data-bubble className="relative will-change-transform" style={{ width: pillW, height: pillH, transformOrigin: "50% 50%" }}>
             <div className="absolute inset-0 overflow-hidden" style={{ borderRadius: pillH / 2 }}>
               <div
                 className="absolute inset-y-0 left-0"

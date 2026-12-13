@@ -525,7 +525,7 @@
         "q": "Ciao, il mio ordine 4821 non è ancora arrivato",
         "a": "È in consegna oggi entro le 18. Ti ho mandato il link per seguirlo.",
         "tag": "Ordine 4821 · in consegna",
-        "hand": "Reso richiesto · passato a Giulia"
+        "hand": "Risolta · nessun operatore coinvolto"
       },
       "docs": {
         "kind": "Fattura passiva",
@@ -536,8 +536,8 @@
         "total": "Totale",
         "totalV": "4.812,00 €",
         "price": "Prezzo unitario",
-        "priceV": "12,40 € · ordine 11,90 €",
-        "flag": "Prezzo diverso dall’ordine",
+        "priceV": "12,40 €",
+        "flag": "Ordine a 11,90 €: prezzo diverso",
         "done": "Registrata"
       },
       "dept": {
@@ -548,7 +548,7 @@
           "Conferma inviata al cliente"
         ],
         "wait": "In attesa di approvazione",
-        "ok": "Approvato da Marco",
+        "ok": "Approvato",
         "log": "Oggi: 14 ordini gestiti, 2 in attesa di te"
       },
       "sales": {

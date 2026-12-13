@@ -38,9 +38,15 @@
 }
 @media (min-width: 1024px) {
   .card { min-height: 0; padding: 28px; }
-  .wide { flex-direction: row; gap: 28px; }
-  .wide .text { flex: 1 1 0; }
-  .wide .stage { flex: 1.1 1 0; margin-top: 0; }
+  .wide { flex-direction: row; gap: 24px; }
+  .wide .text { flex: 0 0 41%; min-width: 0; }
+  .wide .title { font-size: clamp(26px, 2.1vw, 32px); }
+  .wide .short { font-size: 14px; }
+  .wide .stage { flex: 1 1 0; min-width: 0; margin-top: 0; align-items: center; }
+  .big .stage { align-items: center; }
+  .big .panel { padding: 20px; }
+  .big .bub { font-size: 15.5px; padding: 11px 15px; }
+  .big .msgs { gap: 12px; margin-top: 16px; }
 }
 /* il colore di fondo di ogni servizio: due macchie sfocate, ferme (nessun ridisegno) */
 .card::before {
@@ -175,7 +181,7 @@
 .typing i { height: 6px; width: 6px; border-radius: 99px; background: #0b1a22; opacity: 0.5; }
 
 /* documento */
-.doc { display: grid; gap: 8px; }
+.doc { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
 .field { display: flex; align-items: center; justify-content: space-between; gap: 12px; border-radius: 12px; padding: 8px 10px; font-size: 13px; background: rgba(255, 255, 255, 0.04); }
 .field b { font-weight: 500; color: #f2f2f0; text-align: right; }
 .field span { color: rgba(242, 242, 240, 0.55); }
@@ -183,7 +189,7 @@
 .tick { display: inline-flex; height: 18px; width: 18px; flex: none; align-items: center; justify-content: center; border-radius: 99px; color: #0b1f14; background: #4cc38a; }
 
 /* flusso */
-.flow { display: grid; gap: 8px; }
+.flow { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
 .node { display: flex; align-items: center; gap: 10px; border-radius: 14px; padding: 9px 11px; font-size: 13px; background: rgba(255, 255, 255, 0.05); }
 .num { display: inline-flex; height: 22px; width: 22px; flex: none; align-items: center; justify-content: center; border-radius: 8px; font: 500 11px/1 var(--font-geist-mono, ui-monospace, monospace); color: #0b1a22; background: #5ec4ff; }
 
@@ -192,7 +198,7 @@
 .bar { display: flex; align-items: center; gap: 6px; height: 26px; padding: 0 10px; background: #e7e4de; }
 .bar i { height: 7px; width: 7px; border-radius: 99px; background: rgba(0, 0, 0, 0.18); }
 .url { margin-left: 8px; font-size: 11px; color: rgba(0, 0, 0, 0.5); }
-.page { position: relative; padding: 18px 16px 16px; }
+.page { position: relative; padding: 18px 16px 58px; }
 .hl { max-width: 16ch; font-size: 19px; font-weight: 600; line-height: 1.1; letter-spacing: -0.03em; }
 .btn { display: inline-flex; height: 28px; align-items: center; margin-top: 12px; padding: 0 12px; border-radius: 99px; font-size: 12px; color: #fff; background: #16161a; }
 .bot { position: absolute; right: 12px; bottom: 12px; max-width: 60%; border-radius: 14px 14px 4px 14px; padding: 8px 10px; font-size: 12px; color: #0b1a22; background: #cfeeff; box-shadow: 0 10px 24px -12px rgba(0, 0, 0, 0.4); }
