@@ -1,21 +1,19 @@
 /**
- * Dati personali. Tutto ciò che va completato prima della pubblicazione sta qui.
+ * Dati del marchio. Il nome e' provvisorio: cambiandolo qui cambia ovunque (titoli, logo, intro, piè di pagina, card).
  * Un campo vuoto ("") nasconde l'elemento corrispondente.
  */
 export const profile = {
-  /** Nome come appare nell'hero e nel titolo. */
-  name: "Filippo Corsini",
-  /** Foto in /public (es. "/me.jpg"). Vuota: al suo posto la visuale di Relay. */
-  photo: "",
+  /** Nome del marchio: logo, titoli e firma. */
+  name: "Ardesia",
   city: "Brescia",
   email: "",
-  github: "https://github.com/00Fil",
+  github: "",
   linkedin: "",
   instagram: "",
   /** Numero WhatsApp in formato internazionale senza spazi né +, es. "393331234567". */
   whatsapp: "",
-  /** Percorsi dei CV in /public, per lingua. */
-  cv: { it: "/cv/filippo-corsini-cv-it.pdf", en: "/cv/filippo-corsini-cv-en.pdf" },
+  /** Documenti scaricabili in /public, per lingua (vuoti: nessun tasto). */
+  cv: { it: "", en: "" },
   site: "https://example.com",
   /** Area clienti inclusa in ogni progetto: link agli store e alla versione web. Vuoti: i tasti puntano a "#". */
   clientArea: { ios: "", android: "", web: "" },

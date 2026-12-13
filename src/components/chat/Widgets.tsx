@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { ArrowUpRight, CalendarClock, Check, FileText, LayoutDashboard } from "lucide-react";
+import { ArrowUpRight, Calculator, CalendarClock, Check, LayoutDashboard } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
 import type { Widget } from "@/content/assistant";
@@ -65,7 +65,7 @@ function ProjectRow({ slug, locale }: { slug: string; locale: Locale }) {
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
-/** Passaggio a Filippo: nome ed email, poi la conversazione gli arriva per intero. */
+/** Passaggio al team: nome ed email, poi la conversazione arriva per intero. */
 function Handoff({ t, lines }: { t: ChatText; lines: () => Line[] }) {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -141,13 +141,13 @@ export function WidgetView({ w, t, locale, lines }: { w: Widget; t: ChatText; lo
           {arrow}
         </Bead>
       );
-    case "cv":
+    case "roi":
       return (
-        <Bead as="a" radius={16} href={profile.cv[locale]} download className={row}>
+        <Bead as={Link} radius={16} href="/#roi" className={row}>
           <span className="flex h-10 w-10 shrink-0 items-center justify-center text-ink">
-            <FileText size={18} strokeWidth={1.7} aria-hidden />
+            <Calculator size={18} strokeWidth={1.7} aria-hidden />
           </span>
-          <span className="flex-1 text-[14px] font-medium text-ink">{t.cv}</span>
+          <span className="flex-1 text-[14px] font-medium text-ink">{t.roi}</span>
           {arrow}
         </Bead>
       );

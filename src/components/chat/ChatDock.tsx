@@ -54,7 +54,7 @@ export function AppIcon({ size = 38, listening = false }: { size?: number; liste
 /**
  * Chat di supporto sempre a portata: si presenta come una notifica di sistema (in alto a destra come su macOS,
  * in alto al centro come su iOS), si apre in una finestra di vetro acrilico e, quando serve, passa la
- * conversazione a Filippo. Si apre anche dal menu dei contatti (evento `chat:open`).
+ * conversazione al team. Si apre anche dal menu dei contatti (evento `chat:open`).
  */
 function ChatDockInner() {
   const t = (useMessages() as unknown as { chat: ChatText }).chat;

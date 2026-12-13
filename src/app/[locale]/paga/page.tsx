@@ -6,6 +6,7 @@ import { euro, type Payment } from "@/lib/client-shared";
 import { settle } from "@/lib/pay";
 import { getCheckout, stripeReady } from "@/lib/stripe";
 import s from "@/components/pay/pay.module.css";
+import { profile } from "@/content/profile";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "Paga", robots: { index: false, follow: false } };
@@ -28,7 +29,7 @@ export default async function FreePay({ params, searchParams }: { params: Promis
         <div className={s.col}>
           <div className={s.card}>
             <div className={s.top}>
-              <span>Filippo Corsini</span>
+              <span>{profile.name}</span>
               <span>{done ? "Saldato" : "Pagamento"}</span>
             </div>
             <div>

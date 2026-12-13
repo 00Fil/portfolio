@@ -1,15 +1,13 @@
 {
   "meta": {
-    "title": "{name} — Sviluppatore software",
-    "description": "Progetto e sviluppo software su commissione: app native, piattaforme web e strumenti interni. Studente di Ingegneria Informatica all’Università di Brescia."
+    "title": "{name} — Agenti AI per le aziende",
+    "description": "Agenti AI per assistenza clienti, controllo documenti e back office, collegati ai sistemi che usi già. Pilota in 2–4 settimane con risultati misurati. E siti web completi."
   },
   "nav": {
     "label": "Sezioni",
     "home": "Inizio",
     "work": "Lavori",
     "approach": "Servizi",
-    "stack": "Competenze",
-    "path": "Percorso",
     "contact": "Contatti",
     "back": "Lavori",
     "language": "Lingua",
@@ -17,14 +15,14 @@
     "soundOff": "Audio spento",
     "skip": "Vai al contenuto",
     "faq": "Domande",
-    "menuWork": "Progetti",
+    "menuWork": "Lavori",
     "allWork": "Tutti i lavori",
     "menuContact": "Contatti",
-    "write": "Scrivimi",
+    "write": "Scrivici",
     "toLight": "Tema chiaro",
     "toDark": "Tema scuro",
     "menuServices": "Tutti i servizi",
-    "quote": "Prenota una chiamata",
+    "quote": "Analisi gratuita",
     "stripLabel": "Area clienti",
     "stripLead": "Area clienti inclusa in ogni progetto.",
     "strip": "Parli con il team, chiedi modifiche e segui l’avanzamento, dall’app o dal sito.",
@@ -32,75 +30,55 @@
     "stripWeb": "Sito",
     "stripMobile": "Area clienti in ogni progetto",
     "toSection": "Vai alla sezione",
-    "contactCta": "Contattami",
+    "contactCta": "Contattaci",
     "tabShort": {
       "home": "Inizio",
       "approach": "Servizi",
+      "roi": "Risparmio",
       "work": "Lavori",
-      "path": "Percorso",
-      "stack": "Stack",
       "contact": "Contatti"
-    }
+    },
+    "roi": "Risparmio"
   },
   "hero": {
-    "a": "Sviluppo",
-    "em": "software",
-    "b": "su misura, dall’idea",
-    "c": "al rilascio",
-    "lead": "Sono {name}. Realizzo software su misura per aziende e professionisti: piattaforme web, app per telefono e computer, sistemi con AI che automatizzano i processi. Seguo ogni progetto dall’analisi al rilascio e resto il riferimento anche dopo.",
-    "status": "Disponibile per nuovi progetti",
-    "work": "Vedi i lavori",
-    "contact": "Prenota una chiamata",
-    "h1": "Progetto e sviluppo software, hardware, app, siti web e sistemi AI su misura per ristorazione, industria, negozi, studi medici e formazione.",
+    "a": "",
+    "em": "",
+    "b": "",
+    "c": "",
+    "lead": "Agenti AI che rispondono ai clienti, controllano i documenti e portano avanti interi flussi di back office, collegati ai sistemi che usi già. Si parte da un pilota sul processo che ti costa di più, con risultati misurati.",
+    "status": "Analisi gratuita · risposta entro 24 ore",
+    "work": "Calcola il risparmio",
+    "contact": "Prenota l’analisi gratuita",
+    "h1": "Agenzia AI: assistenza clienti, controllo documenti e reparti di back office con agenti AI, e siti web completi.",
     "where": "Brescia, IT",
     "lines": [
       [
-        "Progetto",
-        "@",
-        "e sviluppo"
-      ],
-      [
-        "~",
+        "Mettiamo",
         "#",
-        "su misura"
+        "l’AI"
       ],
       [
-        "per",
-        "%"
+        "al lavoro nel tuo",
+        "~"
       ]
     ],
     "words": [
-      "software",
-      "hardware",
-      "app",
-      "siti web",
-      "sistemi AI"
-    ],
-    "proof": [
-      [
-        "150+",
-        "famiglie usano ogni giorno un mio software"
-      ],
-      [
-        "3",
-        "prodotti online, dall’idea al rilascio"
-      ],
-      [
-        "24 h",
-        "per la prima risposta"
-      ]
+      "customer service",
+      "back office",
+      "ufficio ordini",
+      "reparto vendite",
+      "ufficio acquisti"
     ],
     "sectors": [
-      "la ristorazione",
       "l’industria",
-      "i negozi",
-      "gli studi medici",
-      "la formazione"
+      "il commercio",
+      "la logistica",
+      "i servizi"
     ]
   },
   "work": {
     "title": "Lavori",
-    "lead": "Tre prodotti, seguiti dall’idea alla messa online.",
+    "lead": "Prodotti che abbiamo progettato e messo in produzione, usati ogni giorno.",
     "view": "Apri",
     "open": "Apri il progetto",
     "case": "Leggi il caso studio",
@@ -137,54 +115,39 @@
     },
     "discover": "Scopri"
   },
-  "stack": {
-    "title": "Competenze",
-    "lead": "Dal codice alla messa online: linguaggi, framework e pratiche che uso ogni giorno.",
-    "groups": {
-      "languages": "Linguaggi",
-      "frontend": "Frontend e SEO",
-      "backend": "Backend e API",
-      "native": "App native",
-      "data": "Database",
-      "devops": "DevOps e cloud",
-      "quality": "Qualità e test",
-      "foundations": "Fondamenti",
-      "ai": "AI e ottimizzazione"
-    }
-  },
   "faq": {
     "title": "Domande frequenti",
     "lead": "Le risposte alle domande che arrivano prima di ogni progetto.",
     "items": [
       {
-        "q": "Quanto costa un progetto?",
-        "a": "Dipende da cosa serve. Dopo una prima chiamata ricevi un preventivo scritto con costi, tempi e cosa è incluso, così sai fin dall’inizio quanto spenderai."
+        "q": "Quanto costa?",
+        "a": "Dipende dal processo e dai sistemi da collegare. Dopo l’analisi gratuita ricevi una proposta scritta con il costo del pilota separato da quello della messa in produzione, così sai cosa paghi a ogni passo."
       },
       {
-        "q": "In quanto tempo è pronto?",
-        "a": "Un sito aziendale richiede di solito alcune settimane, una piattaforma su misura qualche mese. I tempi esatti sono nel preventivo, con consegne intermedie che puoi provare."
+        "q": "In quanto tempo vedo i risultati?",
+        "a": "Il pilota dura da due a quattro settimane e si chiude con numeri misurati sul tuo processo: ore risparmiate, errori, tempi di risposta. Un sito completo richiede di solito da quattro a otto settimane."
       },
       {
-        "q": "Di chi sono il codice e i dati?",
-        "a": "Tuoi. Alla consegna ricevi codice, accessi e documentazione; i dati restano sui tuoi server o su servizi intestati a te."
+        "q": "I miei dati sono al sicuro?",
+        "a": "I dati restano su server in UE o nella tua infrastruttura, con accessi per ruolo e un registro di ogni operazione. I modelli che usiamo non si addestrano sui tuoi dati."
       },
       {
-        "q": "Cosa succede dopo la consegna?",
-        "a": "Resto il riferimento: assistenza, aggiornamenti di sicurezza e nuove funzioni, con un accordo di manutenzione se ti serve."
+        "q": "E se l’AI sbaglia?",
+        "a": "Ogni agente lavora con regole e limiti scritti, risponde solo con i tuoi dati e passa a una persona quando non è sicuro. Le operazioni importanti aspettano un’approvazione, e nel pilota misuriamo gli errori prima di estendere."
       },
       {
-        "q": "Lavori anche fuori Brescia?",
-        "a": "Sì, da remoto con aziende in tutta Italia e all’estero, in italiano e in inglese. Per i progetti in zona possiamo vederci di persona."
+        "q": "Funziona con i programmi che usiamo?",
+        "a": "Gli agenti si collegano a gestionali, CRM, email, fogli di calcolo e portali tramite API, file o email. Nella prima chiamata verifichiamo i tuoi sistemi."
       },
       {
-        "q": "Posso partire dal software che ho già?",
-        "a": "Sì. Analizzo cosa c’è, tengo quello che funziona e lo collego o lo rinnovo un pezzo alla volta, senza fermare il lavoro."
+        "q": "E il GDPR e l’AI Act?",
+        "a": "Progettiamo ogni agente tenendo conto di GDPR e AI Act: trasparenza verso chi parla con l’AI, supervisione umana, registro delle operazioni e documentazione tecnica."
       }
     ]
   },
   "contact": {
     "title": "Contatti",
-    "lead": "Per un progetto, una collaborazione o una consulenza tecnica.",
+    "lead": "Per un progetto, un pilota o una consulenza.",
     "copy": "Copia email",
     "copied": "Copiato",
     "github": "GitHub",
@@ -199,7 +162,7 @@
     "stack": "Competenze",
     "source": "Codice",
     "problem": "Problema",
-    "built": "Cosa ho costruito",
+    "built": "Cosa abbiamo costruito",
     "decisions": "Decisioni tecniche",
     "limits": "Limiti",
     "next": "Progetto successivo",
@@ -213,12 +176,12 @@
     "systemNav": "La barra di navigazione di questo sito, con il suo vetro e la sua fisica a molla, viene da Relay."
   },
   "footer": {
-    "made": "Progettato e sviluppato da me, con Next.js e GSAP.",
+    "made": "Progettato e sviluppato internamente.",
     "top": "Torna su",
-    "q": "Hai un progetto in mente?",
+    "q": "Quale reparto vuoi alleggerire per primo?",
     "a": "Parliamone.",
-    "cta": "Prenota una chiamata",
-    "available": "Disponibile per nuovi progetti",
+    "cta": "Prenota l’analisi gratuita",
+    "available": "Analisi gratuita · risposta entro 24 ore",
     "country": "Italia",
     "pages": "Pagine",
     "services": "Servizi",
@@ -228,59 +191,9 @@
     "title": "Pagina non trovata",
     "home": "Torna all’inizio"
   },
-  "story": {
-    "title": "Percorso",
-    "lead": "Una formazione tecnica solida, l’università e progetti reali già in uso.",
-    "chapters": [
-      {
-        "tag": "Formazione",
-        "title": "Diploma di Perito Informatico",
-        "body": "Istituto tecnico, indirizzo Informatica e Telecomunicazioni: programmazione, reti, sistemi e basi di dati.",
-        "value": 5,
-        "unit": "anni di istituto tecnico",
-        "big": "2021–26"
-      },
-      {
-        "tag": "Università",
-        "title": "Ingegneria Informatica",
-        "body": "Università degli Studi di Brescia. Matematica, algoritmi e sistemi, messi subito alla prova nei progetti.",
-        "value": 180,
-        "unit": "crediti della triennale",
-        "big": "2026 →"
-      },
-      {
-        "tag": "Lavoro",
-        "title": "Sviluppatore freelance",
-        "body": "Software su misura per aziende e professionisti, dall’analisi alla messa online. Tra i lavori, la piattaforma di un centro didattico.",
-        "value": 3,
-        "unit": "prodotti online, dall’idea al rilascio",
-        "big": "Oggi"
-      },
-      {
-        "tag": "Progetto per un cliente",
-        "title": "CreaCloud",
-        "body": "Il gestionale di un centro studio privato: calendarizza le lezioni di oltre 150 famiglie incrociando le richieste dei genitori, gli impegni dei ragazzi e le disponibilità dei tutor.",
-        "value": 150,
-        "suffix": "+",
-        "unit": "famiglie con le lezioni in calendario",
-        "big": "CreaCloud",
-        "project": "creacloud"
-      },
-      {
-        "tag": "Progetto personale",
-        "title": "Relay",
-        "body": "App native per Windows, macOS, Linux, iOS e Android e un server che le collega, con un design system disegnato da zero.",
-        "value": 45,
-        "unit": "ore di sviluppo, distribuzione in arrivo",
-        "suffix": "+",
-        "big": "Relay",
-        "project": "relay"
-      }
-    ]
-  },
   "method": {
     "label": "Metodo",
-    "title": "Come lavoro",
+    "title": "Come lavoriamo",
     "lead": "Cinque fasi gestite come un progetto: obiettivi, piano, avanzamento e rilascio sempre sotto controllo.",
     "phases": [
       {
@@ -368,540 +281,68 @@
       }
     ]
   },
-  "cv": {
-    "title": "Curriculum",
-    "lead": "Esperienze, progetti e competenze in un foglio.",
-    "download": "Scarica il PDF"
-  },
-  "services": {
-    "title": "Servizi",
-    "lead": "Dal sito alla piattaforma completa: progetto, sviluppo e messa online, con un solo referente.",
-    "w": {
-      "url": "tuosito.it",
-      "lcp": "Caricamento",
-      "inp": "Reattività",
-      "cls": "Stabilità",
-      "geoLabel": "Assistente AI",
-      "geoQ": "Chi può sviluppare un gestionale su misura a Brescia?",
-      "geoA": "Per un gestionale su misura a Brescia puoi rivolgerti a uno sviluppatore che segua progetto, sviluppo e assistenza nel tempo: tra i profili citati c’è",
-      "frame": "Prenotazione",
-      "designTitle": "Lezione di matematica",
-      "designSub": "Giovedì 14 novembre",
-      "designCta": "Conferma",
-      "ai1": "Email con l’ordine in PDF",
-      "ai2": "Lettura e controllo con AI",
-      "ai3": "Gestionale aggiornato",
-      "ai4": "Conferma al cliente",
-      "order": "Ordine",
-      "pending": "In attesa",
-      "paid": "Pagato",
-      "item1": "Felpa · M",
-      "item2": "Spedizione",
-      "total": "Totale",
-      "passed": "superati",
-      "online": "Online",
-      "backup": "backup",
-      "hwDevice": "Sensore magazzino",
-      "hwTemp": "Temperatura",
-      "hwHum": "Umidità",
-      "hwOnline": "3 sensori collegati",
-      "hwAlert": "Ti avviso se supera i 6 °C",
-      "webNav1": "Cuffie",
-      "webNav2": "Casse",
-      "webNav3": "Accessori",
-      "webCta": "Contattaci",
-      "webKicker": "ENERGIA · INDUSTRIA",
-      "webTitle": "Energia pulita per l’industria che cresce.",
-      "webBtn1": "Richiedi un’analisi",
-      "webBtn2": "Scopri di più",
-      "webStat1": "impianti attivi",
-      "webStat2": "paesi serviti",
-      "webStat3": "assistenza",
-      "webSec": "Soluzioni per ogni impianto",
-      "webCard1": "Fotovoltaico",
-      "webCard2": "Accumulo",
-      "webCard3": "Monitoraggio",
-      "webCardSub": "Progetto, installazione e controllo da remoto.",
-      "seoClicks": "Visite da Google",
-      "seoPos": "Posizione media",
-      "seoMonths": "Gen Mar Mag Lug Set Nov",
-      "seoPass": "Superati",
-      "geoReply": "Rispondi a Claude…",
-      "designType": "Serif · Sans · Mono",
-      "designGhost": "Annulla",
-      "designToggle": "Animazioni",
-      "aiDoc": "Ordine_Rossi.pdf",
-      "aiF1": "Cliente",
-      "aiF2": "Articolo",
-      "aiF3": "Quantità",
-      "aiAgent": "Assistente AI",
-      "aiS1": "Ordine letto",
-      "aiS2": "Prezzi e magazzino controllati",
-      "aiS3": "Preparato nel gestionale",
-      "aiS4": "Da approvare",
-      "aiAsk": "Da approvare",
-      "aiCustomer": "Rossi Srl · 40 pezzi",
-      "aiApprove": "Approva",
-      "aiDone": "Cliente avvisato",
-      "apiCore": "Il tuo gestionale",
-      "apiPay": "Pagamenti",
-      "apiCrm": "Clienti",
-      "apiCal": "Calendario",
-      "apiLog": "Ordine pagato: fattura e conferma inviate",
-      "shopNew": "Novità",
-      "shopName": "Vaso Onda",
-      "shopSub": "Ceramica fatta a mano",
-      "shopOr": "oppure con carta",
-      "shopPay": "Paga",
-      "shopDone": "Pagamento riuscito",
-      "opsAll": "Tutto funziona",
-      "opsDays": "ultimi 90 giorni",
-      "opsAgo": "90 giorni fa",
-      "opsUp": "online",
-      "opsToday": "oggi",
-      "opsR1": "Copia di sicurezza di stanotte salvata",
-      "opsR2": "Connessione protetta, lucchetto attivo",
-      "opsR3": "Aggiornamento pubblicato senza interruzioni",
-      "hwPlace": "Cella frigo · Cucina",
-      "hwWhere": "Magazzino · sensore installato",
-      "hwOk": "Tutto a posto",
-      "hwChart": "Temperatura · ultime 24 ore",
-      "webToast": "Nuova richiesta di preventivo",
-      "webNew": "Novità",
-      "webSub": "Cuffie wireless con cancellazione del rumore",
-      "webReviews": "1.240 recensioni",
-      "webColor": "Colore",
-      "webC1": "Grafite",
-      "webC2": "Sabbia",
-      "webC3": "Notte",
-      "webAdd": "Aggiungi al carrello",
-      "webAdded": "Aggiunto",
-      "webShip": "Spedizione gratuita · reso entro 30 giorni",
-      "webMore": "Potrebbe piacerti",
-      "webM1": "Halden Mini",
-      "webM2": "Custodia",
-      "webM3": "Supporto",
-      "webCart": "Carrello",
-      "webTotal": "Totale",
-      "webCheckout": "Vai al pagamento",
-      "seoTitle": "Rendimento su Google",
-      "seoRange": "Ultimi 3 mesi",
-      "seoM1": "Clic da Google",
-      "seoM2": "Volte in cui appari",
-      "seoM3": "Chi clicca",
-      "seoM4": "Posizione media",
-      "seoV1": "12.480",
-      "seoV2": "318 mila",
-      "seoV3": "3,9%",
-      "seoV4": "4,2",
-      "seoTipD": "12 novembre",
-      "seoT1": "486 clic",
-      "seoT2": "11.200 volte",
-      "seoT3": "4,3% clicca",
-      "seoT4": "4ª posizione",
-      "aiSt0": "In ascolto",
-      "aiSt1": "Legge la richiesta",
-      "aiSt2": "Controlla il magazzino",
-      "aiSt3": "Calcola la consegna",
-      "aiSt4": "Prepara il preventivo",
-      "aiSt5": "Aspetta il tuo ok",
-      "aiSt6": "Inviato a Rossi Srl",
-      "aiFrom": "Rossi Srl",
-      "aiNow": "adesso",
-      "aiMail": "Ci servono 40 sedie Alba entro venerdì. Riuscite? Ci mandate il prezzo?",
-      "aiQuote": "Preventivo n. 214",
-      "aiRow1": "Sedia Alba × 40",
-      "aiRow1b": "disponibili",
-      "aiRow2": "Consegna venerdì",
-      "aiRow2b": "furgone libero",
-      "aiTotal": "Totale",
-      "aiSend": "Approva e invia",
-      "aiSent": "Inviato",
-      "apiL1": "Pagamento ricevuto",
-      "apiL2": "Cliente salvato",
-      "apiL3": "Appuntamento fissato",
-      "apiL4": "Conferma inviata al cliente",
-      "designS1": "Tanti pezzi sparsi",
-      "designS2": "Una griglia",
-      "designS3": "Ogni cosa al suo posto",
-      "designS4": "Una palette sola",
-      "opsLive": "Online",
-      "opsVisitors": "persone sul sito ora",
-      "opsE1t": "Aggiornamento di sicurezza",
-      "opsE1s": "Installato senza spegnere il sito",
-      "opsE2t": "Copia di sicurezza",
-      "opsE2s": "Salvata ogni notte, in due posti",
-      "opsE3t": "Accesso sospetto",
-      "opsE3s": "Qualcuno prova a entrare con password a caso",
-      "opsBlocked": "Bloccato",
-      "opsE4t": "Online da 214 giorni",
-      "opsE4s": "99,98% del tempo, ti avviso se qualcosa cambia",
-      "hwWarn": "Porta aperta da 3 minuti",
-      "hwBack": "Porta chiusa, temperatura in calo",
-      "hwApp": "Cella frigo",
-      "hwNotif": "La porta è aperta da 3 minuti e la temperatura sale.",
-      "dLayer1": "Pulsante",
-      "dLayer2": "Titolo",
-      "dFill": "Riempimento",
-      "dRadius": "Angoli",
-      "dText": "Carattere",
-      "dKick": "Fattura n. 0428",
-      "dTitle": "€ 2.480,00",
-      "dSub": "Studio Bianchi · scade il 30 novembre",
-      "dBtn": "Paga ora",
-      "aiUser": "Registra l’ordine di Rossi e rispondigli tu.",
-      "aiT1": "Legge l’email di Rossi",
-      "aiT2": "Apre il gestionale",
-      "aiT3": "Crea l’ordine n. 214",
-      "aiT4": "Risponde a Rossi",
-      "aiTab1": "Posta",
-      "aiTab2": "Gestionale",
-      "aiSubj": "Ordine sedie",
-      "aiMailA": "Buongiorno, ci servono",
-      "aiMailB": "40 sedie Alba",
-      "aiMailC": "entro",
-      "aiMailD": "venerdì",
-      "aiMailE": ". Grazie!",
-      "aiReply": "Confermato: 40 sedie Alba, consegna venerdì mattina. Ordine n. 214.",
-      "aiSendBtn": "Invia",
-      "aiSentBtn": "Inviata",
-      "aiNew": "Nuovo ordine",
-      "aiF4": "Consegna",
-      "aiV1": "Rossi Srl",
-      "aiV2": "Sedia Alba",
-      "aiV3": "40",
-      "aiV4": "Venerdì 14",
-      "aiSave": "Salva",
-      "aiSaved": "Ordine n. 214 creato",
-      "webL1": "Interfaccia",
-      "webL2": "Logica",
-      "webL3": "Dati",
-      "opsEnv": "Produzione",
-      "opsRegion": "EU · Francoforte",
-      "opsResp": "Tempo di risposta, ultime 24 ore",
-      "opsUptime": "Disponibilità",
-      "opsUptimeSub": "ultimi 90 giorni",
-      "opsBackup": "Backup",
-      "opsBackupSub": "ogni notte, in due posti",
-      "opsSsl": "Connessione",
-      "opsSslSub": "certificato rinnovato da solo",
-      "opsNet": "Internet",
-      "opsShield": "Protezione DDoS",
-      "opsBlockedN": "bloccate",
-      "opsLb": "Bilanciatore",
-      "opsSrv": "Server",
-      "opsMaint": "Manutenzione",
-      "opsSiteName": "Studio Bianchi",
-      "opsSiteTitle": "Il tuo sorriso, in buone mani",
-      "opsSiteCta": "Prenota una visita",
-      "opsTile1": "Orari",
-      "opsTile2": "Servizi",
-      "opsTile3": "Contatti",
-      "opsCrash": "Guasto",
-      "opsAgent": "Tecnico reperibile",
-      "opsAgentAlert": "SRV-03 non risponde",
-      "opsAgentOk": "Risolto, nessun dato perso",
-      "opsMaintLine": "SRV-02 in aggiornamento",
-      "opsAgentWork": "Al lavoro su SRV-03",
-      "spotCta": "Scopri il servizio",
-      "spotBook": "Prenota una chiamata"
-    },
-    "open": "Scopri",
-    "includes": "Cosa include",
-    "tech": "Tecnologie",
-    "related": "Lavori collegati",
-    "others": "Altri servizi",
-    "cta": "Parliamo del tuo progetto",
-    "ctaLead": "Rispondi a qualche domanda: ti ricontatto con una proposta.",
-    "before": "Prima",
-    "after": "Dopo",
-    "next": "Prossimo servizio",
-    "all": "Tutti i servizi",
-    "spots": {
-      "web": {
-        "s": [
-          [
-            "Prima si disegna",
-            "cosa serve."
-          ],
-          [
-            "Online,",
-            "senza sorprese."
-          ],
-          [
-            "E ti porta",
-            "prenotazioni."
-          ]
-        ],
-        "sub": "Siti e web app su misura"
-      },
-      "seo": {
-        "s": [
-          [
-            "Ti cercano.",
-            "Trovano gli altri."
-          ],
-          [
-            "Sistemiamo il sito,",
-            "un punto alla volta."
-          ],
-          [
-            "Ora trovano",
-            "te."
-          ]
-        ],
-        "sub": "SEO tecnica e prestazioni"
-      },
-      "geo": {
-        "s": [
-          [
-            "Le persone chiedono",
-            "all'AI."
-          ]
-        ],
-        "sub": "Visibilità nelle risposte AI"
-      },
-      "apps": {
-        "s": [
-          [
-            "Dallo store",
-            "al telefono."
-          ],
-          [
-            "La stessa app,",
-            "su ogni schermo."
-          ],
-          [
-            "Funziona anche",
-            "senza rete."
-          ]
-        ],
-        "sub": "App multipiattaforma"
-      },
-      "design": {
-        "s": [
-          [
-            "Progettiamo",
-            "il percorso."
-          ],
-          [
-            "Lo proviamo",
-            "con persone vere."
-          ],
-          [
-            "Più persone",
-            "arrivano in fondo."
-          ]
-        ],
-        "sub": "UI/UX e prototipi"
-      },
-      "ai": {
-        "s": [
-          [
-            "Gli dai",
-            "un compito."
-          ],
-          [
-            "Lavora da solo,",
-            "con i tuoi strumenti."
-          ],
-          [
-            "Tu approvi.",
-            "Lui esegue."
-          ]
-        ],
-        "sub": "AI e sistemi integrati"
-      },
-      "hw": {
-        "s": [
-          [
-            "Le macchine parlano.",
-            "Ti avvisano prima."
-          ],
-          [
-            "Tutto sotto controllo,",
-            "dal telefono."
-          ]
-        ],
-        "sub": "Soluzioni hardware"
-      },
-      "api": {
-        "s": [
-          [
-            "Al centro,",
-            "il tuo software."
-          ],
-          [
-            "Parla con",
-            "tutti gli altri."
-          ],
-          [
-            "Niente più",
-            "copia e incolla."
-          ]
-        ],
-        "sub": "Integrazioni e API"
-      },
-      "shop": {
-        "s": [
-          [
-            "Si compra",
-            "in pochi tocchi."
-          ],
-          [
-            "Ordini e magazzino",
-            "si aggiornano da soli."
-          ]
-        ],
-        "sub": "Negozi online"
-      },
-      "ops": {
-        "s": [
-          [
-            "Ogni giorno,",
-            "migliaia di attacchi."
-          ],
-          [
-            "Il tuo indirizzo,",
-            "protetto."
-          ],
-          [
-            "Aggiornamenti",
-            "che non rompono niente."
-          ],
-          [
-            "Ore 03:12.",
-            "Un server cade."
-          ]
-        ],
-        "sub": "Hosting, sicurezza e assistenza"
-      }
-    },
-    "story": {
-      "ops": {
-        "facts": [
-          {
-            "v": "24/7",
-            "l": "Controllo automatico del sito, giorno e notte, festivi compresi."
-          },
-          {
-            "v": "2 copie",
-            "l": "Di tutto, ogni notte, salvate in due posti diversi."
-          },
-          {
-            "v": "0 fermi",
-            "l": "Per gli aggiornamenti: il sito resta online mentre cambia."
-          }
-        ],
-        "how": {
-          "title": "Come funziona",
-          "lead": "Quattro livelli lavorano insieme dietro al tuo sito. Tu non devi pensare a nessuno di questi.",
-          "steps": [
-            {
-              "t": "Uno scudo davanti al sito",
-              "b": "Ogni visita passa prima da una protezione che ferma traffico falso e attacchi, e tiene pronte le pagine per servirle più in fretta."
-            },
-            {
-              "t": "Un server configurato per te",
-              "b": "Preparato su misura per il tuo progetto, con il tuo dominio e il lucchetto di sicurezza che si rinnova da solo."
-            },
-            {
-              "t": "Aggiornamenti controllati",
-              "b": "Ogni modifica passa da controlli automatici e va online solo se tutto è a posto. Se serve, si torna alla versione precedente in un clic."
-            },
-            {
-              "t": "Copie e controllo continuo",
-              "b": "Ogni notte una copia di tutto. Se qualcosa smette di rispondere ricevo un avviso in pochi secondi, a qualsiasi ora."
-            }
-          ]
-        },
-        "timeline": {
-          "title": "Se qualcosa va storto",
-          "lead": "Succede anche ai servizi migliori. La differenza è cosa accade dopo, minuto per minuto.",
-          "items": [
-            {
-              "at": "03:12",
-              "t": "Il controllo se ne accorge",
-              "b": "Un server smette di rispondere e parte subito l’avviso."
-            },
-            {
-              "at": "03:12",
-              "t": "Il sito resta online",
-              "b": "Le visite passano sugli altri server: chi naviga non nota nulla."
-            },
-            {
-              "at": "03:13",
-              "t": "Prendo in carico il guasto",
-              "b": "Ricevo la notifica e intervengo, anche di notte."
-            },
-            {
-              "at": "03:16",
-              "t": "Tutto ripristinato",
-              "b": "Il server torna in linea, nessun dato perso."
-            },
-            {
-              "at": "08:30",
-              "t": "Ti scrivo un riepilogo",
-              "b": "Cosa è successo, cosa ho fatto e perché non dovrebbe ricapitare. In parole semplici."
-            }
-          ]
-        },
-        "faq": {
-          "title": "Domande",
-          "items": [
-            {
-              "q": "Devo fare qualcosa io?",
-              "a": "No. Il sito e il dominio restano intestati a te; io mi occupo della parte tecnica e ti scrivo solo quando serve una tua decisione."
-            },
-            {
-              "q": "Cosa succede se il sito si ferma di notte?",
-              "a": "Il controllo automatico mi avvisa in pochi secondi, a qualsiasi ora. Intervengo subito e la mattina trovi un riepilogo di cosa è successo."
-            },
-            {
-              "q": "Posso cambiare fornitore in futuro?",
-              "a": "Sì. Codice, dati e accessi sono tuoi: se un giorno vuoi spostarti ti consegno tutto, documentato."
-            },
-            {
-              "q": "Come si paga?",
-              "a": "Con un canone mensile, separato dallo sviluppo. Il prezzo lo decidiamo insieme in base a cosa serve davvero al tuo progetto."
-            }
-          ]
-        },
-        "ui": {
-          "s0t": "Protezione attiva",
-          "s0s": "Ultime 24 ore",
-          "s0r1": "Richieste false fermate",
-          "s0r2": "Pagine servite dalla cache",
-          "s0r3": "Tempo di risposta",
-          "s1t": "Connessione protetta",
-          "s1s": "Certificato valido, rinnovo automatico",
-          "s1r1": "Server",
-          "s1r2": "Stato",
-          "s1v2": "Online",
-          "s2t": "Nuova versione",
-          "s2a": "Controlli automatici superati",
-          "s2b": "Prova su copia del sito",
-          "s2c": "Online, senza interruzioni",
-          "s2d": "Si torna indietro in un clic",
-          "s3t": "Copie di sicurezza",
-          "s3s": "Ultime due settimane",
-          "s3n": "Filippo Corsini",
-          "s3m": "Copia di stanotte salvata in due posti · 03:00"
-        }
-      }
-    }
-  },
   "brief": {
-    "title": "Prenota una chiamata",
+    "title": "Prenota l’analisi gratuita",
     "meta": "30 minuti · Videochiamata",
-    "with": "con Filippo Corsini",
+    "with": "con il team",
     "close": "Chiudi",
     "back": "Indietro",
     "next": "Continua",
     "optional": "facoltativo",
     "edit": "Modifica",
-    "s1": "Di cosa hai bisogno?",
+    "s1": "Cosa vuoi affidare all’AI?",
     "paths": [
+      {
+        "id": "care",
+        "label": "Assistenza clienti",
+        "sub": "Chat, email, WhatsApp, telefono",
+        "q": "Da dove arrivano più richieste?",
+        "multi": true,
+        "opts": [
+          "Email",
+          "WhatsApp",
+          "Chat sul sito",
+          "Telefono"
+        ]
+      },
+      {
+        "id": "docs",
+        "label": "Controllo documenti",
+        "sub": "Fatture, DDT, ordini, contratti",
+        "q": "Quali documenti?",
+        "multi": true,
+        "opts": [
+          "Fatture passive",
+          "DDT e bolle",
+          "Ordini",
+          "Contratti",
+          "Altro"
+        ]
+      },
+      {
+        "id": "dept",
+        "label": "Un reparto o un processo",
+        "sub": "Back office, ordini, acquisti",
+        "q": "Quale reparto?",
+        "opts": [
+          "Ordini e logistica",
+          "Acquisti",
+          "Amministrazione",
+          "Risorse umane",
+          "Un altro processo"
+        ]
+      },
+      {
+        "id": "sales",
+        "label": "Vendite e preventivi",
+        "sub": "Risposte rapide, follow-up",
+        "q": "Cosa ti serve di più?",
+        "opts": [
+          "Rispondere subito alle richieste",
+          "Preparare i preventivi",
+          "Seguire i contatti fino alla firma"
+        ]
+      },
       {
         "id": "web",
         "label": "Sito web",
@@ -910,104 +351,18 @@
         "opts": [
           "Sito nuovo",
           "Rifare quello attuale",
-          "Migliorare quello attuale"
-        ]
-      },
-      {
-        "id": "webapp",
-        "label": "Gestionale o web app",
-        "sub": "Su misura per i tuoi processi",
-        "q": "Cosa vuoi gestire?",
-        "opts": [
-          "Clienti e ordini",
-          "Prenotazioni e calendario",
-          "Magazzino e documenti",
-          "Un altro processo"
-        ]
-      },
-      {
-        "id": "apps",
-        "label": "App",
-        "sub": "Telefono e computer",
-        "q": "Su quali dispositivi?",
-        "multi": true,
-        "opts": [
-          "iPhone",
-          "Android",
-          "Mac",
-          "Windows",
-          "Linux"
-        ]
-      },
-      {
-        "id": "shop",
-        "label": "E-commerce",
-        "sub": "Vendere online",
-        "q": "Cosa vendi?",
-        "opts": [
-          "Prodotti fisici",
-          "Prodotti digitali",
-          "Servizi o prenotazioni"
-        ]
-      },
-      {
-        "id": "ai",
-        "label": "AI e automazioni",
-        "sub": "Meno lavoro manuale",
-        "q": "Cosa vuoi automatizzare?",
-        "opts": [
-          "Email e richieste",
-          "Documenti e dati",
-          "Un assistente per i clienti",
-          "Non lo so ancora"
-        ]
-      },
-      {
-        "id": "seo",
-        "label": "Visibilità online",
-        "sub": "Google e assistenti AI",
-        "q": "Dove vuoi farti trovare?",
-        "opts": [
-          "Su Google",
-          "Su ChatGPT e simili",
-          "In entrambi"
-        ]
-      },
-      {
-        "id": "api",
-        "label": "Integrazioni",
-        "sub": "Collegare i tuoi strumenti",
-        "q": "Cosa vuoi collegare?",
-        "multi": true,
-        "opts": [
-          "Pagamenti",
-          "CRM",
-          "Calendari",
-          "Gestionale esistente",
-          "WhatsApp"
-        ]
-      },
-      {
-        "id": "ops",
-        "label": "Hosting e manutenzione",
-        "sub": "Sempre online e protetto",
-        "q": "Cosa ti serve?",
-        "opts": [
-          "Un hosting nuovo",
-          "Spostare un sito esistente",
-          "Manutenzione continua",
-          "Più sicurezza"
+          "Aggiungere l’AI al sito attuale"
         ]
       },
       {
         "id": "other",
-        "label": "Altro",
-        "sub": "Raccontami tu",
+        "label": "Non lo so ancora",
+        "sub": "Ne parliamo insieme",
         "q": "Di cosa si tratta?"
       }
     ],
     "note": "Qualcosa da aggiungere?",
-    "notePh": "Due righe sul progetto",
+    "notePh": "Due righe sul processo e sui programmi che usate",
     "s3": "Scegli giorno e ora",
     "s4": "I tuoi dati",
     "name": "Nome e cognome",
@@ -1017,51 +372,15 @@
     "sumPath": "Argomento",
     "sumWhen": "Quando",
     "loading": "Cerco gli orari liberi…",
-    "noSlots": "In questi giorni non ho orari liberi. Scrivimi e troviamo un momento.",
+    "noSlots": "In questi giorni non ci sono orari liberi. Scrivici e troviamo un momento.",
     "tz": "Ora italiana",
     "doneTitle": "Chiamata prenotata",
     "doneBody": "Ti arriva un’email con il link della videochiamata.",
     "addCal": "Aggiungi al calendario",
     "done": "Fatto",
-    "calTitle": "Chiamata con Filippo Corsini",
+    "calTitle": "Analisi gratuita",
     "errTaken": "Quell’orario è appena stato preso: scegline un altro.",
     "errGeneric": "Qualcosa non è andato. Controlla i dati e riprova."
-  },
-  "why": {
-    "title": "Perché lavorare con me",
-    "lead": "Lavori direttamente con chi progetta e sviluppa il tuo prodotto: ogni scelta è motivata, ogni costo è dichiarato, e sai sempre a che punto siamo.",
-    "items": [
-      {
-        "kicker": "Comunicazione",
-        "title": "Un unico referente, dall’analisi al lancio",
-        "body": "Parli direttamente con chi progetta e scrive il codice. Nessun intermediario a cui rispiegare le cose: le richieste arrivano intatte e le decisioni si prendono in giorni, non in settimane.",
-        "metric": "1",
-        "metricLabel": "persona da contattare, sempre la stessa"
-      },
-      {
-        "kicker": "Costi",
-        "title": "Prezzo definito prima di iniziare",
-        "body": "Obiettivi, tempi e costi sono messi per iscritto prima della prima riga di codice. Se il progetto cambia, valutiamo insieme l’impatto prima di procedere: nessuna voce inattesa in fattura.",
-        "metric": "0",
-        "metricLabel": "costi non concordati in anticipo"
-      },
-      {
-        "kicker": "Avanzamento",
-        "title": "Lo vedi crescere, passo dopo passo",
-        "body": "Non aspetti la fine per vedere il risultato. Hai sempre a disposizione una versione funzionante da provare: commenti, correggiamo, e arrivi al lancio sapendo esattamente cosa stai pubblicando.",
-        "metric": "24/7",
-        "metricLabel": "accesso alla versione in lavorazione"
-      },
-      {
-        "kicker": "Proprietà",
-        "title": "Il prodotto è tuo, l’assistenza continua",
-        "body": "Codice sorgente, dati e accessi restano di tua proprietà, documentati e trasferibili. Dopo il lancio resto il riferimento per manutenzione, sicurezza e nuove funzioni.",
-        "metric": "100%",
-        "metricLabel": "di codice e dati intestati a te"
-      }
-    ],
-    "cta": "Hai un progetto in mente?",
-    "ctaBtn": "Prenota 30 minuti"
   },
   "auth": {
     "metaTitle": "Accedi",
@@ -1074,7 +393,7 @@
     "hide": "Nascondi password",
     "forgot": "Password dimenticata?",
     "noAccess": "Non sei ancora cliente?",
-    "noAccessCta": "Prenota una chiamata",
+    "noAccessCta": "Prenota l’analisi gratuita",
     "errors": {
       "fields": "Controlla email e password.",
       "wrong": "Email o password non corretti.",
@@ -1129,42 +448,42 @@
     "write": "Scrivi un’email"
   },
   "chat": {
-    "name": "Filippo Corsini",
-    "role": "Supporto e consulenza",
+    "name": "Assistente",
+    "role": "Servizi, costi e tempi",
     "status": "Online",
-    "hello": "Ciao! Sono l’assistente di Filippo. Posso rispondere subito su servizi, prezzi e tempi, o passarti a lui per un consiglio su misura.",
+    "hello": "Ciao! Sono l’assistente del team. Posso rispondere subito su servizi, costi e tempi, o passarti a una persona per un consiglio su misura.",
     "starts": [
-      "Voglio avviare un progetto",
-      "Mi serve supporto",
-      "Vorrei un consiglio",
-      "Quanto costa?"
+      "Voglio automatizzare un processo",
+      "Quanto costa?",
+      "I miei dati sono al sicuro?",
+      "Mi serve supporto"
     ],
     "placeholder": "Messaggio",
     "send": "Invia",
     "close": "Chiudi",
     "open": "Apri la chat",
     "now": "ora",
-    "notifTitle": "Filippo Corsini",
-    "notifBody": "Ciao! Hai un progetto in mente o ti serve una mano? Scrivimi qui.",
-    "fallback": "Su questo preferisco che ti risponda Filippo di persona. Lasciami nome ed email, oppure prenota 30 minuti.",
-    "book": "Prenota una chiamata di 30 minuti",
+    "notifTitle": "Assistente",
+    "notifBody": "Ciao! Quale processo ti porta via più tempo? Scrivimi qui.",
+    "fallback": "Su questo preferisco che ti risponda una persona del team. Lasciami nome ed email, oppure prenota l’analisi gratuita.",
+    "book": "Prenota l’analisi gratuita di 30 minuti",
     "nextFree": "Primo orario libero: {when}",
     "area": "Accedi all’area clienti",
-    "cv": "Scarica il CV",
     "service": "Per {name}:",
-    "project": "Ecco {name}: la pagina racconta il problema, cosa ho costruito e le scelte tecniche.",
+    "project": "Ecco {name}: la pagina racconta il problema, cosa abbiamo costruito e le scelte tecniche.",
     "hName": "Nome",
     "hEmail": "Email",
-    "hSend": "Invia a Filippo",
-    "hDone": "Fatto. Filippo ha ricevuto la conversazione e ti risponde a {email} entro 24 ore.",
-    "hErr": "Controlla nome ed email e riprova."
+    "hSend": "Invia al team",
+    "hDone": "Fatto. Il team ha ricevuto la conversazione e ti risponde a {email} entro 24 ore.",
+    "hErr": "Controlla nome ed email e riprova.",
+    "roi": "Calcola il risparmio"
   },
   "contactMenu": {
-    "status": "Disponibile · risponde entro 24 ore",
-    "book": "Prenota una chiamata",
+    "status": "Disponibili · risposta entro 24 ore",
+    "book": "Prenota l’analisi gratuita",
     "bookSub": "30 minuti, online",
-    "chat": "Scrivimi in chat",
-    "chatSub": "Supporto e consigli",
+    "chat": "Scrivici in chat",
+    "chatSub": "Domande e consigli",
     "email": "Email",
     "copied": "Copiata",
     "linkedin": "LinkedIn",
@@ -1188,5 +507,141 @@
     "flip": "Gira la card",
     "copied": "Copiato",
     "site": "Vai al sito"
+  },
+  "offer": {
+    "title": "Cosa facciamo",
+    "lead": "Agenti AI che si prendono il lavoro ripetitivo dei tuoi reparti, collegati ai sistemi che usi già. E siti che trasformano le visite in clienti.",
+    "open": "scopri come funziona",
+    "more": "Non sai da dove partire? In 30 minuti ti diciamo quale processo conviene affidare all’AI per primo e quanto tempo può restituire al team.",
+    "moreCta": "Analisi gratuita",
+    "demo": {
+      "care": {
+        "ch": [
+          "Chat",
+          "WhatsApp",
+          "Email",
+          "Telefono"
+        ],
+        "q": "Ciao, il mio ordine 4821 non è ancora arrivato",
+        "a": "È in consegna oggi entro le 18. Ti ho mandato il link per seguirlo.",
+        "tag": "Ordine 4821 · in consegna",
+        "hand": "Reso richiesto · passato a Giulia"
+      },
+      "docs": {
+        "kind": "Fattura passiva",
+        "from": "Fornitore",
+        "fromV": "Metalli Nord S.r.l.",
+        "order": "Ordine",
+        "orderV": "ORD-2291",
+        "total": "Totale",
+        "totalV": "4.812,00 €",
+        "price": "Prezzo unitario",
+        "priceV": "12,40 € · ordine 11,90 €",
+        "flag": "Prezzo diverso dall’ordine",
+        "done": "Registrata"
+      },
+      "dept": {
+        "steps": [
+          "Email del cliente letta",
+          "Ordine creato nel gestionale",
+          "Disponibilità verificata",
+          "Conferma inviata al cliente"
+        ],
+        "wait": "In attesa di approvazione",
+        "ok": "Approvato da Marco",
+        "log": "Oggi: 14 ordini gestiti, 2 in attesa di te"
+      },
+      "sales": {
+        "when": "Nuova richiesta · 22:41",
+        "who": "Studio Ferri · 12 postazioni",
+        "budget": "Budget indicato",
+        "budgetV": "8–10 mila €",
+        "prio": "Priorità alta",
+        "quote": "Preventivo P-118",
+        "quoteV": "9.360 €",
+        "sent": "Inviato · follow-up giovedì"
+      },
+      "web": {
+        "url": "tuaazienda.it",
+        "h": "Il tuo prodotto, spiegato bene",
+        "cta": "Richiedi un preventivo",
+        "bot": "Posso aiutarti a scegliere?",
+        "toast": "Nuova richiesta ricevuta"
+      }
+    }
+  },
+  "roi": {
+    "title": "Quanto vale il tempo ripetitivo",
+    "lead": "Quattro numeri sul processo che vuoi alleggerire. Il calcolo avviene solo nel tuo browser.",
+    "ui": {
+      "process": "Processo",
+      "people": "Persone che ci lavorano",
+      "hours": "Ore a testa su attività ripetitive",
+      "cost": "Costo aziendale di un’ora",
+      "share": "Quota che l’AI può gestire",
+      "shareHint": "Valore di partenza tipico per questo processo. Il dato vero si misura nel pilota, sui tuoi casi.",
+      "out1": "Ore restituite al mese",
+      "out2": "Valore del tempo restituito, all’anno",
+      "out3": "Persone a tempo pieno equivalenti",
+      "note": "Stima su 46 settimane lavorative l’anno; una persona a tempo pieno lavora 40 ore a settimana. Non include i costi del progetto: li trovi nella proposta dopo l’analisi.",
+      "cta": "Verifica la stima con noi",
+      "perHour": "/h",
+      "perWeek": "h a settimana"
+    }
+  },
+  "process": {
+    "title": "Come si parte",
+    "lead": "Prima i numeri, poi l’investimento. Ogni passo si chiude con un risultato che puoi verificare.",
+    "steps": [
+      {
+        "n": "Analisi gratuita",
+        "t": "30 minuti",
+        "b": "Ci racconti il processo che ti costa di più. Ti diciamo se l’AI può gestirlo, come, e quanto tempo può restituire al team."
+      },
+      {
+        "n": "Pilota",
+        "t": "2–4 settimane",
+        "b": "Costruiamo l’agente su un caso reale, con i tuoi dati e accanto al tuo team. Misuriamo ore risparmiate, errori e tempi di risposta."
+      },
+      {
+        "n": "In produzione",
+        "t": "Quando i numeri tornano",
+        "b": "Estendiamo l’agente a tutto il flusso, formiamo il team e lo seguiamo nel tempo con un resoconto ogni mese."
+      }
+    ],
+    "trust": [
+      {
+        "t": "Dati al sicuro",
+        "b": "Server in UE o la tua infrastruttura. I modelli non si addestrano sui tuoi dati."
+      },
+      {
+        "t": "Decide una persona",
+        "b": "Le operazioni importanti aspettano sempre un’approvazione."
+      },
+      {
+        "t": "Tutto tracciato",
+        "b": "Ogni azione degli agenti è registrata, si può rivedere e annullare."
+      },
+      {
+        "t": "Tutto tuo",
+        "b": "Configurazioni, dati e automazioni restano intestati alla tua azienda."
+      }
+    ],
+    "cta": "Prenota l’analisi gratuita"
+  },
+  "detail": {
+    "cta": "Prenota l’analisi gratuita",
+    "roi": "Calcola il risparmio",
+    "pains": "Ti riconosci?",
+    "flow": "Come funziona",
+    "includes": "Cosa include",
+    "shift": "Cosa cambia",
+    "before": "Oggi",
+    "after": "Con l’agente",
+    "stack": "Si collega a",
+    "stackLead": "E agli altri sistemi che usi già, tramite API, file o email.",
+    "pilot": "Il primo passo",
+    "faq": "Domande",
+    "others": "Altri servizi"
   }
 }

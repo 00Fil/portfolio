@@ -679,3 +679,30 @@ html[data-film-immersive]:not([data-nav-peek]) [data-film-hide] { opacity: 0 !im
 [data-site-nav-b] { transition: transform .8s cubic-bezier(.22, 1, .36, 1), opacity .5s ease; }
 html[data-film-immersive]:not([data-nav-peek]) [data-site-nav-b] { transform: translateY(120%); opacity: 0; }
 html[data-film-immersive]:not([data-nav-peek]) [data-site-nav-b] * { pointer-events: none !important; }
+
+/* Cielo dell'hero sui dispositivi lenti: lo stesso colore del cielo a pixel, fermo, senza WebGL. */
+.hero-sky-lite {
+  background:
+    radial-gradient(60% 45% at 12% 8%, #3ba9e6 0%, transparent 70%),
+    radial-gradient(55% 40% at 92% 18%, #0f5c88 0%, transparent 72%),
+    radial-gradient(70% 50% at 70% 100%, #06263a 0%, transparent 75%),
+    #000;
+}
+html[data-theme="light"] .hero-sky-lite {
+  background:
+    radial-gradient(60% 45% at 12% 8%, #9ed6f7 0%, transparent 70%),
+    radial-gradient(55% 40% at 92% 18%, #4fb4ea 0%, transparent 72%),
+    radial-gradient(70% 50% at 70% 100%, #dcefff 0%, transparent 75%),
+    #f6f6f3;
+}
+
+/* Cursori del calcolo del risparmio: binario sottile con la parte già percorsa in azzurro, pomello bianco. */
+.roi-range { -webkit-appearance: none; appearance: none; height: 28px; background: transparent; cursor: pointer; touch-action: pan-y; }
+.roi-range:focus-visible { outline: none; }
+.roi-range::-webkit-slider-runnable-track { height: 6px; border-radius: 99px; background: linear-gradient(to right, var(--sky) var(--p), var(--hair-strong) var(--p)); }
+.roi-range::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; margin-top: -9px; height: 24px; width: 24px; border-radius: 99px; background: #fff; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.28), inset 0 0 0 1px rgba(0, 0, 0, 0.06); transition: transform 0.2s var(--ease-out); }
+.roi-range:active::-webkit-slider-thumb { transform: scale(1.12); }
+.roi-range:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 4px color-mix(in srgb, var(--sky) 40%, transparent), 0 1px 4px rgba(0, 0, 0, 0.28); }
+.roi-range::-moz-range-track { height: 6px; border-radius: 99px; background: var(--hair-strong); }
+.roi-range::-moz-range-progress { height: 6px; border-radius: 99px; background: var(--sky); }
+.roi-range::-moz-range-thumb { height: 24px; width: 24px; border: 0; border-radius: 99px; background: #fff; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.28); }

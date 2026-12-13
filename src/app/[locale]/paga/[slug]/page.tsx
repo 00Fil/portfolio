@@ -8,6 +8,7 @@ import { euro } from "@/lib/client-shared";
 import { settle } from "@/lib/pay";
 import { getCheckout, stripeReady } from "@/lib/stripe";
 import s from "@/components/pay/pay.module.css";
+import { profile } from "@/content/profile";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "Pagamento", robots: { index: false, follow: false } };
@@ -35,7 +36,7 @@ export default async function PayPage({ params, searchParams }: { params: Promis
         <div className={s.col}>
           <div className={s.card}>
             <div className={s.top}>
-              <span>Filippo Corsini</span>
+              <span>{profile.name}</span>
               <span>{p.status === "paid" ? "Saldato" : p.due ? `Entro ${date(p.due)}` : "Pagamento"}</span>
             </div>
             <div>

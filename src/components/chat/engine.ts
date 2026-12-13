@@ -21,7 +21,7 @@ export type ChatText = {
   book: string;
   nextFree: string;
   area: string;
-  cv: string;
+  roi: string;
   service: string;
   project: string;
   hName: string;
@@ -51,7 +51,7 @@ export function answer(q: string, locale: Locale, t: ChatText): Omit<Msg, "id" |
   if (prj.n > 0 && prj.n > svc.n && prj.n >= intent.n) {
     return { text: t.project.replace("{name}", getProject(prj.k)?.name ?? prj.k), w: [{ kind: "project", slug: prj.k }] };
   }
-  // chi chiede un consiglio o supporto va da Filippo anche se nomina un servizio: il servizio resta come scheda
+  // chi chiede un consiglio o supporto va dal team anche se nomina un servizio: il servizio resta come scheda
   const human = intent.n > 0 && ["agent", "support", "start"].includes(intent.x.id);
   if (human && intent.n >= svc.n) {
     const extra: Widget[] = svc.n > 0 ? [{ kind: "service", key: svc.k }] : [];

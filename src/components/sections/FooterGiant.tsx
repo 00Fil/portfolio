@@ -9,6 +9,7 @@ import { Drop } from "@/components/glass/Drop";
 import { prefersReducedMotion } from "@/lib/env";
 import { scrollToY } from "@/lib/scroll";
 import { useTheme } from "@/lib/theme";
+import { isLow } from "@/lib/perf";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
@@ -103,7 +104,8 @@ export function FooterGiant({ first, last }: { first: string; last: string }) {
   }, []);
 
   useEffect(() => {
-    setStill(prefersReducedMotion());
+    // il gradiente vivo solo su computer: su telefono e sui dispositivi lenti resta il gradiente fermo qui sotto
+    setStill(prefersReducedMotion() || isLow() || !window.matchMedia("(hover: hover) and (pointer: fine) and (min-width: 1024px)").matches);
     const io = new IntersectionObserver(([e]) => setOn(e.isIntersecting), { rootMargin: "200px" });
     io.observe(band.current!);
     return () => io.disconnect();

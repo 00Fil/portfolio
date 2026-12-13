@@ -11,7 +11,7 @@ const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 export type Line = { from: "me" | "bot"; text: string };
 export type HandoffResult = { ok: true } | { ok: false; error: "invalid" | "limit" };
 
-/** La conversazione passa a Filippo: salvata in un file e, se configurato, inviata per email (Resend). */
+/** La conversazione passa al team: salvata in un file e, se configurato, inviata per email (Resend). */
 export async function handoff(input: { name: string; email: string; lines: Line[]; page?: string }): Promise<HandoffResult> {
   const name = String(input.name ?? "").trim().slice(0, 120);
   const email = String(input.email ?? "").trim().slice(0, 200);

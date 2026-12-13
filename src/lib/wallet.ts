@@ -37,7 +37,7 @@ export async function applePass(origin: string) {
       formatVersion: 1,
       passTypeIdentifier: process.env.APPLE_PASS_TYPE_ID!,
       teamIdentifier: process.env.APPLE_TEAM_ID!,
-      serialNumber: "filippo-corsini-biglietto",
+      serialNumber: "biglietto",
       organizationName: vcard.name,
       description: `Biglietto da visita di ${vcard.name}`,
       logoText: vcard.name,
@@ -50,7 +50,8 @@ export async function applePass(origin: string) {
   pass.primaryFields.push({ key: "name", label: "", value: vcard.name });
   pass.secondaryFields.push({ key: "role", label: "RUOLO", value: vcard.role }, { key: "city", label: "CITTA", value: vcard.city });
   pass.auxiliaryFields.push({ key: "tag", label: "", value: vcard.tagline });
-  pass.backFields.push({ key: "web", label: "Biglietto", value: cardUrl(origin), dataDetectorTypes: ["PKDataDetectorTypeLink"] }, { key: "gh", label: "GitHub", value: vcard.github, dataDetectorTypes: ["PKDataDetectorTypeLink"] });
+  pass.backFields.push({ key: "web", label: "Sito", value: origin, dataDetectorTypes: ["PKDataDetectorTypeLink"] });
+  if (vcard.link) pass.backFields.push({ key: "link", label: "Link", value: vcard.link, dataDetectorTypes: ["PKDataDetectorTypeLink"] });
   pass.setBarcodes({ format: "PKBarcodeFormatQR", message: cardUrl(origin), messageEncoding: "iso-8859-1" });
   return pass.getAsBuffer();
 }
@@ -88,7 +89,7 @@ export async function googleSaveUrl(origin: string) {
   await ensureClass(classId);
   const text = (value: string) => ({ defaultValue: { language: "it", value } });
   const object = {
-    id: `${issuer}.filippo-corsini-biglietto`,
+    id: `${issuer}.biglietto`,
     classId,
     state: "ACTIVE",
     hexBackgroundColor: vcard.bg,
@@ -101,7 +102,7 @@ export async function googleSaveUrl(origin: string) {
       { id: "tag", header: "COSA FACCIO", body: vcard.tagline },
       { id: "city", header: "CITTA", body: vcard.city },
     ],
-    linksModuleData: { uris: [{ id: "site", uri: cardUrl(origin), description: "Biglietto" }, { id: "gh", uri: vcard.github, description: "GitHub" }] },
+    linksModuleData: { uris: [{ id: "site", uri: origin, description: vcard.name }, ...(vcard.link ? [{ id: "link", uri: vcard.link, description: "Link" }] : [])] },
     barcode: { type: "QR_CODE", value: cardUrl(origin), alternateText: "" },
   };
   const jwt = await new SignJWT({ typ: "savetowallet", origins: [origin], payload: { genericObjects: [object] } })
@@ -118,13 +119,15 @@ export function vcf(origin: string) {
   return [
     "BEGIN:VCARD",
     "VERSION:3.0",
-    `N:${vcard.last};${vcard.first};;;`,
+    `N:;;;;`,
     `FN:${vcard.name}`,
+    `ORG:${vcard.name}`,
+    "X-ABShowAs:COMPANY",
     `TITLE:${vcard.role}`,
     vcard.phone && `TEL;TYPE=CELL:${vcard.phone}`,
     `ADR;TYPE=WORK:;;;${vcard.city};;;${vcard.country}`,
     `URL:${cardUrl(origin)}`,
-    `URL:${vcard.github}`,
+    vcard.link && `URL:${vcard.link}`,
     `NOTE:${vcard.tagline}`,
     "END:VCARD",
   ]

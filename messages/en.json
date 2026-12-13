@@ -1,15 +1,13 @@
 {
   "meta": {
-    "title": "{name} — Software developer",
-    "description": "I design and build software for clients: native apps, web platforms and internal tools. Computer Engineering student at the University of Brescia."
+    "title": "{name} — AI agents for business",
+    "description": "AI agents for customer service, document control and back office, connected to the systems you already use. A 2–4 week pilot with measured results. And complete websites."
   },
   "nav": {
     "label": "Sections",
     "home": "Home",
     "work": "Work",
     "approach": "Services",
-    "stack": "Skills",
-    "path": "Path",
     "contact": "Contact",
     "back": "Work",
     "language": "Language",
@@ -17,14 +15,14 @@
     "soundOff": "Sound off",
     "skip": "Skip to content",
     "faq": "Questions",
-    "menuWork": "Projects",
+    "menuWork": "Work",
     "allWork": "All work",
     "menuContact": "Contact",
     "write": "Get in touch",
     "toLight": "Light theme",
     "toDark": "Dark theme",
     "menuServices": "All services",
-    "quote": "Book a call",
+    "quote": "Free review",
     "stripLabel": "Client area",
     "stripLead": "Client area included with every project.",
     "strip": "Talk to the team, request changes and follow progress, from the app or the web.",
@@ -32,81 +30,61 @@
     "stripWeb": "Web",
     "stripMobile": "Client area with every project",
     "toSection": "Go to section",
-    "contactCta": "Contact me",
+    "contactCta": "Contact us",
     "tabShort": {
       "home": "Home",
       "approach": "Services",
+      "roi": "Savings",
       "work": "Work",
-      "path": "Path",
-      "stack": "Stack",
       "contact": "Contact"
-    }
+    },
+    "roi": "Savings"
   },
   "hero": {
-    "a": "I build",
-    "em": "software",
-    "b": "made to measure, from idea",
-    "c": "to release",
-    "lead": "I’m {name}. I build custom software for companies and professionals: web platforms, apps for phone and desktop, AI systems that automate processes. I take each project from analysis to release and stay on as the point of contact afterwards.",
-    "status": "Available for new projects",
-    "work": "See the work",
-    "contact": "Book a call",
-    "h1": "I design and build custom software, hardware, apps, websites and AI systems for restaurants, industry, retail, clinics and education.",
+    "a": "",
+    "em": "",
+    "b": "",
+    "c": "",
+    "lead": "AI agents that answer customers, check documents and run entire back-office flows, connected to the systems you already use. We start with a pilot on the process that costs you most, with measured results.",
+    "status": "Free review · reply within 24 hours",
+    "work": "Estimate your savings",
+    "contact": "Book the free review",
+    "h1": "AI agency: customer service, document control and back-office departments run by AI agents, and complete websites.",
     "where": "Brescia, IT",
     "lines": [
       [
-        "I design",
-        "@",
-        "and build"
-      ],
-      [
-        "~",
+        "We put",
         "#",
-        "made to measure"
+        "AI"
       ],
       [
-        "for",
-        "%"
+        "to work in your",
+        "~"
       ]
     ],
     "words": [
-      "software",
-      "hardware",
-      "apps",
-      "websites",
-      "AI systems"
-    ],
-    "proof": [
-      [
-        "150+",
-        "families use my software every day"
-      ],
-      [
-        "3",
-        "products live, from idea to launch"
-      ],
-      [
-        "24 h",
-        "for a first reply"
-      ]
+      "customer service",
+      "back office",
+      "order desk",
+      "sales team",
+      "purchasing"
     ],
     "sectors": [
-      "restaurants",
-      "industry",
+      "manufacturing",
       "retail",
-      "clinics",
-      "education"
+      "logistics",
+      "services"
     ]
   },
   "work": {
     "title": "Work",
-    "lead": "Three products, taken from idea to launch.",
+    "lead": "Products we designed and put into production, used every day.",
     "view": "Open",
     "open": "Open the project",
     "case": "Read the case study",
     "all": "All work",
     "pageTitle": "Work",
-    "pageLead": "Each project has its own page: how it started, how it works, how it is built.",
+    "pageLead": "Every project has its own page: how it started, how it works, how it’s built.",
     "index": "Index",
     "colProject": "Project",
     "colRole": "Role",
@@ -137,54 +115,39 @@
     },
     "discover": "Discover"
   },
-  "stack": {
-    "title": "Skills",
-    "lead": "From code to launch: the languages, frameworks and practices I use every day.",
-    "groups": {
-      "languages": "Languages",
-      "frontend": "Frontend and SEO",
-      "backend": "Backend and APIs",
-      "native": "Native apps",
-      "data": "Databases",
-      "devops": "DevOps and cloud",
-      "quality": "Quality and testing",
-      "foundations": "Foundations",
-      "ai": "AI and optimisation"
-    }
-  },
   "faq": {
     "title": "Frequently asked questions",
     "lead": "Answers to the questions that come before every project.",
     "items": [
       {
-        "q": "How much does a project cost?",
-        "a": "It depends on what you need. After a first call you get a written quote with costs, timing and what’s included, so you know from day one what you’ll spend."
+        "q": "How much does it cost?",
+        "a": "It depends on the process and the systems to connect. After the free review you get a written proposal with the pilot priced separately from going live, so you know what you pay at each step."
       },
       {
-        "q": "How long does it take?",
-        "a": "A company website usually takes a few weeks, a custom platform a few months. Exact timing is in the quote, with interim deliveries you can try."
+        "q": "How soon will I see results?",
+        "a": "The pilot takes two to four weeks and ends with figures measured on your process: hours saved, errors, response times. A complete website usually takes four to eight weeks."
       },
       {
-        "q": "Who owns the code and the data?",
-        "a": "You do. At delivery you get code, access and documentation; data stays on your servers or on services in your name."
+        "q": "Is my data safe?",
+        "a": "Data stays on EU servers or in your own infrastructure, with role-based access and a log of every operation. The models we use don’t train on your data."
       },
       {
-        "q": "What happens after launch?",
-        "a": "I stay your contact: support, security updates and new features, with a maintenance agreement if you need one."
+        "q": "What if the AI makes a mistake?",
+        "a": "Every agent works within written rules and limits, answers only from your data and hands over to a person when unsure. Important operations wait for approval, and in the pilot we measure errors before going further."
       },
       {
-        "q": "Do you work outside Brescia?",
-        "a": "Yes, remotely with companies across Italy and abroad, in Italian and English. For local projects we can meet in person."
+        "q": "Does it work with the software we use?",
+        "a": "The agents connect to management systems, CRMs, email, spreadsheets and portals through APIs, files or email. We check your systems on the first call."
       },
       {
-        "q": "Can we start from the software I already have?",
-        "a": "Yes. I look at what’s there, keep what works and connect or renew it one piece at a time, without stopping your work."
+        "q": "What about GDPR and the AI Act?",
+        "a": "We design every agent with GDPR and the EU AI Act in mind: transparency towards people talking to the AI, human oversight, an operations log and technical documentation."
       }
     ]
   },
   "contact": {
     "title": "Contact",
-    "lead": "For a project, a collaboration or technical advice.",
+    "lead": "For a project, a pilot or advice.",
     "copy": "Copy email",
     "copied": "Copied",
     "github": "GitHub",
@@ -199,7 +162,7 @@
     "stack": "Skills",
     "source": "Source",
     "problem": "Problem",
-    "built": "What I built",
+    "built": "What we built",
     "decisions": "Technical decisions",
     "limits": "Limits",
     "next": "Next project",
@@ -213,12 +176,12 @@
     "systemNav": "This site’s navigation bar, with its glass and spring physics, comes from Relay."
   },
   "footer": {
-    "made": "Designed and built by me, with Next.js and GSAP.",
+    "made": "Designed and built in-house.",
     "top": "Back to top",
-    "q": "Got a project in mind?",
+    "q": "Which department do you want to lighten first?",
     "a": "Let’s talk.",
-    "cta": "Book a call",
-    "available": "Available for new projects",
+    "cta": "Book the free review",
+    "available": "Free review · reply within 24 hours",
     "country": "Italy",
     "pages": "Pages",
     "services": "Services",
@@ -228,59 +191,9 @@
     "title": "Page not found",
     "home": "Back to home"
   },
-  "story": {
-    "title": "Path",
-    "lead": "A solid technical background, university and real projects already in use.",
-    "chapters": [
-      {
-        "tag": "Education",
-        "title": "IT Technician Diploma",
-        "body": "Technical high school, Computer Science and Telecommunications: programming, networks, systems and databases.",
-        "value": 5,
-        "unit": "years of technical school",
-        "big": "2021–26"
-      },
-      {
-        "tag": "University",
-        "title": "Computer Engineering",
-        "body": "University of Brescia. Maths, algorithms and systems, put to work right away in real projects.",
-        "value": 180,
-        "unit": "bachelor credits",
-        "big": "2026 →"
-      },
-      {
-        "tag": "Work",
-        "title": "Freelance developer",
-        "body": "Custom software for companies and professionals, from analysis to launch. Among the projects, a tutoring centre’s platform.",
-        "value": 3,
-        "unit": "products live, from idea to release",
-        "big": "Today"
-      },
-      {
-        "tag": "Client project",
-        "title": "CreaCloud",
-        "body": "The management platform of a private tutoring centre: it schedules lessons for more than 150 families, matching parents’ requests, students’ commitments and tutors’ availability.",
-        "value": 150,
-        "suffix": "+",
-        "unit": "families with lessons on the calendar",
-        "big": "CreaCloud",
-        "project": "creacloud"
-      },
-      {
-        "tag": "Personal project",
-        "title": "Relay",
-        "body": "Native apps for Windows, macOS, Linux, iOS and Android and a server tying them together, with a design system built from scratch.",
-        "value": 45,
-        "unit": "hours of development, release coming soon",
-        "suffix": "+",
-        "big": "Relay",
-        "project": "relay"
-      }
-    ]
-  },
   "method": {
     "label": "Method",
-    "title": "How I work",
+    "title": "How we work",
     "lead": "Five phases run as a managed project: goals, plan, progress and release always under control.",
     "phases": [
       {
@@ -368,540 +281,68 @@
       }
     ]
   },
-  "cv": {
-    "title": "Résumé",
-    "lead": "Experience, projects and skills on one page.",
-    "download": "Download the PDF"
-  },
-  "services": {
-    "title": "Services",
-    "lead": "From a website to a complete platform: design, development and launch, with one point of contact.",
-    "w": {
-      "url": "yoursite.com",
-      "lcp": "Loading",
-      "inp": "Response",
-      "cls": "Stability",
-      "geoLabel": "AI assistant",
-      "geoQ": "Who can build custom management software in Brescia?",
-      "geoA": "For custom management software in Brescia, look for a developer who handles design, build and long-term support: one of the profiles cited is",
-      "frame": "Booking",
-      "designTitle": "Maths lesson",
-      "designSub": "Thursday 14 November",
-      "designCta": "Confirm",
-      "ai1": "Email with a PDF order",
-      "ai2": "Read and checked by AI",
-      "ai3": "Records updated",
-      "ai4": "Customer confirmation",
-      "order": "Order",
-      "pending": "Pending",
-      "paid": "Paid",
-      "item1": "Hoodie · M",
-      "item2": "Shipping",
-      "total": "Total",
-      "passed": "passed",
-      "online": "Online",
-      "backup": "backup",
-      "hwDevice": "Warehouse sensor",
-      "hwTemp": "Temperature",
-      "hwHum": "Humidity",
-      "hwOnline": "3 sensors connected",
-      "hwAlert": "Alert if it goes above 6 °C",
-      "webNav1": "Headphones",
-      "webNav2": "Speakers",
-      "webNav3": "Accessories",
-      "webCta": "Contact us",
-      "webKicker": "ENERGY · INDUSTRY",
-      "webTitle": "Clean energy for growing industry.",
-      "webBtn1": "Request an assessment",
-      "webBtn2": "Learn more",
-      "webStat1": "active plants",
-      "webStat2": "countries served",
-      "webStat3": "support",
-      "webSec": "Solutions for every plant",
-      "webCard1": "Solar",
-      "webCard2": "Storage",
-      "webCard3": "Monitoring",
-      "webCardSub": "Design, installation and remote control.",
-      "seoClicks": "Visits from Google",
-      "seoPos": "Average position",
-      "seoMonths": "Jan Mar May Jul Sep Nov",
-      "seoPass": "Passed",
-      "geoReply": "Reply to Claude…",
-      "designType": "Serif · Sans · Mono",
-      "designGhost": "Cancel",
-      "designToggle": "Motion",
-      "aiDoc": "Order_Rossi.pdf",
-      "aiF1": "Customer",
-      "aiF2": "Item",
-      "aiF3": "Quantity",
-      "aiAgent": "AI assistant",
-      "aiS1": "Order read",
-      "aiS2": "Prices and stock checked",
-      "aiS3": "Prepared in your system",
-      "aiS4": "Needs approval",
-      "aiAsk": "To approve",
-      "aiCustomer": "Rossi Ltd · 40 units",
-      "aiApprove": "Approve",
-      "aiDone": "Customer notified",
-      "apiCore": "Your back office",
-      "apiPay": "Payments",
-      "apiCrm": "Customers",
-      "apiCal": "Calendar",
-      "apiLog": "Order paid: invoice and confirmation sent",
-      "shopNew": "New",
-      "shopName": "Onda Vase",
-      "shopSub": "Handmade ceramic",
-      "shopOr": "or pay by card",
-      "shopPay": "Pay",
-      "shopDone": "Payment successful",
-      "opsAll": "All systems working",
-      "opsDays": "last 90 days",
-      "opsAgo": "90 days ago",
-      "opsUp": "online",
-      "opsToday": "today",
-      "opsR1": "Last night’s backup saved",
-      "opsR2": "Secure connection, padlock on",
-      "opsR3": "Update published with no downtime",
-      "hwPlace": "Cold room · Kitchen",
-      "hwWhere": "Warehouse · sensor installed",
-      "hwOk": "All good",
-      "hwChart": "Temperature · last 24 hours",
-      "webToast": "New quote request",
-      "webNew": "New",
-      "webSub": "Wireless noise-cancelling headphones",
-      "webReviews": "1,240 reviews",
-      "webColor": "Colour",
-      "webC1": "Graphite",
-      "webC2": "Sand",
-      "webC3": "Night",
-      "webAdd": "Add to bag",
-      "webAdded": "Added",
-      "webShip": "Free shipping · 30-day returns",
-      "webMore": "You may also like",
-      "webM1": "Halden Mini",
-      "webM2": "Case",
-      "webM3": "Stand",
-      "webCart": "Bag",
-      "webTotal": "Total",
-      "webCheckout": "Checkout",
-      "seoTitle": "Performance on Google",
-      "seoRange": "Last 3 months",
-      "seoM1": "Clicks from Google",
-      "seoM2": "Times you appear",
-      "seoM3": "Who clicks",
-      "seoM4": "Average position",
-      "seoV1": "12,480",
-      "seoV2": "318K",
-      "seoV3": "3.9%",
-      "seoV4": "4.2",
-      "seoTipD": "12 November",
-      "seoT1": "486 clicks",
-      "seoT2": "11,200 times",
-      "seoT3": "4.3% click",
-      "seoT4": "4th position",
-      "aiSt0": "Listening",
-      "aiSt1": "Reads the request",
-      "aiSt2": "Checks the stock",
-      "aiSt3": "Works out delivery",
-      "aiSt4": "Writes the quote",
-      "aiSt5": "Waits for your OK",
-      "aiSt6": "Sent to Rossi Ltd",
-      "aiFrom": "Rossi Ltd",
-      "aiNow": "now",
-      "aiMail": "We need 40 Alba chairs by Friday. Can you do it? Could you send a price?",
-      "aiQuote": "Quote no. 214",
-      "aiRow1": "Alba chair × 40",
-      "aiRow1b": "in stock",
-      "aiRow2": "Friday delivery",
-      "aiRow2b": "van free",
-      "aiTotal": "Total",
-      "aiSend": "Approve and send",
-      "aiSent": "Sent",
-      "apiL1": "Payment received",
-      "apiL2": "Customer saved",
-      "apiL3": "Appointment booked",
-      "apiL4": "Confirmation sent to customer",
-      "designS1": "Scattered pieces",
-      "designS2": "A grid",
-      "designS3": "Everything in place",
-      "designS4": "One palette",
-      "opsLive": "Online",
-      "opsVisitors": "people on the site now",
-      "opsE1t": "Security update",
-      "opsE1s": "Installed without taking the site down",
-      "opsE2t": "Backup",
-      "opsE2s": "Saved every night, in two places",
-      "opsE3t": "Suspicious login",
-      "opsE3s": "Someone is guessing passwords",
-      "opsBlocked": "Blocked",
-      "opsE4t": "Online for 214 days",
-      "opsE4s": "99.98% of the time, you hear if anything changes",
-      "hwWarn": "Door open for 3 minutes",
-      "hwBack": "Door closed, temperature dropping",
-      "hwApp": "Cold room",
-      "hwNotif": "The door has been open for 3 minutes and it’s warming up.",
-      "dLayer1": "Button",
-      "dLayer2": "Title",
-      "dFill": "Fill",
-      "dRadius": "Corners",
-      "dText": "Typeface",
-      "dKick": "Invoice no. 0428",
-      "dTitle": "€2,480.00",
-      "dSub": "Bianchi & Co · due 30 November",
-      "dBtn": "Pay now",
-      "aiUser": "Log Rossi’s order and reply to them yourself.",
-      "aiT1": "Reads Rossi’s email",
-      "aiT2": "Opens the back office",
-      "aiT3": "Creates order no. 214",
-      "aiT4": "Replies to Rossi",
-      "aiTab1": "Mail",
-      "aiTab2": "Back office",
-      "aiSubj": "Chair order",
-      "aiMailA": "Hello, we need",
-      "aiMailB": "40 Alba chairs",
-      "aiMailC": "by",
-      "aiMailD": "Friday",
-      "aiMailE": ". Thanks!",
-      "aiReply": "Confirmed: 40 Alba chairs, delivered Friday morning. Order no. 214.",
-      "aiSendBtn": "Send",
-      "aiSentBtn": "Sent",
-      "aiNew": "New order",
-      "aiF4": "Delivery",
-      "aiV1": "Rossi Ltd",
-      "aiV2": "Alba chair",
-      "aiV3": "40",
-      "aiV4": "Friday 14",
-      "aiSave": "Save",
-      "aiSaved": "Order no. 214 created",
-      "webL1": "Interface",
-      "webL2": "Logic",
-      "webL3": "Data",
-      "opsEnv": "Production",
-      "opsRegion": "EU · Frankfurt",
-      "opsResp": "Response time, last 24 hours",
-      "opsUptime": "Uptime",
-      "opsUptimeSub": "last 90 days",
-      "opsBackup": "Backup",
-      "opsBackupSub": "every night, in two places",
-      "opsSsl": "Connection",
-      "opsSslSub": "certificate renews itself",
-      "opsNet": "Internet",
-      "opsShield": "DDoS protection",
-      "opsBlockedN": "blocked",
-      "opsLb": "Load balancer",
-      "opsSrv": "Server",
-      "opsMaint": "Maintenance",
-      "opsSiteName": "Bianchi Clinic",
-      "opsSiteTitle": "Your smile, in good hands",
-      "opsSiteCta": "Book a visit",
-      "opsTile1": "Hours",
-      "opsTile2": "Services",
-      "opsTile3": "Contact",
-      "opsCrash": "Down",
-      "opsAgent": "On-call engineer",
-      "opsAgentAlert": "SRV-03 not responding",
-      "opsAgentOk": "Fixed, no data lost",
-      "opsMaintLine": "SRV-02 updating",
-      "opsAgentWork": "Working on SRV-03",
-      "spotCta": "Explore the service",
-      "spotBook": "Book a call"
-    },
-    "open": "Explore",
-    "includes": "What’s included",
-    "tech": "Technologies",
-    "related": "Related work",
-    "others": "Other services",
-    "cta": "Let’s talk about your project",
-    "ctaLead": "Answer a few questions and I’ll get back to you with a proposal.",
-    "before": "Before",
-    "after": "After",
-    "next": "Next service",
-    "all": "All services",
-    "spots": {
-      "web": {
-        "s": [
-          [
-            "First we draw",
-            "what you need."
-          ],
-          [
-            "Live,",
-            "no surprises."
-          ],
-          [
-            "Then it brings",
-            "you bookings."
-          ]
-        ],
-        "sub": "Custom websites and web apps"
-      },
-      "seo": {
-        "s": [
-          [
-            "They search.",
-            "They find the others."
-          ],
-          [
-            "We fix the site,",
-            "one point at a time."
-          ],
-          [
-            "Now they find",
-            "you."
-          ]
-        ],
-        "sub": "Technical SEO and performance"
-      },
-      "geo": {
-        "s": [
-          [
-            "People ask",
-            "AI."
-          ]
-        ],
-        "sub": "Visibility in AI answers"
-      },
-      "apps": {
-        "s": [
-          [
-            "From the store",
-            "to the phone."
-          ],
-          [
-            "The same app,",
-            "on every screen."
-          ],
-          [
-            "It works",
-            "offline too."
-          ]
-        ],
-        "sub": "Cross-platform apps"
-      },
-      "design": {
-        "s": [
-          [
-            "We design",
-            "the journey."
-          ],
-          [
-            "We test it",
-            "with real people."
-          ],
-          [
-            "More people",
-            "make it to the end."
-          ]
-        ],
-        "sub": "UI/UX and prototypes"
-      },
-      "ai": {
-        "s": [
-          [
-            "You give it",
-            "a task."
-          ],
-          [
-            "It works on its own,",
-            "with your tools."
-          ],
-          [
-            "You approve.",
-            "It executes."
-          ]
-        ],
-        "sub": "AI and integrated systems"
-      },
-      "hw": {
-        "s": [
-          [
-            "Machines talk.",
-            "They warn you first."
-          ],
-          [
-            "Everything under control,",
-            "from your phone."
-          ]
-        ],
-        "sub": "Hardware solutions"
-      },
-      "api": {
-        "s": [
-          [
-            "At the centre,",
-            "your software."
-          ],
-          [
-            "It talks to",
-            "everything else."
-          ],
-          [
-            "No more",
-            "copy and paste."
-          ]
-        ],
-        "sub": "Integrations and APIs"
-      },
-      "shop": {
-        "s": [
-          [
-            "Buying takes",
-            "a few taps."
-          ],
-          [
-            "Orders and stock",
-            "update themselves."
-          ]
-        ],
-        "sub": "Online stores"
-      },
-      "ops": {
-        "s": [
-          [
-            "Every day,",
-            "thousands of attacks."
-          ],
-          [
-            "Your address,",
-            "protected."
-          ],
-          [
-            "Updates",
-            "that break nothing."
-          ],
-          [
-            "3:12 am.",
-            "A server goes down."
-          ]
-        ],
-        "sub": "Hosting, security and support"
-      }
-    },
-    "story": {
-      "ops": {
-        "facts": [
-          {
-            "v": "24/7",
-            "l": "Automatic monitoring of your site, day and night, holidays included."
-          },
-          {
-            "v": "2 copies",
-            "l": "Of everything, every night, stored in two different places."
-          },
-          {
-            "v": "0 downtime",
-            "l": "For updates: your site stays online while it changes."
-          }
-        ],
-        "how": {
-          "title": "How it works",
-          "lead": "Four layers work together behind your site. You don’t have to think about any of them.",
-          "steps": [
-            {
-              "t": "A shield in front of your site",
-              "b": "Every visit first goes through a protection layer that stops fake traffic and attacks, and keeps pages ready to serve them faster."
-            },
-            {
-              "t": "A server set up for you",
-              "b": "Configured for your project, with your domain and a security padlock that renews itself."
-            },
-            {
-              "t": "Checked updates",
-              "b": "Every change goes through automatic checks and only goes live if everything passes. If needed, roll back in one click."
-            },
-            {
-              "t": "Backups and constant monitoring",
-              "b": "A copy of everything every night. If something stops responding I get an alert within seconds, at any hour."
-            }
-          ]
-        },
-        "timeline": {
-          "title": "If something goes wrong",
-          "lead": "It happens even to the best services. What matters is what happens next, minute by minute.",
-          "items": [
-            {
-              "at": "03:12",
-              "t": "Monitoring notices",
-              "b": "A server stops responding and the alert goes out immediately."
-            },
-            {
-              "at": "03:12",
-              "t": "Your site stays online",
-              "b": "Visits move to the other servers: nobody browsing notices a thing."
-            },
-            {
-              "at": "03:13",
-              "t": "I take the incident",
-              "b": "I get the notification and step in, even at night."
-            },
-            {
-              "at": "03:16",
-              "t": "Everything restored",
-              "b": "The server is back online, no data lost."
-            },
-            {
-              "at": "08:30",
-              "t": "You get a summary",
-              "b": "What happened, what I did and why it shouldn’t happen again. In plain words."
-            }
-          ]
-        },
-        "faq": {
-          "title": "Questions",
-          "items": [
-            {
-              "q": "Do I need to do anything?",
-              "a": "No. The site and the domain stay in your name; I take care of the technical side and only write when a decision of yours is needed."
-            },
-            {
-              "q": "What if the site goes down at night?",
-              "a": "Monitoring alerts me within seconds, at any hour. I step in right away and in the morning you find a summary of what happened."
-            },
-            {
-              "q": "Can I switch provider later?",
-              "a": "Yes. Code, data and access are yours: if one day you want to move, I hand everything over, documented."
-            },
-            {
-              "q": "How is it paid?",
-              "a": "With a monthly fee, separate from development. We set the price together based on what your project actually needs."
-            }
-          ]
-        },
-        "ui": {
-          "s0t": "Protection on",
-          "s0s": "Last 24 hours",
-          "s0r1": "Fake requests stopped",
-          "s0r2": "Pages served from cache",
-          "s0r3": "Response time",
-          "s1t": "Secure connection",
-          "s1s": "Valid certificate, auto-renewing",
-          "s1r1": "Server",
-          "s1r2": "Status",
-          "s1v2": "Online",
-          "s2t": "New version",
-          "s2a": "Automatic checks passed",
-          "s2b": "Tested on a copy of the site",
-          "s2c": "Live, no downtime",
-          "s2d": "Roll back in one click",
-          "s3t": "Backups",
-          "s3s": "Last two weeks",
-          "s3n": "Filippo Corsini",
-          "s3m": "Last night’s backup saved in two places · 03:00"
-        }
-      }
-    }
-  },
   "brief": {
-    "title": "Book a call",
+    "title": "Book the free review",
     "meta": "30 minutes · Video call",
-    "with": "with Filippo Corsini",
+    "with": "with the team",
     "close": "Close",
     "back": "Back",
     "next": "Continue",
     "optional": "optional",
     "edit": "Edit",
-    "s1": "What do you need?",
+    "s1": "What do you want to hand to AI?",
     "paths": [
+      {
+        "id": "care",
+        "label": "Customer service",
+        "sub": "Chat, email, WhatsApp, phone",
+        "q": "Where do most requests come from?",
+        "multi": true,
+        "opts": [
+          "Email",
+          "WhatsApp",
+          "Website chat",
+          "Phone"
+        ]
+      },
+      {
+        "id": "docs",
+        "label": "Document control",
+        "sub": "Invoices, delivery notes, orders, contracts",
+        "q": "Which documents?",
+        "multi": true,
+        "opts": [
+          "Supplier invoices",
+          "Delivery notes",
+          "Orders",
+          "Contracts",
+          "Other"
+        ]
+      },
+      {
+        "id": "dept",
+        "label": "A department or process",
+        "sub": "Back office, orders, purchasing",
+        "q": "Which department?",
+        "opts": [
+          "Orders and logistics",
+          "Purchasing",
+          "Administration",
+          "HR",
+          "Another process"
+        ]
+      },
+      {
+        "id": "sales",
+        "label": "Sales and quotes",
+        "sub": "Fast replies, follow-ups",
+        "q": "What do you need most?",
+        "opts": [
+          "Reply to enquiries straight away",
+          "Draft quotes",
+          "Follow leads to signature"
+        ]
+      },
       {
         "id": "web",
         "label": "Website",
@@ -910,104 +351,18 @@
         "opts": [
           "New website",
           "Redo the current one",
-          "Improve the current one"
-        ]
-      },
-      {
-        "id": "webapp",
-        "label": "Web app or management tool",
-        "sub": "Built around your processes",
-        "q": "What do you want to manage?",
-        "opts": [
-          "Customers and orders",
-          "Bookings and calendar",
-          "Stock and documents",
-          "Another process"
-        ]
-      },
-      {
-        "id": "apps",
-        "label": "App",
-        "sub": "Phone and computer",
-        "q": "Which devices?",
-        "multi": true,
-        "opts": [
-          "iPhone",
-          "Android",
-          "Mac",
-          "Windows",
-          "Linux"
-        ]
-      },
-      {
-        "id": "shop",
-        "label": "E-commerce",
-        "sub": "Sell online",
-        "q": "What do you sell?",
-        "opts": [
-          "Physical products",
-          "Digital products",
-          "Services or bookings"
-        ]
-      },
-      {
-        "id": "ai",
-        "label": "AI and automation",
-        "sub": "Less manual work",
-        "q": "What do you want to automate?",
-        "opts": [
-          "Email and requests",
-          "Documents and data",
-          "An assistant for customers",
-          "Not sure yet"
-        ]
-      },
-      {
-        "id": "seo",
-        "label": "Online visibility",
-        "sub": "Google and AI assistants",
-        "q": "Where do you want to be found?",
-        "opts": [
-          "On Google",
-          "On ChatGPT and the like",
-          "Both"
-        ]
-      },
-      {
-        "id": "api",
-        "label": "Integrations",
-        "sub": "Connect your tools",
-        "q": "What do you want to connect?",
-        "multi": true,
-        "opts": [
-          "Payments",
-          "CRM",
-          "Calendars",
-          "Existing software",
-          "WhatsApp"
-        ]
-      },
-      {
-        "id": "ops",
-        "label": "Hosting and maintenance",
-        "sub": "Always online and protected",
-        "q": "What do you need?",
-        "opts": [
-          "New hosting",
-          "Move an existing site",
-          "Ongoing maintenance",
-          "More security"
+          "Add AI to the current site"
         ]
       },
       {
         "id": "other",
-        "label": "Something else",
-        "sub": "Tell me about it",
+        "label": "Not sure yet",
+        "sub": "Let’s talk it through",
         "q": "What is it about?"
       }
     ],
     "note": "Anything to add?",
-    "notePh": "A couple of lines about the project",
+    "notePh": "A couple of lines about the process and the software you use",
     "s3": "Pick a day and time",
     "s4": "Your details",
     "name": "Full name",
@@ -1017,51 +372,15 @@
     "sumPath": "Topic",
     "sumWhen": "When",
     "loading": "Looking for free slots…",
-    "noSlots": "No free slots in the coming days. Write to me and we will find a time.",
+    "noSlots": "There are no free slots in these days. Write to us and we’ll find a time.",
     "tz": "Italian time",
     "doneTitle": "Call booked",
     "doneBody": "You will get an email with the video call link.",
     "addCal": "Add to calendar",
     "done": "Done",
-    "calTitle": "Call with Filippo Corsini",
+    "calTitle": "Free review",
     "errTaken": "That slot was just taken: pick another one.",
     "errGeneric": "Something went wrong. Check your details and try again."
-  },
-  "why": {
-    "title": "Why work with me",
-    "lead": "You work directly with the person who designs and builds your product: every choice is explained, every cost is stated, and you always know where things stand.",
-    "items": [
-      {
-        "kicker": "Communication",
-        "title": "One point of contact, from analysis to launch",
-        "body": "You talk directly to the person who designs and writes the code. No middlemen to re-explain things to: requests arrive intact and decisions are made in days, not weeks.",
-        "metric": "1",
-        "metricLabel": "person to contact, always the same"
-      },
-      {
-        "kicker": "Cost",
-        "title": "Price agreed before we start",
-        "body": "Goals, timeline and cost are put in writing before the first line of code. If the project changes, we assess the impact together before moving on: no unexpected items on the invoice.",
-        "metric": "0",
-        "metricLabel": "costs not agreed in advance"
-      },
-      {
-        "kicker": "Progress",
-        "title": "Watch it grow, step by step",
-        "body": "You don’t wait until the end to see the result. A working version is always available to try: you comment, we fix, and you launch knowing exactly what goes live.",
-        "metric": "24/7",
-        "metricLabel": "access to the work in progress"
-      },
-      {
-        "kicker": "Ownership",
-        "title": "The product is yours, support continues",
-        "body": "Source code, data and access stay yours, documented and transferable. After launch I remain your contact for maintenance, security and new features.",
-        "metric": "100%",
-        "metricLabel": "of code and data in your name"
-      }
-    ],
-    "cta": "Got a project in mind?",
-    "ctaBtn": "Book 30 minutes"
   },
   "auth": {
     "metaTitle": "Sign in",
@@ -1074,7 +393,7 @@
     "hide": "Hide password",
     "forgot": "Forgot password?",
     "noAccess": "Not a client yet?",
-    "noAccessCta": "Book a call",
+    "noAccessCta": "Book the free review",
     "errors": {
       "fields": "Check your email and password.",
       "wrong": "Wrong email or password.",
@@ -1129,42 +448,42 @@
     "write": "Send an email"
   },
   "chat": {
-    "name": "Filippo Corsini",
-    "role": "Support and advice",
+    "name": "Assistant",
+    "role": "Services, costs and timing",
     "status": "Online",
-    "hello": "Hi! I’m Filippo’s assistant. I can answer right away about services, pricing and timing, or pass you to him for tailored advice.",
+    "hello": "Hi! I’m the team’s assistant. I can answer right away about services, costs and timing, or pass you to a person for tailored advice.",
     "starts": [
-      "I want to start a project",
-      "I need support",
-      "I’d like some advice",
-      "How much does it cost?"
+      "I want to automate a process",
+      "How much does it cost?",
+      "Is my data safe?",
+      "I need support"
     ],
     "placeholder": "Message",
     "send": "Send",
     "close": "Close",
     "open": "Open chat",
     "now": "now",
-    "notifTitle": "Filippo Corsini",
-    "notifBody": "Hi! Got a project in mind or need a hand? Message me here.",
-    "fallback": "I’d rather Filippo answered this one himself. Leave your name and email, or book 30 minutes.",
-    "book": "Book a 30-minute call",
+    "notifTitle": "Assistant",
+    "notifBody": "Hi! Which process takes up most of your time? Write to me here.",
+    "fallback": "I’d rather a person from the team answered this. Leave your name and email, or book the free review.",
+    "book": "Book the free 30-minute review",
     "nextFree": "First free slot: {when}",
     "area": "Sign in to the client area",
-    "cv": "Download CV",
     "service": "For {name}:",
-    "project": "Here is {name}: the page covers the problem, what I built and the technical choices.",
+    "project": "Here is {name}: the page covers the problem, what we built and the technical choices.",
     "hName": "Name",
     "hEmail": "Email",
-    "hSend": "Send to Filippo",
-    "hDone": "Done. Filippo got the conversation and will reply to {email} within 24 hours.",
-    "hErr": "Check your name and email and try again."
+    "hSend": "Send to the team",
+    "hDone": "Done. The team has the conversation and will reply to {email} within 24 hours.",
+    "hErr": "Check your name and email and try again.",
+    "roi": "Estimate your savings"
   },
   "contactMenu": {
-    "status": "Available · replies within 24 hours",
-    "book": "Book a call",
+    "status": "Available · reply within 24 hours",
+    "book": "Book the free review",
     "bookSub": "30 minutes, online",
-    "chat": "Chat with me",
-    "chatSub": "Support and advice",
+    "chat": "Chat with us",
+    "chatSub": "Questions and advice",
     "email": "Email",
     "copied": "Copied",
     "linkedin": "LinkedIn",
@@ -1188,5 +507,141 @@
     "flip": "Flip the card",
     "copied": "Copied",
     "site": "Go to the site"
+  },
+  "offer": {
+    "title": "What we do",
+    "lead": "AI agents that take the repetitive work off your departments, connected to the systems you already use. And websites that turn visits into customers.",
+    "open": "see how it works",
+    "more": "Not sure where to start? In 30 minutes we’ll tell you which process to hand to AI first and how much time it can give back to your team.",
+    "moreCta": "Free review",
+    "demo": {
+      "care": {
+        "ch": [
+          "Chat",
+          "WhatsApp",
+          "Email",
+          "Phone"
+        ],
+        "q": "Hi, my order 4821 hasn’t arrived yet",
+        "a": "It’s out for delivery today by 6 pm. I’ve sent you the tracking link.",
+        "tag": "Order 4821 · out for delivery",
+        "hand": "Return requested · passed to Julia"
+      },
+      "docs": {
+        "kind": "Supplier invoice",
+        "from": "Supplier",
+        "fromV": "Northern Metals Ltd",
+        "order": "Order",
+        "orderV": "PO-2291",
+        "total": "Total",
+        "totalV": "€4,812.00",
+        "price": "Unit price",
+        "priceV": "€12.40 · order €11.90",
+        "flag": "Price differs from order",
+        "done": "Recorded"
+      },
+      "dept": {
+        "steps": [
+          "Customer email read",
+          "Order created in the system",
+          "Stock checked",
+          "Confirmation sent"
+        ],
+        "wait": "Waiting for approval",
+        "ok": "Approved by Mark",
+        "log": "Today: 14 orders handled, 2 waiting for you"
+      },
+      "sales": {
+        "when": "New enquiry · 10:41 pm",
+        "who": "Ferri Studio · 12 seats",
+        "budget": "Stated budget",
+        "budgetV": "€8–10k",
+        "prio": "High priority",
+        "quote": "Quote Q-118",
+        "quoteV": "€9,360",
+        "sent": "Sent · follow-up Thursday"
+      },
+      "web": {
+        "url": "yourcompany.com",
+        "h": "Your product, clearly explained",
+        "cta": "Request a quote",
+        "bot": "Can I help you choose?",
+        "toast": "New enquiry received"
+      }
+    }
+  },
+  "roi": {
+    "title": "What repetitive time is worth",
+    "lead": "Four numbers about the process you want to lighten. The calculation runs only in your browser.",
+    "ui": {
+      "process": "Process",
+      "people": "People working on it",
+      "hours": "Hours each on repetitive tasks",
+      "cost": "Company cost of one hour",
+      "share": "Share AI can handle",
+      "shareHint": "Typical starting value for this process. The real figure is measured in the pilot, on your cases.",
+      "out1": "Hours given back per month",
+      "out2": "Value of time given back, per year",
+      "out3": "Full-time equivalent people",
+      "note": "Estimate based on 46 working weeks a year; one full-time person works 40 hours a week. Project costs are not included: you’ll find them in the proposal after the review.",
+      "cta": "Check the estimate with us",
+      "perHour": "/h",
+      "perWeek": "h a week"
+    }
+  },
+  "process": {
+    "title": "How we start",
+    "lead": "Numbers first, then the investment. Every step ends with a result you can check.",
+    "steps": [
+      {
+        "n": "Free review",
+        "t": "30 minutes",
+        "b": "Tell us about the process that costs you most. We’ll tell you whether AI can handle it, how, and how much time it can give back to your team."
+      },
+      {
+        "n": "Pilot",
+        "t": "2–4 weeks",
+        "b": "We build the agent on a real case, with your data and alongside your team. We measure hours saved, errors and response times."
+      },
+      {
+        "n": "In production",
+        "t": "When the numbers add up",
+        "b": "We extend the agent to the whole flow, train your team and keep looking after it, with a report every month."
+      }
+    ],
+    "trust": [
+      {
+        "t": "Data kept safe",
+        "b": "EU servers or your own infrastructure. Models don’t train on your data."
+      },
+      {
+        "t": "A person decides",
+        "b": "Important operations always wait for approval."
+      },
+      {
+        "t": "Everything logged",
+        "b": "Every agent action is recorded and can be reviewed and undone."
+      },
+      {
+        "t": "Everything yours",
+        "b": "Configurations, data and automations stay in your company’s name."
+      }
+    ],
+    "cta": "Book the free review"
+  },
+  "detail": {
+    "cta": "Book the free review",
+    "roi": "Estimate your savings",
+    "pains": "Sound familiar?",
+    "flow": "How it works",
+    "includes": "What’s included",
+    "shift": "What changes",
+    "before": "Today",
+    "after": "With the agent",
+    "stack": "Connects to",
+    "stackLead": "And to the other systems you already use, through APIs, files or email.",
+    "pilot": "The first step",
+    "faq": "Questions",
+    "others": "Other services"
   }
 }

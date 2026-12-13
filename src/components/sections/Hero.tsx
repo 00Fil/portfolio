@@ -9,19 +9,16 @@ import { onIntroLift } from "@/lib/intro";
 import { ArrowDown, ArrowRight } from "lucide-react";
 import { Drop } from "@/components/glass/Drop";
 import { HeroSky } from "@/components/visual/HeroSky";
-import { Cover } from "@/components/work/Covers";
 import { Shape, type ShapeKind } from "@/components/visual/Shapes";
-import { profile } from "@/content/profile";
 import { prefersReducedMotion } from "@/lib/env";
 import { isLow } from "@/lib/perf";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
-const COVERS = ["creacloud", "relay", "unispace"];
 const SHAPES: ShapeKind[] = ["star", "flower", "ring", "burst", "blob"];
 const STEP = 2800;
 
-type Kind = "word" | "cover" | "shape";
+type Kind = "word" | "shape";
 
 /**
  * Casella che cambia contenuto: l'uscente sale e si sfoca, l'entrante arriva dal basso a fuoco,
@@ -42,8 +39,8 @@ function Cycler({ items, at, kind }: { items: ReactNode[]; at: number; kind: Kin
     }
     const out = kids[prev.current];
     const inn = kids[at];
-    const from = kind === "shape" ? { scale: 0.2, rotate: -140 } : kind === "cover" ? { scale: 0.7, rotate: -6 } : { yPercent: 70 };
-    const to = kind === "shape" ? { scale: 0.2, rotate: 140 } : kind === "cover" ? { scale: 0.7, rotate: 6 } : { yPercent: -70 };
+    const from = kind === "shape" ? { scale: 0.2, rotate: -140 } : { yPercent: 70 };
+    const to = kind === "shape" ? { scale: 0.2, rotate: 140 } : { yPercent: -70 };
     // la sfocatura sul testo che cambia costa un ridisegno a ogni fotogramma: sui dispositivi lenti resta solo il movimento
     const soft = isLow() ? {} : { filter: "blur(10px)" };
     gsap.to(el, { width: w, duration: 0.9, ease: "expo.inOut" });
@@ -67,12 +64,12 @@ function Cycler({ items, at, kind }: { items: ReactNode[]; at: number; kind: Kin
 }
 
 /**
- * Hero centrata: tre righe che restano dentro i margini del sito. Nella frase cambiano insieme,
- * a tempo, la copertina di un progetto, una forma e quello che realizzo.
+ * Hero centrata: righe che restano dentro i margini del sito. Nella frase cambiano insieme,
+ * a tempo, una forma e il reparto in cui l'AI si mette al lavoro.
  */
 export function Hero() {
   const t = useTranslations("hero");
-  const m = (useMessages() as unknown as { hero: { lines: string[][]; words: string[]; sectors: string[]; proof: [string, string][] } }).hero;
+  const m = (useMessages() as unknown as { hero: { lines: string[][]; words: string[]; sectors: string[] } }).hero;
   const root = useRef<HTMLElement>(null);
   const [at, setAt] = useState(0);
 
@@ -127,19 +124,6 @@ export function Hero() {
   );
 
   const slot = (tok: string, k: string) => {
-    if (tok === "@")
-      return (
-        <Cycler
-          key={k}
-          kind="cover"
-          at={at % COVERS.length}
-          items={COVERS.map((c) => (
-            <span key={c} className="relative block h-[0.8em] w-[1.3em] overflow-hidden rounded-[0.16em] shadow-[0_0_0_1px_rgba(255,255,255,.12),0_24px_50px_-20px_rgba(0,0,0,.95)]">
-              <Cover slug={c} mini />
-            </span>
-          ))}
-        />
-      );
     if (tok === "#")
       return (
         <Cycler
@@ -197,14 +181,14 @@ export function Hero() {
 
         <div data-hero-foot className="flex flex-col items-center">
           <p className="mt-10 max-w-[56ch] text-center text-[15px] leading-[23px] text-ink-2 sm:text-[17px] sm:leading-[27px]" data-hero-rest>
-            {t("lead", { name: profile.name })}
+            {t("lead")}
           </p>
           <div className="mt-9 flex flex-wrap justify-center gap-3" data-hero-rest>
             <Drop href="#brief" accent className="h-12 px-5 font-medium text-ink">
               {t("contact")}
               <ArrowRight size={18} strokeWidth={1.8} aria-hidden />
             </Drop>
-            <Drop href="#work" floating className="h-12 px-5 font-medium text-ink">
+            <Drop href="#roi" floating className="h-12 px-5 font-medium text-ink">
               {t("work")}
               <ArrowDown size={18} strokeWidth={1.6} aria-hidden />
             </Drop>

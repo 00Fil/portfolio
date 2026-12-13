@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { shifting } from "@/lib/shift";
 import Dither from "@/components/reactbits/Dither";
 import { useTheme } from "@/lib/theme";
+import { isLow, onLow } from "@/lib/perf";
 
 /**
  * Cielo a pixel dell'hero (Dither di React Bits): onde azzurro cielo su nero, retinate in Bayer.
@@ -15,6 +16,8 @@ export function HeroSky() {
   const [ready, setReady] = useState(false);
   const [reduce, setReduce] = useState(false);
   const [small, setSmall] = useState(false);
+  // dispositivi lenti: nessun WebGL, il cielo e' un gradiente fermo (anche se la lentezza si scopre dopo l'avvio)
+  const [lite, setLite] = useState(false);
   const theme = useTheme();
   // la comparsa graduale solo al primo ingresso, non quando la pagina si rimonta sotto il velo di un cambio
   const [intro] = useState(() => typeof window === "undefined" || !shifting());
@@ -22,10 +25,13 @@ export function HeroSky() {
     setReduce(window.matchMedia("(prefers-reduced-motion: reduce)").matches);
     setSmall(window.innerWidth < 1024);
     setReady(true);
+    setLite(isLow());
+    return onLow(() => setLite(true));
   }, []);
   return (
     <div aria-hidden className="absolute inset-0">
-      {ready && (
+      {lite && <div className="hero-sky-lite absolute inset-0" />}
+      {ready && !lite && (
         <Dither
           className={`absolute inset-0 [&_canvas]:[image-rendering:pixelated] ${small && !reduce ? "sky-drift" : ""}`}
           dpr={1 / 5}

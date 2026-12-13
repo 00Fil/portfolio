@@ -3,6 +3,7 @@
 import { forwardRef, useEffect, useImperativeHandle, useRef } from "react";
 import { onIntroLift } from "@/lib/intro";
 import { getTheme } from "@/lib/theme";
+import { profile } from "@/content/profile";
 
 export type CustomCard3DHandle = {
   flip: () => void;
@@ -617,7 +618,7 @@ void main() {
       col += vec3(0.60, 0.78, 0.86) * caustic;
     }
 
-    // Firma in basso (logo/nome x Filippo Corsini)
+    // Firma in basso (logo/nome x marchio)
     vec4 signTex = texture(uFrontTex, vUv);
     col = mix(col, signTex.rgb, signTex.a);
   } else if (vMat < 1.5) {
@@ -1282,7 +1283,7 @@ export const CustomCard3D = forwardRef<CustomCard3DHandle, Props>(function Custo
       const logoFontVar = getComputedStyle(document.documentElement).getPropertyValue("--font-logo").trim();
       const meFont = `500 56px ${logoFontVar || "Georgia, serif"}`;
       ctx.font = meFont;
-      const meText = "Filippo Corsini";
+      const meText = profile.name;
       const meW = ctx.measureText(meText).width;
 
       const gap = 24;

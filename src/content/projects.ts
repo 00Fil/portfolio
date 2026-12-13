@@ -31,7 +31,7 @@ export const projects: Project[] = [
     name: "Relay",
     year: "2026",
     platforms: { it: "Windows, macOS, Linux, iOS, Android", en: "Windows, macOS, Linux, iOS, Android" },
-    role: { it: "Progetto personale", en: "Personal project" },
+    role: { it: "Prodotto interno", en: "In-house product" },
     stack: ["Kotlin", "Jetpack Compose", "C#", "WinUI 3", "Node.js", "WebSocket", "Headscale", "GitHub Actions"],
     repo: "https://github.com/00Fil/ponte",
     line: {
@@ -173,7 +173,7 @@ export const projects: Project[] = [
     name: "uniSpace",
     year: "2026",
     platforms: { it: "Web", en: "Web" },
-    role: { it: "Progetto personale", en: "Personal project" },
+    role: { it: "Prodotto interno", en: "In-house product" },
     stack: ["Caddy", "Docker Compose", "SQLite", "yt-dlp", "faster-whisper", "KaTeX", "Dokploy"],
     repo: "https://github.com/00Fil/uniSpace",
     line: {

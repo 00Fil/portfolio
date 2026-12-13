@@ -46,7 +46,7 @@ export function BusinessCard({ apple, google }: { apple: boolean; google: boolea
           </div>
           <div className={`${s.face} ${s.back}`}>
             <Wordmark className={s.logo} />
-            <p className={s.link}>{vcard.github.replace("https://", "")}</p>
+            <p className={s.link}>{vcard.link.replace("https://", "") || vcard.tagline}</p>
             <i className={s.sheen} />
           </div>
         </div>

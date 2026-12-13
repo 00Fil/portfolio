@@ -45,8 +45,8 @@ export function GlassTopNav({ home, section = "work", plain = false }: { home: b
   const pathname = usePathname();
   const items: Item[] = [
     { id: "approach", label: t("approach"), menu: "services" },
+    { id: "roi", label: t("roi") },
     { id: "work", label: t("work"), menu: "work" },
-    { id: "path", label: t("path") },
   ];
 
   const wrap = useRef<HTMLDivElement>(null);
@@ -57,7 +57,7 @@ export function GlassTopNav({ home, section = "work", plain = false }: { home: b
   const panel = useRef<HTMLDivElement>(null);
   const panes = useRef<Record<string, HTMLDivElement | null>>({});
   const cta = useRef<HTMLSpanElement>(null);
-  const [active, setActive] = useState(home || section === "home" ? -1 : section === "approach" ? 0 : 1);
+  const [active, setActive] = useState(home || section === "home" ? -1 : section === "approach" ? 0 : 2);
   const [hover, setHover] = useState<number | null>(null);
   const [menu, setMenu] = useState<Menu | null>(null);
   const [compact, setCompact] = useState(false);
@@ -229,7 +229,7 @@ export function GlassTopNav({ home, section = "work", plain = false }: { home: b
     const el = document.getElementById(id);
     if (!el) return;
     play("open");
-    scrollToY(Math.min(el.getBoundingClientRect().top + window.scrollY - (id === "path" ? 0 : 24), document.documentElement.scrollHeight - window.innerHeight));
+    scrollToY(Math.min(el.getBoundingClientRect().top + window.scrollY - 24, document.documentElement.scrollHeight - window.innerHeight));
   };
 
   const options = routing.locales.map((l) => ({ value: l, label: l.toUpperCase(), full: NAMES[l] }));

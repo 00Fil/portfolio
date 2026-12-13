@@ -44,7 +44,7 @@ export function Footer({ withContact = true }: { withContact?: boolean }) {
           <nav aria-label={tf("pages")} className="lg:col-span-2">
             <p className={head}>{tf("pages")}</p>
             <ul className="space-y-2.5">
-              {(["approach", "work", "path", "stack"] as const).map((k) => (
+              {(["approach", "roi", "work", "faq"] as const).map((k) => (
                 <li key={k}>
                   <a href={`/${locale}#${k}`} className={link}>
                     {tn(k)}

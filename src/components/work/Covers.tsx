@@ -1,12 +1,9 @@
 "use client";
 
-import { useEffect, useState, type CSSProperties, type ReactNode } from "react";
-import dynamic from "next/dynamic";
+import type { CSSProperties } from "react";
 import { useLocale } from "next-intl";
 
-const Grainient = dynamic(() => import("@/components/reactbits/Grainient"), { ssr: false });
-
-/** Gradiente React Bits del progetto, coi suoi colori: compare in hover sulla copertina. */
+/** Colori del progetto: il gradiente che si apre sulla copertina al passaggio del cursore. */
 const RAMP: Record<string, string[]> = {
   creacloud: ["#08091a", "#10122A", "#5F6BA3", "#D98A6C", "#F4C9B6"],
   relay: ["#02040a", "#05070F", "#18348f", "#2F5FFF", "#a9c4ff"],
@@ -66,23 +63,23 @@ export const TAGLINE: Record<string, { it: string; en: string }> = {
   unispace: { it: "Ogni lezione. Senza un secondo sprecato.", en: "Every lecture. Not a second wasted." },
 };
 
-/** Sfondo: fibre ferme, e su richiesta l'animazione vera sopra. */
+/** Sfondo: fibre ferme e, al passaggio del cursore, il gradiente del progetto (CSS, nessun WebGL). */
 export function BrandBackdrop({ slug, live, hot }: { slug: string; live?: boolean; hot?: boolean }) {
   const b = BRANDS[slug];
-  // il contesto WebGL nasce al primo hover e se ne va poco dopo l'uscita
-  const [mounted, setMounted] = useState(false);
-  useEffect(() => {
-    if (hot) return setMounted(true);
-    const id = window.setTimeout(() => setMounted(false), 1400);
-    return () => window.clearTimeout(id);
-  }, [hot]);
+  const r = RAMP[slug];
   return (
     <div className="absolute inset-0" style={{ background: b.bg }}>
       <img src={b.fibers} alt="" aria-hidden className="absolute inset-0 h-full w-full object-cover" draggable={false} />
       {hot !== undefined && (
-        <div data-hot aria-hidden className="absolute inset-0" style={{ clipPath: "circle(0% at 50% 50%)" }}>
-          {mounted && <Grainient colors={RAMP[slug]} angle={30} speed={0.7} flow={0.7} silk={0.35} grainAmount={0.05} contrast={1} interactive stir={1.8} intro={false} dpr={1} />}
-        </div>
+        <div
+          data-hot
+          aria-hidden
+          className="absolute inset-0"
+          style={{
+            clipPath: "circle(0% at 50% 50%)",
+            background: `radial-gradient(70% 90% at 20% 110%, ${r[4]}cc, transparent 60%), radial-gradient(80% 80% at 90% 0%, ${r[3]}, transparent 65%), radial-gradient(90% 90% at 40% 50%, ${r[2]}, ${r[1]} 70%)`,
+          }}
+        />
       )}
       {live && (
         <iframe

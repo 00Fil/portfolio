@@ -45,9 +45,9 @@ type T = {
 type Day = { day: string; slots: string[] };
 
 /** Il pittogramma di ogni percorso: gli stessi dei servizi. */
-const ICON: Record<string, ServiceKey> = { web: "web", webapp: "api", apps: "apps", shop: "shop", ai: "ai", seo: "seo", api: "api", ops: "ops", other: "design" };
-/** Da servizio a percorso, per aprire il modulo già sul punto giusto (#brief-web, #brief-ops…). */
-export const PRESET: Record<string, string> = { web: "web", seo: "seo", geo: "seo", apps: "apps", design: "other", ai: "ai", hw: "other", api: "api", shop: "shop", ops: "ops", webapp: "webapp" };
+const ICON: Record<string, ServiceKey> = { care: "care", docs: "docs", dept: "dept", sales: "sales", web: "web", other: "dept" };
+/** Da servizio a percorso, per aprire il modulo già sul punto giusto (#brief-care, #brief-docs…). */
+export const PRESET: Record<string, string> = { care: "care", docs: "docs", dept: "dept", sales: "sales", web: "web", other: "other" };
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 

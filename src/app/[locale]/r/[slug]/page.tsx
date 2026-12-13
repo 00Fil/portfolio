@@ -4,6 +4,7 @@ import { setRequestLocale } from "next-intl/server";
 import { SiteNav } from "@/components/nav/SiteNav";
 import { KINDS, KIND_LABEL, reportBySlug, type Entry } from "@/lib/admin-store";
 import s from "./report.module.css";
+import { profile } from "@/content/profile";
 
 export const dynamic = "force-dynamic";
 
@@ -126,7 +127,7 @@ export default async function ReportPage({ params }: { params: Promise<{ locale:
             );
           })}
 
-          <p className={s.foot}>Filippo Corsini · aggiornato {fmt(r.updated.slice(0, 10))}</p>
+          <p className={s.foot}>{profile.name} · aggiornato {fmt(r.updated.slice(0, 10))}</p>
         </div>
       </main>
       <SiteNav detail={{ title: r.title, section: "home" }} plain />
