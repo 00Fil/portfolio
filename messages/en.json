@@ -546,7 +546,7 @@
         "steps": [
           "Customer email read",
           "Order created in the system",
-          "Stock checked",
+          "5% discount requested",
           "Confirmation sent"
         ],
         "ok": "Approved by Mark",
