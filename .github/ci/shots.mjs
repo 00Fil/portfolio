@@ -91,15 +91,19 @@ await full("home-en-mobile", "/en", { width: 390, height: 844 }, "dark", true);
   await ctx.close();
 }
 
-// prestazioni: telefono con processore 4 volte piu' lento, scorrimento di tutta la home
-for (const [name, rate] of [["mobile-4x", 4], ["mobile-6x", 6]]) {
+// prestazioni: telefono con processore rallentato, tre passate per configurazione (il runner condiviso e' rumoroso)
+async function measure(rate, low) {
   const { p, ctx } = await page({ width: 390, height: 844 }, "light", true);
   const cdp = await ctx.newCDPSession(p);
   await cdp.send("Emulation.setCPUThrottlingRate", { rate });
-  await p.addInitScript(() => {
+  await p.addInitScript((low) => {
+    if (low) sessionStorage.setItem("perf", "low");
     window.__lt = [];
     new PerformanceObserver((l) => l.getEntries().forEach((e) => window.__lt.push(Math.round(e.duration)))).observe({ type: "longtask", buffered: true });
-  });
+  }, low);
+  await cdp.send("Profiler.enable");
+  await cdp.send("Profiler.setSamplingInterval", { interval: 1000 });
+  await cdp.send("Profiler.start");
   const t0 = Date.now();
   await p.goto(BASE + "/it", { waitUntil: "load" });
   const load = Date.now() - t0;
@@ -123,11 +127,28 @@ for (const [name, rate] of [["mobile-4x", 4], ["mobile-6x", 6]]) {
     run = false;
     ft.sort((a, b) => a - b);
     const q = (x) => +ft[Math.floor(ft.length * x)].toFixed(1);
-    return { frames: ft.length, p50: q(0.5), p90: q(0.9), p99: q(0.99), over50: ft.filter((x) => x > 50).length, canvases: document.querySelectorAll("canvas").length, perf: document.documentElement.dataset.perf || "full" };
+    return { p50: q(0.5), p90: q(0.9), over50: ft.filter((x) => x > 50).length, canvases: document.querySelectorAll("canvas").length, perf: document.documentElement.dataset.perf || "full" };
   });
+  const { profile } = await cdp.send("Profiler.stop");
   const lt = await p.evaluate(() => window.__lt);
-  report[name] = { load, ...r, longTasks: lt.length, longTotal: lt.reduce((a, b) => a + b, 0), longMax: Math.max(0, ...lt) };
+  // tempo per script e funzione, per sapere dove va il processore
+  const byId = new Map(profile.nodes.map((n) => [n.id, n]));
+  const self = new Map();
+  profile.samples.forEach((id, i) => {
+    const n = byId.get(id);
+    const cf = n.callFrame;
+    const k = `${(cf.url || "(" + cf.functionName + ")").split("/").pop()} ${cf.functionName}`;
+    self.set(k, (self.get(k) || 0) + (profile.timeDeltas[i] || 0));
+  });
+  const top = [...self].filter(([k]) => !/^\((idle|program|garbage collector)\)/.test(k)).sort((a, b) => b[1] - a[1]).slice(0, 12).map(([k, v]) => `${Math.round(v / 1000)}ms ${k}`);
   await ctx.close();
+  return { load, ...r, longTasks: lt.length, longTotal: lt.reduce((a, b) => a + b, 0), longMax: Math.max(0, ...lt), top };
+}
+for (const [name, rate, low] of [["mobile-4x", 4, false], ["mobile-6x-low", 6, true]]) {
+  const runs = [];
+  for (let i = 0; i < 3; i++) runs.push(await measure(rate, low));
+  runs.sort((a, b) => a.longTotal - b.longTotal);
+  report[name] = { median: runs[1], all: runs.map((r) => ({ p50: r.p50, p90: r.p90, longTotal: r.longTotal })) };
 }
 
 fs.writeFileSync(`${OUT}/report.json`, JSON.stringify(report, null, 2));
