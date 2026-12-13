@@ -1,0 +1,30 @@
+name: ref
+on:
+  push:
+    branches: [ref-old]
+permissions:
+  contents: write
+jobs:
+  ref:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: npm i --no-save playwright@1.49.1 && npx playwright install --with-deps chromium
+      - run: |
+          mkdir -p /tmp/data
+          DATA_DIR=/tmp/data npx next start -p 3000 &
+          npx --yes wait-on@8.0.1 -t 60000 http://localhost:3000/it
+          node .github/ci/ref.mjs || true
+      - if: always()
+        run: |
+          cd shots
+          git init -q && git checkout -q -b ci-shots && git add -A
+          git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "ref"
+          git push -qf "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" ci-shots
