@@ -36,7 +36,7 @@ function Slider({ label, value, min, max, step, onChange, show }: { label: strin
         <label htmlFor={id} className="text-[14px] text-ink-2">
           {label}
         </label>
-        <output htmlFor={id} className="text-[17px] font-medium tabular-nums tracking-[-0.02em] text-ink">
+        <output htmlFor={id} className="shrink-0 whitespace-nowrap text-[17px] font-medium tabular-nums tracking-[-0.02em] text-ink">
           {show}
         </output>
       </div>

@@ -546,7 +546,7 @@
         "steps": [
           "Email del cliente letta",
           "Ordine creato nel gestionale",
-          "Disponibilità verificata",
+          "Sconto del 5% richiesto",
           "Conferma inviata al cliente"
         ],
         "ok": "Approvato da Marco",
