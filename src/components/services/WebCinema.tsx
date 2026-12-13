@@ -227,12 +227,14 @@ function OldSite({ c, port = false }: { c: Cinema; port?: boolean }) {
 
 /* ───────────── Il sito del cliente, nello stile di questo: il nome dell'attività nel corsivo del marchio ───────────── */
 const HM_ACC = "#2b9fe6";
-function HeroMock({ c, edit, port = false }: { c: Cinema; edit?: string; port?: boolean }) {
+function HeroMock({ c, edit, port = false, copy = false }: { c: Cinema; edit?: string; port?: boolean; copy?: boolean }) {
   const h = c.hm;
+  // le copie (negli schermi, nel browser) non portano i segni che il film usa per trovare i pezzi da animare
+  const d = (n: string) => (copy ? {} : { [n]: "" });
   const name = c.find.me[0];
   return (
     <div className="relative h-full w-full overflow-hidden text-[#121316]" style={{ background: "radial-gradient(60% 50% at 15% 0%, rgba(94,196,255,.16), transparent 70%), radial-gradient(50% 50% at 100% 100%, rgba(94,196,255,.12), transparent 70%), #f6f6f3" }}>
-      <div data-hx className={`absolute left-1/2 top-[18px] -translate-x-1/2 ${port ? "w-[404px]" : "w-[980px]"} overflow-hidden rounded-[22px] bg-white/85 shadow-[0_10px_30px_-16px_rgba(20,30,50,.35)] ring-1 ring-black/5`}>
+      <div {...d("data-hx")} className={`absolute left-1/2 top-[18px] -translate-x-1/2 ${port ? "w-[404px]" : "w-[980px]"} overflow-hidden rounded-[22px] bg-white/85 shadow-[0_10px_30px_-16px_rgba(20,30,50,.35)] ring-1 ring-black/5`}>
         <div className="flex h-[54px] items-center justify-between px-5">
           <span className="truncate text-[24px] leading-none" style={{ fontFamily: "var(--font-logo), var(--font-sans)", color: HM_ACC }}>
             {name}
@@ -251,12 +253,12 @@ function HeroMock({ c, edit, port = false }: { c: Cinema; edit?: string; port?: 
         </div>
       </div>
       <div className="absolute inset-x-0 top-[150px] flex flex-col items-center px-5 text-center">
-        <span data-hx className="flex items-center gap-2 rounded-full bg-white/70 px-3 py-1 text-[12px] font-medium text-[#55565c]">
+        <span {...d("data-hx")} className="flex items-center gap-2 rounded-full bg-white/70 px-3 py-1 text-[12px] font-medium text-[#55565c]">
           <span className="h-1.5 w-1.5 rounded-full bg-[#2fb36a]" />
           {h.badge}
         </span>
         <div className={`mt-6 font-medium leading-[1.02] tracking-[-0.05em] ${port ? "text-[40px]" : "text-[66px]"}`}>
-          <span data-hx className={`flex items-center justify-center ${port ? "gap-2.5" : "gap-4"}`}>
+          <span {...d("data-hx")} className={`flex items-center justify-center ${port ? "gap-2.5" : "gap-4"}`}>
             {h.l1[0]}
             <span className={`flex items-center justify-center rounded-[14px] bg-gradient-to-b from-[#1b2b46] to-[#0c1424] shadow-[0_10px_24px_-10px_rgba(0,0,0,.6)] ${port ? "h-[32px] w-[52px] rounded-[10px]" : "h-[52px] w-[84px]"}`}>
               <span className={`flex items-center justify-center rounded-[8px] bg-[#3b8cff] text-white ${port ? "h-[18px] w-[18px] rounded-[5px]" : "h-7 w-7"}`}>
@@ -265,24 +267,24 @@ function HeroMock({ c, edit, port = false }: { c: Cinema; edit?: string; port?: 
             </span>
             {h.l1[1]}
           </span>
-          <span data-hx className={`flex items-center justify-center ${port ? "gap-2.5" : "gap-4"}`}>
+          <span {...d("data-hx")} className={`flex items-center justify-center ${port ? "gap-2.5" : "gap-4"}`}>
             <span className="relative">
-              <span data-hsel className="pointer-events-none absolute -inset-x-2 -inset-y-1 origin-left rounded-[10px] bg-[#5ec4ff]/30" style={HID} />
-              <span data-hw className="relative" style={{ color: HM_ACC }}>
+              <span {...d("data-hsel")} className="pointer-events-none absolute -inset-x-2 -inset-y-1 origin-left rounded-[10px] bg-[#5ec4ff]/30" style={HID} />
+              <span {...d("data-hw")} className="relative" style={{ color: HM_ACC }}>
                 {edit ?? h.edit[0]}
               </span>
             </span>
             <span className={`rounded-full ${port ? "h-[30px] w-[30px]" : "h-[50px] w-[50px]"}`} style={{ background: "radial-gradient(circle at 35% 30%, #c8ecff, #5ec4ff 55%, #2b9fe6)" }} />
             {h.l2}
           </span>
-          <span data-hx className="block">
+          <span {...d("data-hx")} className="block">
             {h.l3[0]} <span style={{ color: HM_ACC }}>{h.l3[1]}</span>
           </span>
         </div>
-        <p data-hx className={`mt-7 leading-[1.6] text-[#55565c] ${port ? "max-w-[340px] text-[14px]" : "max-w-[560px] text-[16px]"}`}>
+        <p {...d("data-hx")} className={`mt-7 leading-[1.6] text-[#55565c] ${port ? "max-w-[340px] text-[14px]" : "max-w-[560px] text-[16px]"}`}>
           {h.body.replace("{name}", name)}
         </p>
-        <span data-hx className={`mt-7 flex items-center gap-3 font-medium ${port ? "text-[13px]" : "text-[15px]"}`}>
+        <span {...d("data-hx")} className={`mt-7 flex items-center gap-3 font-medium ${port ? "text-[13px]" : "text-[15px]"}`}>
           <span className="rounded-full bg-[#9edcff] px-6 py-3">{h.cta[0]}</span>
           <span className="rounded-full bg-white px-6 py-3 ring-1 ring-black/5">{h.cta[1]}</span>
         </span>
@@ -292,7 +294,7 @@ function HeroMock({ c, edit, port = false }: { c: Cinema; edit?: string; port?: 
 }
 
 /** Lo stesso sito dentro uno schermo: disegnato a misura vera e rimpicciolito, così su ogni dispositivo è il sito del cliente. */
-function Screen({ c, w, h, port, className = "" }: { c: Cinema; w: number; h: number; port?: boolean; className?: string }) {
+function Screen({ c, w, h, port, fill = false, className = "" }: { c: Cinema; w: number; h: number; port?: boolean; fill?: boolean; className?: string }) {
   const box = useRef<HTMLDivElement>(null);
   const [k, setK] = useState(0);
   useEffect(() => {
@@ -305,9 +307,9 @@ function Screen({ c, w, h, port, className = "" }: { c: Cinema; w: number; h: nu
     return () => ro.disconnect();
   }, [w]);
   return (
-    <div ref={box} className={`relative w-full overflow-hidden ${className}`} style={{ aspectRatio: `${w} / ${h}` }}>
+    <div ref={box} className={`${fill ? "absolute inset-0" : "relative w-full"} overflow-hidden ${className}`} style={fill ? undefined : { aspectRatio: `${w} / ${h}` }}>
       <div className="absolute left-0 top-0 origin-top-left" style={{ width: w, height: h, transform: `scale(${k})` }}>
-        <HeroMock c={c} port={port} />
+        <HeroMock c={c} port={port} copy />
       </div>
     </div>
   );
@@ -1984,7 +1986,9 @@ export function WebCinema({ title, embed = false, play = true }: { title: string
                 </div>
                 {/* il sito nuovo: la hero vera, che si dipinge appena arriva */}
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img data-hero src={cin(port ? "hero-phone" : "hero-desktop")} alt="" draggable={false} className="absolute inset-0 z-[7] h-full w-full object-cover object-top" style={HID} />
+                <div data-hero className="absolute inset-0 z-[7] bg-[#f6f6f3]" style={HID}>
+                  <Screen c={c} w={port ? 390 : 1280} h={port ? 844 : 800} port={port} fill />
+                </div>
                 <div data-sw className="absolute inset-0">
                   <MiniSite c={c} />
                 </div>

@@ -31,9 +31,6 @@ const HID = { visibility: "hidden" as const, opacity: 0 };
 const KEY = "ai-intake";
 type Q = (s: string) => HTMLElement[];
 
-/* misure di disegno delle scene: in orizzontale e sul telefono in verticale; poi si scalano dentro la cornice */
-const D = { w: 1040, h: 600 };
-const P = { w: 380, h: 680 };
 
 /* ───────────── pezzi d'interfaccia, nello stile del sito: vetro, testo dell'interfaccia, accento azzurro ───────────── */
 
@@ -200,7 +197,7 @@ function Station({ Icon, label, size = 76, ...rest }: { Icon: typeof Mail; label
 function CareChat({ f, port }: { f: AiFilm; port: boolean }) {
   const c = f.care;
   return (
-    <Bead as="div" radius={26} className="acrylic relative flex flex-col overflow-hidden text-ink" style={{ width: port ? 360 : 420, height: port ? 640 : 580 }}>
+    <Bead as="div" radius={26} className="acrylic relative flex flex-col overflow-hidden text-ink" style={{ width: port ? 360 : 420, height: port ? 600 : 500 }}>
       <div className="relative h-[72px] shrink-0 border-b border-[var(--hair)]">
         {/* prima: l'attività, che non risponde */}
         <div data-h0 className="absolute inset-0 flex items-center gap-3 px-4">
@@ -470,7 +467,7 @@ function DeptFlow({ f, port }: { f: AiFilm; port: boolean }) {
         </Bead>
       </span>
       {/* la decisione, sul telefono */}
-      <div data-ask className={`absolute ${port ? "inset-x-0 bottom-0" : "right-0 top-[150px]"}`} style={HID}>
+      <div data-ask className={`absolute ${port ? "inset-x-0 bottom-0" : "left-[calc(50%+80px)] top-[180px]"}`} style={HID}>
         <Bead as="div" radius={24} className="drop-soft w-[330px] max-w-full p-4">
           <span className="flex items-center gap-3">
             <AppIcon size={34} still />
@@ -682,11 +679,12 @@ export function AiCinema({ k, title, embed = false, play = true }: { k: AiKey; t
       const blur = (n: number) => (low ? "blur(0px)" : `blur(${n}px)`);
       const cam = one("[data-cam]");
       const rig = one("[data-rig]");
-      const S = port ? P : D;
-      // ogni scena si disegna a misura fissa e si scala nella cornice
+      // ogni scena si disegna a misura fissa e si scala nella cornice, grande quanto ci sta
       const fitAll = () =>
         $("[data-fit]").forEach((e) => {
-          const s = Math.min(port ? 1.1 : 1.15, (cam.offsetWidth * 0.92) / S.w, (cam.offsetHeight * (port ? 0.9 : 0.84)) / S.h);
+          const w = Math.max(1, e.offsetWidth);
+          const h = Math.max(1, e.offsetHeight);
+          const s = port ? Math.min(1.3, (cam.offsetWidth * 0.92) / w, (cam.offsetHeight * 0.84) / h) : Math.min(1.5, (cam.offsetWidth * 0.84) / w, (cam.offsetHeight * 0.8) / h);
           gsap.set(e, { scale: s, xPercent: -50, yPercent: -50 });
         });
       fitAll();
@@ -1093,10 +1091,9 @@ export function AiCinema({ k, title, embed = false, play = true }: { k: AiKey; t
   };
 
   const say = f[k].say;
-  const fit = (port ? P : D) as { w: number; h: number };
   const sc = (name: string, children: ReactNode) => (
     <div key={name} data-sc={name} className="absolute inset-0" style={HID}>
-      <div data-fit className="absolute left-1/2 top-1/2 flex items-center justify-center" style={{ width: fit.w, height: fit.h }}>
+      <div data-fit className="absolute left-1/2 top-1/2 flex items-center justify-center">
         {children}
       </div>
     </div>

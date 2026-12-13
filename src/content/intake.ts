@@ -52,7 +52,7 @@ const AI_IT: Copy = {
   steps: [
     IT.steps[0],
     { id: "sector", audio: "sector", q: "Di cosa *ti occupi*?", opts: AI_SECTORS_IT },
-    { id: "team", audio: "", q: "Quante persone *lavorano con te*?", opts: [{ id: "s", t: "Da 1 a 5" }, { id: "m", t: "Da 6 a 20" }, { id: "l", t: "Da 21 a 50" }, { id: "xl", t: "Più di 50" }] },
+    { id: "team", audio: "", q: "In quanti *lavorate*?", opts: [{ id: "s", t: "Da 1 a 5" }, { id: "m", t: "Da 6 a 20" }, { id: "l", t: "Da 21 a 50" }, { id: "xl", t: "Più di 50" }] },
   ],
 };
 const AI_EN: Copy = {
@@ -60,7 +60,7 @@ const AI_EN: Copy = {
   steps: [
     EN.steps[0],
     { id: "sector", audio: "", q: "What do *you do*?", opts: AI_SECTORS_EN },
-    { id: "team", audio: "", q: "How many people *work with you*?", opts: [{ id: "s", t: "1 to 5" }, { id: "m", t: "6 to 20" }, { id: "l", t: "21 to 50" }, { id: "xl", t: "More than 50" }] },
+    { id: "team", audio: "", q: "How big is *your team*?", opts: [{ id: "s", t: "1 to 5" }, { id: "m", t: "6 to 20" }, { id: "l", t: "21 to 50" }, { id: "xl", t: "More than 50" }] },
   ],
 };
 export const getAiIntake = (en: boolean) => (en ? AI_EN : AI_IT);

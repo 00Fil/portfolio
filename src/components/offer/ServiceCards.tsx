@@ -15,8 +15,8 @@ const WebCinema = dynamic(() => import("@/components/services/WebCinema").then((
 
 export type Card = { slug: string; key: ServiceKey; label: string; title: string; short: string };
 
-/** Ingombro sulla griglia a quattro colonne: la prima grande, le altre larghe. */
-const SPAN: Record<ServiceKey, string> = { care: "lg:col-span-2 lg:row-span-2", docs: "lg:col-span-2", dept: "lg:col-span-2", sales: "lg:col-span-2", web: "lg:col-span-2" };
+/** Ingombro sulla griglia a quattro colonne: assistenza, vendite e siti grandi; documenti e back office larghi. */
+const SPAN: Record<ServiceKey, string> = { care: "lg:col-span-2 lg:row-span-2", docs: "lg:col-span-2", dept: "lg:col-span-2", sales: "lg:col-span-2 lg:row-span-2", web: "lg:col-span-2 lg:row-span-2" };
 
 function One({ c, open }: { c: Card; open: string }) {
   const [hover, setHover] = useState(false);
