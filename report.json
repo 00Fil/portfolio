@@ -1,0 +1,122 @@
+{
+  "home-desktop-light": {
+    "errors": [],
+    "overflow": 0
+  },
+  "home-desktop-dark": {
+    "errors": [],
+    "overflow": 0
+  },
+  "home-mobile-light": {
+    "errors": [],
+    "overflow": 0
+  },
+  "service-desktop": {
+    "errors": [],
+    "overflow": 0
+  },
+  "service-mobile": {
+    "errors": [],
+    "overflow": 0
+  },
+  "home-en-mobile": {
+    "errors": [],
+    "overflow": 0
+  },
+  "roiYear": "149.040 €",
+  "tabBar": {
+    "frames": 162,
+    "maxStep": "35.7",
+    "from": 0,
+    "to": 146.4,
+    "path": "0 0 90 136 146 147 147 146 146 146 146 146 146 146 146 146 146 146 146 146 146 146 146 146 146 146 146"
+  },
+  "mobile-4x": {
+    "median": {
+      "load": 418,
+      "p50": 16.7,
+      "p90": 16.8,
+      "over50": 3,
+      "canvases": 3,
+      "perf": "full",
+      "longTasks": 9,
+      "longTotal": 1869,
+      "longMax": 425,
+      "top": [
+        "6346ms ((program)) (program)",
+        "2036ms ((idle)) (idle)",
+        "763ms 1i1impjrrb8-i.js ",
+        "244ms 390-gn95ytl3k.js t",
+        "172ms 1i1impjrrb8-i.js a",
+        "156ms 05_f65ng03nhs.js ",
+        "136ms 3uy0j_g0uafu_.js ",
+        "107ms turbopack-2u1d16houkiyo.js I",
+        "65ms (scrollTo) scrollTo",
+        "59ms 1pylct5n5duof.js W",
+        "54ms ((garbage collector)) (garbage collector)",
+        "54ms 390-gn95ytl3k.js n.render"
+      ]
+    },
+    "all": [
+      {
+        "p50": 16.7,
+        "p90": 16.8,
+        "longTotal": 1803
+      },
+      {
+        "p50": 16.7,
+        "p90": 16.8,
+        "longTotal": 1869
+      },
+      {
+        "p50": 16.7,
+        "p90": 16.7,
+        "longTotal": 1874
+      }
+    ]
+  },
+  "mobile-6x-low": {
+    "median": {
+      "load": 567,
+      "p50": 16.7,
+      "p90": 16.7,
+      "over50": 1,
+      "canvases": 0,
+      "perf": "low",
+      "longTasks": 5,
+      "longTotal": 900,
+      "longMax": 399,
+      "top": [
+        "3304ms ((idle)) (idle)",
+        "3022ms ((program)) (program)",
+        "715ms 1i1impjrrb8-i.js ",
+        "224ms 390-gn95ytl3k.js t",
+        "156ms turbopack-2u1d16houkiyo.js I",
+        "139ms (scrollTo) scrollTo",
+        "119ms 3uy0j_g0uafu_.js ",
+        "113ms 1i1impjrrb8-i.js a",
+        "88ms 05_f65ng03nhs.js ",
+        "77ms ((garbage collector)) (garbage collector)",
+        "55ms 23e6jep2anmtk.js ",
+        "53ms 3wpu348ksls_r.js "
+      ]
+    },
+    "all": [
+      {
+        "p50": 16.7,
+        "p90": 16.7,
+        "longTotal": 845
+      },
+      {
+        "p50": 16.7,
+        "p90": 16.7,
+        "longTotal": 900
+      },
+      {
+        "p50": 16.7,
+        "p90": 16.7,
+        "longTotal": 902
+      }
+    ]
+  }
+}

@@ -1,0 +1,3 @@
+intake locator.waitFor: Timeout 15000ms exceeded.
+Call log:
+  - waiting for locator('input[placeholder]').first() to be visible
