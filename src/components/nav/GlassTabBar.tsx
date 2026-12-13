@@ -142,6 +142,8 @@ export function GlassTabBar({ tabs, navLabel, detail, plain = false }: Props) {
     anchors: [] as { start: number; end: number; target: number }[],
     lastTab: -1,
     openIdx: -1,
+    /** dopo un rilascio la bolla raggiunge con la molla la posizione dello scroll, invece di saltarci sopra */
+    catching: false,
   });
   const follow = useRef(new Spring(detail?.activeIndex ?? 0));
   const bubble = useRef(new Spring(1));
@@ -247,7 +249,14 @@ export function GlassTabBar({ tabs, navLabel, detail, plain = false }: Props) {
     const render = () => {
       const s = st.current;
       if (!detail) s.scrollPos = posFromScroll();
-      const pill = s.holding || s.settling || s.openIdx >= 0 ? follow.current.value : s.scrollPos;
+      if (s.catching && !s.holding && !s.settling && s.openIdx < 0) {
+        const f = follow.current;
+        if (Math.abs(f.value - s.scrollPos) < 0.004 && Math.abs(f.velocity) < 0.01) {
+          s.catching = false;
+          f.snap(s.scrollPos);
+        } else f.to(s.scrollPos, SPR.follow);
+      }
+      const pill = s.holding || s.settling || s.catching || s.openIdx >= 0 ? follow.current.value : s.scrollPos;
       const itemW = size.itemW;
       const b = bubble.current.value;
       const stretch = reduce ? 0 : Math.min(Math.abs(follow.current.target - follow.current.value) * 0.3, 0.34);
@@ -285,7 +294,7 @@ export function GlassTabBar({ tabs, navLabel, detail, plain = false }: Props) {
           }
         }
       }
-      if (!s.holding && !s.settling && s.openIdx < 0) {
+      if (!s.holding && !s.settling && !s.catching && s.openIdx < 0) {
         const r = Math.round(pill);
         setCurrent((prev) => (prev === r ? prev : r));
       }
@@ -342,7 +351,10 @@ export function GlassTabBar({ tabs, navLabel, detail, plain = false }: Props) {
     if (s.openIdx < 0) return;
     s.openIdx = -1;
     s.settling = true;
-    follow.current.to(s.scrollPos, SPR.barSettle, () => (s.settling = false));
+    follow.current.to(s.scrollPos, SPR.barSettle, () => {
+      s.settling = false;
+      s.catching = true;
+    });
     setDrawer(null);
   }, []);
   const toggleDrawer = useCallback(
@@ -408,9 +420,11 @@ export function GlassTabBar({ tabs, navLabel, detail, plain = false }: Props) {
       pointerId = e.pointerId;
       row.setPointerCapture(e.pointerId);
       window.clearTimeout(unlock);
-      const startPos = s.holding || s.settling ? follow.current.value : s.scrollPos;
+      // la bolla parte da dove si vede adesso: anche a cassetto aperto o mentre si sta ancora assestando
+      const startPos = s.holding || s.settling || s.catching || s.openIdx >= 0 ? follow.current.value : s.scrollPos;
       s.holding = true;
       s.settling = false;
+      s.catching = false;
       vibrate(10);
       play("press");
       follow.current.snap(startPos);
@@ -454,7 +468,9 @@ export function GlassTabBar({ tabs, navLabel, detail, plain = false }: Props) {
       let springDone = false;
       let scrollDone = cancel;
       const release = () => {
-        if (springDone && scrollDone) s.settling = false;
+        if (!springDone || !scrollDone || !s.settling) return;
+        s.settling = false;
+        s.catching = true;
       };
       follow.current.to(idx, SPR.barSettle, () => {
         springDone = true;
@@ -467,7 +483,11 @@ export function GlassTabBar({ tabs, navLabel, detail, plain = false }: Props) {
           release();
         });
       }
-      unlock = window.setTimeout(() => (s.settling = false), 1800);
+      unlock = window.setTimeout(() => {
+        if (!s.settling) return;
+        s.settling = false;
+        s.catching = true;
+      }, 1800);
     };
     const onUp = (e: PointerEvent) => finish(e);
     const onCancel = (e: PointerEvent) => finish(e, true);

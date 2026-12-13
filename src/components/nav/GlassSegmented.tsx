@@ -62,16 +62,25 @@ export function GlassSegmented({ options, selected, onSelect, label, id }: Props
   }, [itemW]);
 
   useEffect(() => {
+    // scrive sul DOM solo quando qualcosa cambia: a controllo fermo non costa nulla a ogni fotogramma
+    let lp = NaN;
+    let lb = NaN;
+    let lt0 = "";
     const render = () => {
       const p = follow.current.value;
       const b = bubble.current.value;
+      const th = document.documentElement.dataset.theme ?? "";
+      if (p === lp && b === lb && th === lt0) return;
+      lp = p;
+      lb = b;
+      lt0 = th;
       const x = p * itemW;
       const wrap = dropRef.current?.parentElement;
       if (wrap) wrap.style.transform = `translate3d(${x}px,0,0) scale(${b}, ${1 + (b - 1) * 0.75})`;
       if (cloneRef.current) cloneRef.current.style.transform = `translate3d(${-x}px,0,0)`;
       for (let i = 0; i < n; i++) {
         const near = 1 - Math.min(1, Math.abs(i - p));
-        const lt = document.documentElement.dataset.theme === "light";
+        const lt = th === "light";
         const c = lerpColor(lt ? [0x7b, 0x7c, 0x82] : INK_2, lt ? [0x0b, 0x4a, 0x70] : ON_SUBTLE, near);
         if (labels.current[i]) labels.current[i]!.style.color = c;
         if (cloneLabels.current[i]) cloneLabels.current[i]!.style.color = c;
