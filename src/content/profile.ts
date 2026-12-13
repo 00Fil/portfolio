@@ -14,7 +14,8 @@ export const profile = {
   whatsapp: "",
   /** Documenti scaricabili in /public, per lingua (vuoti: nessun tasto). */
   cv: { it: "", en: "" },
-  site: "https://example.com",
+  /** dominio pubblico (sitemap, metadati): dalla variabile SITE_URL su Dokploy */
+  site: (process.env.SITE_URL || "https://example.com").replace(/\/$/, ""),
   /** Area clienti inclusa in ogni progetto: link agli store e alla versione web. Vuoti: i tasti puntano a "#". */
   clientArea: { ios: "", android: "", web: "" },
   /**
