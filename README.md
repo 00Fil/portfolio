@@ -15,7 +15,9 @@ npm run dev
 
 - Marchio e contatti: `src/content/profile.ts` (nome, città, dominio, orari delle chiamate). Un campo vuoto nasconde l'elemento.
 - Servizi: `src/content/services.ts` (titoli, problemi, come funziona, cosa include, pilota, domande, integrazioni). Ogni servizio ha la sua pagina `/servizi/<slug>`.
-- Testi dell'interfaccia, scene animate dei servizi, calcolo del risparmio, metodo e domande frequenti: `messages/it.json` e `messages/en.json`.
+- Film dei servizi: i servizi AI in `src/content/aifilm.ts` (scritte e interfacce, con il nome dell'attività dato a Sofia), il film dei siti web in `src/content/cinema.ts`. Le domande di Sofia in `src/content/intake.ts`; le sue frasi registrate in `public/intake/` (le domande senza file restano scritte, senza voce).
+- Pagine dei servizi sotto il film: `src/content/aipage.ts` (servizi AI) e `src/content/webpage.ts` (siti web).
+- Testi dell'interfaccia, calcolo del risparmio, metodo e domande frequenti: `messages/it.json` e `messages/en.json`.
 - Lavori: `src/content/projects.ts` e `src/content/covers.ts`.
 - Assistente in chat: `src/content/assistant.ts`.
 

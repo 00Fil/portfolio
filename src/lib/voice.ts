@@ -1,6 +1,7 @@
 /**
  * Voce dell'assistente: riproduce i clip passando da un analizzatore, così l'interfaccia può reagire al volume.
- * Parte da sola se il browser lo permette (chi arriva da un click sul sito lo permette); altrimenti aspetta il primo gesto qualsiasi, senza chiedere nulla.
+ * Parte da sola se il browser lo permette (chi arriva da un click sul sito lo permette); altrimenti le frasi restano scritte
+ * e la presentazione continua, finché un gesto qualsiasi non accende la voce.
  */
 export type Voice = {
   level: { current: number };
@@ -93,8 +94,14 @@ export function createVoice(level: { current: number } = { current: 0 }): Voice 
         await start();
       } catch {
         if (!alive) return;
-        await gesture();
-        if (!alive) return;
+        // il browser non lascia parlare prima di un gesto: la frase resta scritta per il tempo di lettura
+        // e la presentazione va avanti; se il gesto arriva mentre è sullo schermo, la voce parte da lì
+        onStart?.(fallbackMs);
+        let touched = false;
+        const g = gesture().then(() => void (touched = true));
+        await Promise.race([g, new Promise<void>((r) => window.setTimeout(r, fallbackMs))]);
+        cancel?.();
+        if (!alive || !touched) return;
         await start().catch(() => undefined);
       }
       if (a.paused && a.currentTime === 0) {
