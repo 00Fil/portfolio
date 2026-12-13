@@ -7,7 +7,6 @@ import { SectionHead } from "@/components/sections/SectionHead";
 import { SERVICES, type ServiceKey } from "@/content/services";
 import type { Locale } from "@/i18n/routing";
 import { Demo, type DemoText } from "./Demos";
-import { Spotlight } from "./Spotlight";
 import s from "./offer.module.css";
 
 /** Ingombro di ogni scheda sulla griglia a quattro colonne: la prima grande, le altre larghe. */
@@ -24,13 +23,12 @@ export async function Services() {
   return (
     <section id="approach" className="relative mx-auto w-full max-w-[1280px] px-5 pt-20 sm:px-8 sm:pt-36">
       <Reveal>
-        <SectionHead index="01" title={t("title")} lead={t("lead")} />
+        <SectionHead title={t("title")} lead={t("lead")} />
       </Reveal>
-      <Spotlight className={s.grid}>
+      <div className={s.grid}>
         {SERVICES.map((sv) => (
-          <Link key={sv.slug} href={`/servizi/${sv.slug}`} data-card className={`${s.card} ${s[sv.key]} ${SIZE[sv.key]}`} aria-label={`${sv.title[locale]}: ${t("open")}`}>
+          <Link key={sv.slug} href={`/servizi/${sv.slug}`} data-card className={`${s.card} ${SIZE[sv.key]}`} aria-label={`${sv.title[locale]}: ${t("open")}`}>
             <div className={s.text}>
-              <span className={s.kicker}>{sv.label[locale]}</span>
               <h3 className={s.title}>{sv.title[locale]}</h3>
               <p className={s.short}>{sv.short[locale]}</p>
               <span className={s.arrow} aria-hidden>
@@ -42,9 +40,9 @@ export async function Services() {
             </div>
           </Link>
         ))}
-      </Spotlight>
+      </div>
       <Reveal>
-        <div data-reveal className="mt-10 flex flex-col items-start justify-between gap-5 rounded-[28px] px-1 sm:flex-row sm:items-center">
+        <div data-reveal className="mt-10 flex flex-col items-start justify-between gap-5 px-1 sm:flex-row sm:items-center">
           <p className="max-w-[52ch] text-[17px] leading-[1.5] text-ink-2">{t("more")}</p>
           <Drop href="#brief" accent className="h-12 shrink-0 px-5 font-medium text-ink">
             {t("moreCta")}

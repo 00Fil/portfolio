@@ -28,7 +28,7 @@ export async function Faq() {
   return (
     <section id="faq" className="relative mx-auto w-full max-w-[1280px] px-5 pt-20 sm:px-8 sm:pt-36">
       <Reveal>
-        <SectionHead index="05" title={t("title")} lead={t("lead")} />
+        <SectionHead title={t("title")} lead={t("lead")} />
       </Reveal>
       <Reveal>
         <div data-reveal>

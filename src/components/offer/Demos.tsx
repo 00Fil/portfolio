@@ -5,27 +5,34 @@ import s from "./offer.module.css";
 /** I testi delle scene, per lingua (messaggi `offer.demo`). */
 export type DemoText = {
   care: { ch: string[]; q: string; a: string; tag: string; hand: string };
-  docs: { kind: string; from: string; fromV: string; order: string; orderV: string; total: string; totalV: string; price: string; priceV: string; flag: string; done: string };
-  dept: { steps: string[]; wait: string; ok: string; log: string };
+  docs: { kind: string; read: string; done: string; from: string; fromV: string; order: string; orderV: string; total: string; totalV: string; price: string; priceV: string; priceNote: string; flag: string };
+  dept: { steps: string[]; ok: string; log: string };
   sales: { when: string; who: string; budget: string; budgetV: string; prio: string; quote: string; quoteV: string; sent: string };
   web: { url: string; h: string; cta: string; bot: string; toast: string };
 };
 
-const Check = () => (
-  <span className={s.tick} aria-hidden>
-    <svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
-      <path d="m5 12.5 4.5 4.5L19 7.5" />
-    </svg>
-  </span>
+/** Uno stato: puntino e testo, niente pillole colorate. */
+const TONE = { sky: s.tSky, ok: s.tOk, amber: s.tAmber };
+const St = ({ tone, children, step }: { tone: keyof typeof TONE; children: ReactNode; step?: string }) => (
+  <p data-s={step} className={`${s.st} ${TONE[tone]}`}>
+    <i aria-hidden />
+    {children}
+  </p>
 );
 
-/** Assistenza: la domanda, l'agente che controlla, la risposta con il dato vero, il passaggio a una persona. */
+const Check = () => (
+  <svg className={s.check} viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+    <path d="m5 12.5 4.5 4.5L19 7.5" />
+  </svg>
+);
+
+/** Assistenza: la domanda, l'agente che scrive, la risposta col dato vero, l'esito. */
 function Care({ d }: { d: DemoText["care"] }) {
   return (
     <div className={s.panel}>
-      <div className={`${s.row} flex-wrap`}>
+      <div className={s.tabs}>
         {d.ch.map((c, i) => (
-          <span key={c} className={`${s.chip} ${i === 1 ? s.on : ""}`}>
+          <span key={c} className={i === 1 ? s.tabOn : undefined}>
             {c}
           </span>
         ))}
@@ -44,76 +51,79 @@ function Care({ d }: { d: DemoText["care"] }) {
             {d.a}
           </p>
         </div>
-        <div data-s="4" className={`${s.row} flex-wrap`}>
-          <span className={`${s.chip} ${s.mono}`}>
-            <span className={s.dot} style={{ color: "#5ec4ff" }} />
-            {d.tag}
-          </span>
-        </div>
-        <div data-s="5" className={s.row}>
-          <span className={`${s.chip} ${s.ok}`}>
-            <span className={s.dot} />
-            {d.hand}
-          </span>
-        </div>
+      </div>
+      <div className={s.foot}>
+        <St tone="sky" step="4">
+          {d.tag}
+        </St>
+        <St tone="ok" step="5">
+          {d.hand}
+        </St>
       </div>
     </div>
   );
 }
 
-/** Documenti: i campi letti, verificati uno per uno, l'anomalia segnalata, la registrazione. */
+/** Documenti: i campi letti e verificati, l'anomalia scritta per quello che è, la registrazione. */
 function Docs({ d }: { d: DemoText["docs"] }) {
-  const f = (k: string, v: string, step: string, flag = false) => (
-    <div data-s={step} className={`${s.field} ${flag ? s.flagged : ""}`}>
+  const row = (k: string, v: string, step: string) => (
+    <div data-s={step} className={s.row}>
       <span>{k}</span>
-      <span className={s.row}>
-        <b>{v}</b>
-        {!flag && <Check />}
-      </span>
+      <b>
+        {v}
+        <Check />
+      </b>
     </div>
   );
   return (
-    <div className={`${s.panel} ${s.doc}`}>
-      <div className={`${s.row} justify-between`}>
-        <span className={`${s.mono} ${s.muted}`}>{d.kind}</span>
-        <span data-s="5" className={`${s.chip} ${s.ok}`}>
-          <span className={s.dot} />
-          {d.done}
-        </span>
+    <div className={s.panel}>
+      <div className={s.head}>
+        <span>{d.kind}</span>
+        <span>{d.read}</span>
       </div>
-      {f(d.from, d.fromV, "1")}
-      {f(d.order, d.orderV, "2")}
-      {f(d.total, d.totalV, "3")}
-      {f(d.price, d.priceV, "4", true)}
-      <div data-s="4" className={s.row}>
-        <span className={`${s.chip} ${s.warn}`}>
-          <span className={s.dot} />
+      <div className={s.rows}>
+        {row(d.from, d.fromV, "1")}
+        {row(d.order, d.orderV, "2")}
+        {row(d.total, d.totalV, "3")}
+        <div data-s="4" className={s.row}>
+          <span>{d.price}</span>
+          <b className={s.off}>
+            {d.priceV}
+            <small>{d.priceNote}</small>
+          </b>
+        </div>
+      </div>
+      <div className={s.foot}>
+        <St tone="amber" step="4">
           {d.flag}
-        </span>
+        </St>
+        <St tone="ok" step="5">
+          {d.done}
+        </St>
       </div>
     </div>
   );
 }
 
-/** Reparto: i passi del flusso eseguiti in ordine, l'approvazione di una persona, il registro. */
+/** Reparto: i passi del flusso eseguiti in ordine, l'approvazione di una persona, il registro del giorno. */
 function Dept({ d }: { d: DemoText["dept"] }) {
   return (
-    <div className={`${s.panel} ${s.flow}`}>
-      {d.steps.map((st, i) => (
-        <div key={st} data-s={String(i + 1)} className={s.node}>
-          <span className={s.num}>{i + 1}</span>
-          <span className="min-w-0 flex-1 truncate">{st}</span>
-          {i === 2 ? (
-            <span className={`${s.chip} ${s.ok}`}>
-              <span className={s.dot} />
-              {d.ok}
-            </span>
-          ) : (
-            <Check />
-          )}
-        </div>
-      ))}
-      <p data-s="5" className={`${s.mono} ${s.muted} px-1 pt-1`}>
+    <div className={s.panel}>
+      <ol className={s.rows}>
+        {d.steps.map((st, i) => (
+          <li key={st} data-s={String(Math.min(i + 1, 4))} className={s.row}>
+            <span className={s.strong}>{st}</span>
+            {i === 2 ? (
+              <St tone="ok">{d.ok}</St>
+            ) : (
+              <b>
+                <Check />
+              </b>
+            )}
+          </li>
+        ))}
+      </ol>
+      <p data-s="5" className={s.note}>
         {d.log}
       </p>
     </div>
@@ -123,44 +133,41 @@ function Dept({ d }: { d: DemoText["dept"] }) {
 /** Vendite: la richiesta arrivata di sera, qualificata, il preventivo pronto e inviato. */
 function Sales({ d }: { d: DemoText["sales"] }) {
   return (
-    <div className={`${s.panel} ${s.doc}`}>
-      <div data-s="1" className={`${s.row} justify-between`}>
-        <span className={`${s.chip} ${s.on}`}>
-          <span className={s.dot} />
+    <div className={s.panel}>
+      <div className={s.head}>
+        <St tone="sky" step="1">
           {d.when}
-        </span>
+        </St>
       </div>
-      <div data-s="2" className={s.field}>
-        <span>{d.who}</span>
+      <p data-s="2" className={s.lead}>
+        {d.who}
+      </p>
+      <div className={s.rows}>
+        <div data-s="3" className={s.row}>
+          <span>{d.budget}</span>
+          <b>{d.budgetV}</b>
+        </div>
+        <div data-s="4" className={s.row}>
+          <span>{d.quote}</span>
+          <b>{d.quoteV}</b>
+        </div>
       </div>
-      <div data-s="3" className={s.field}>
-        <span>{d.budget}</span>
-        <b>{d.budgetV}</b>
-      </div>
-      <div data-s="3" className={s.row}>
-        <span className={`${s.chip} ${s.warn}`}>
-          <span className={s.dot} />
+      <div className={s.foot}>
+        <St tone="amber" step="3">
           {d.prio}
-        </span>
-      </div>
-      <div data-s="4" className={s.field}>
-        <span className={s.mono}>{d.quote}</span>
-        <b>{d.quoteV}</b>
-      </div>
-      <div data-s="5" className={s.row}>
-        <span className={`${s.chip} ${s.ok}`}>
-          <span className={s.dot} />
+        </St>
+        <St tone="ok" step="5">
           {d.sent}
-        </span>
+        </St>
       </div>
     </div>
   );
 }
 
-/** Sito: la pagina, l'assistente che si offre di aiutare, la richiesta che arriva. */
+/** Sito: la pagina, l'assistente che si offre di aiutare, la richiesta che arriva come una notifica. */
 function Web({ d }: { d: DemoText["web"] }) {
   return (
-    <div className="relative w-full pt-4">
+    <div className={s.webWrap}>
       <div className={s.browser}>
         <div className={s.bar}>
           <i />
@@ -172,10 +179,6 @@ function Web({ d }: { d: DemoText["web"] }) {
           <p data-s="1" className={s.hl}>
             {d.h}
           </p>
-          <div data-s="2" className="mt-3 grid max-w-[60%] gap-1.5">
-            <span className={s.line} style={{ background: "rgba(0,0,0,.1)" }} />
-            <span className={s.line} style={{ width: "70%", background: "rgba(0,0,0,.1)" }} />
-          </div>
           <span data-s="2" className={s.btn}>
             {d.cta}
           </span>
@@ -184,10 +187,9 @@ function Web({ d }: { d: DemoText["web"] }) {
           </p>
         </div>
       </div>
-      <span data-s="5" className={`${s.chip} ${s.ok} ${s.toast}`}>
-        <span className={s.dot} />
-        {d.toast}
-      </span>
+      <div data-s="5" className={s.notif}>
+        <St tone="ok">{d.toast}</St>
+      </div>
     </div>
   );
 }
