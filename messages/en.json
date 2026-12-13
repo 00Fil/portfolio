@@ -524,11 +524,11 @@
         ],
         "q": "Hi, my order 4821 hasn’t arrived yet",
         "a": "It’s out for delivery today by 6 pm. I’ve sent you the tracking link.",
-        "tag": "Order 4821 · out for delivery",
-        "hand": "Resolved · no operator needed"
+        "tag": "Order 4821 found in your system",
+        "hand": "Resolved without an operator"
       },
       "docs": {
-        "kind": "Supplier invoice",
+        "kind": "Invoice no. 318",
         "from": "Supplier",
         "fromV": "Northern Metals Ltd",
         "order": "Order",
@@ -537,8 +537,10 @@
         "totalV": "€4,812.00",
         "price": "Unit price",
         "priceV": "€12.40",
-        "flag": "Ordered at €11.90: price differs",
-        "done": "Recorded"
+        "flag": "Price differs from the order: passed to you",
+        "done": "Today’s other 37 are recorded",
+        "read": "read in 4 seconds",
+        "priceNote": "ordered at €11.90"
       },
       "dept": {
         "steps": [
@@ -547,26 +549,25 @@
           "Stock checked",
           "Confirmation sent"
         ],
-        "wait": "Waiting for approval",
-        "ok": "Approved",
-        "log": "Today: 14 orders handled, 2 waiting for you"
+        "ok": "Approved by Mark",
+        "log": "Today 14 orders handled, 2 waiting for you"
       },
       "sales": {
-        "when": "New enquiry · 10:41 pm",
-        "who": "Ferri Studio · 12 seats",
+        "when": "Enquiry received at 10:41 pm",
+        "who": "Ferri Studio, 12 seats",
         "budget": "Stated budget",
         "budgetV": "€8–10k",
         "prio": "High priority",
         "quote": "Quote Q-118",
         "quoteV": "€9,360",
-        "sent": "Sent · follow-up Thursday"
+        "sent": "Sent, call-back booked for Thursday"
       },
       "web": {
         "url": "yourcompany.com",
         "h": "Your product, clearly explained",
         "cta": "Request a quote",
         "bot": "Can I help you choose?",
-        "toast": "New enquiry received"
+        "toast": "New enquiry from the site"
       }
     }
   },

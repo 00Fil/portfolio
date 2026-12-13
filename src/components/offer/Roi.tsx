@@ -1,10 +1,11 @@
 "use client";
 
-import { useId, useMemo, useState } from "react";
+import { useId, useMemo, useState, type CSSProperties } from "react";
 import { useLocale } from "next-intl";
 import { ArrowRight } from "lucide-react";
 import { Drop } from "@/components/glass/Drop";
 import type { ServiceKey } from "@/content/services";
+import o from "./offer.module.css";
 
 export type RoiText = {
   process: string;
@@ -60,6 +61,7 @@ function Slider({ label, value, min, max, step, onChange, show }: { label: strin
  */
 export function Roi({ t, processes }: { t: RoiText; processes: { key: ServiceKey; label: string; share: number }[] }) {
   const locale = useLocale();
+  const name = useId();
   const [proc, setProc] = useState(processes[0].key);
   const [people, setPeople] = useState(4);
   const [hours, setHours] = useState(15);
@@ -78,24 +80,26 @@ export function Roi({ t, processes }: { t: RoiText; processes: { key: ServiceKey
   return (
     <div className="grid gap-6 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-8">
       <div className="rounded-[30px] bg-[var(--bg-surface)] p-6 shadow-[inset_0_0_0_1px_var(--hair)] sm:p-8">
-        <p className="text-[14px] text-ink-2">{t.process}</p>
-        <div className="mt-3 flex flex-wrap gap-2" role="radiogroup" aria-label={t.process}>
-          {processes.map((p) => (
-            <button
-              key={p.key}
-              type="button"
-              role="radio"
-              aria-checked={proc === p.key}
-              onClick={() => {
-                setProc(p.key);
-                setShare(p.share);
-              }}
-              className={`h-10 rounded-full px-4 text-[14px] transition-colors duration-300 ${proc === p.key ? "bg-[var(--sky)] font-medium text-[#0b1a22]" : "bg-[var(--chip)] text-ink-2 shadow-[inset_0_0_0_1px_var(--hair)] hover:text-ink"}`}
-            >
-              {p.label}
-            </button>
-          ))}
-        </div>
+        <fieldset>
+          <legend className="text-[14px] text-ink-2">{t.process}</legend>
+          <div className={`${o.seg} mt-3`} style={{ "--n": processes.length } as CSSProperties}>
+            {processes.map((p) => (
+              <label key={p.key}>
+                <input
+                  type="radio"
+                  name={name}
+                  value={p.key}
+                  checked={proc === p.key}
+                  onChange={() => {
+                    setProc(p.key);
+                    setShare(p.share);
+                  }}
+                />
+                {p.label}
+              </label>
+            ))}
+          </div>
+        </fieldset>
         <div className="mt-8 grid gap-7">
           <Slider label={t.people} value={people} min={1} max={50} step={1} onChange={setPeople} show={nf.format(people)} />
           <Slider label={t.hours} value={hours} min={1} max={40} step={1} onChange={setHours} show={`${nf.format(hours)} ${t.perWeek}`} />
@@ -107,8 +111,7 @@ export function Roi({ t, processes }: { t: RoiText; processes: { key: ServiceKey
         </div>
       </div>
 
-      <div className="theme-dark relative flex flex-col overflow-hidden rounded-[30px] bg-[#0b1a22] p-6 text-[#f2f2f0] shadow-[inset_0_1px_0_rgba(255,255,255,.14)] sm:p-8">
-        <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(80%_60%_at_100%_0%,rgba(94,196,255,.32),transparent_70%),radial-gradient(70%_60%_at_0%_100%,rgba(47,111,224,.3),transparent_70%)]" />
+      <div className="theme-dark relative flex flex-col overflow-hidden rounded-[30px] bg-[#0b1a22] p-6 text-[#f2f2f0] sm:p-8">
         <dl className="relative grid gap-7" aria-live="polite">
           <div>
             <dt className="text-[14px] text-white/65">{t.out2}</dt>
